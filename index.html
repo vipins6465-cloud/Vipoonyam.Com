@@ -369,7 +369,7 @@
     .p-img-box {
       width: 100%;
       height: 220px;
-      background: #f7fafa;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -814,6 +814,7 @@
       <div class="nav-search">
         <select id="searchCatSelect" onchange="syncCategoryFromSelect()">
           <option value="All">All</option>
+          <option value="All Products">All Products</option>
           <option value="Home & Kitchen">Home & Kitchen</option>
           <option value="Cleaning & Care">Cleaning & Care</option>
           <option value="Electronics">Electronics</option>
@@ -843,6 +844,7 @@
       <div class="nav-sub-inner">
         <div class="cat-strip" id="categoryBar">
           <button class="cat-link active" onclick="setCategory('All', this)">All Deals</button>
+          <button class="cat-link" onclick="setCategory('All Products', this)">All Products</button>
           <button class="cat-link" onclick="setCategory('Home & Kitchen', this)">Home & Kitchen</button>
           <button class="cat-link" onclick="setCategory('Cleaning & Care', this)">Cleaning & Care</button>
           <button class="cat-link" onclick="setCategory('Electronics', this)">Electronics</button>
@@ -1181,6 +1183,20 @@
       { name: "Priya Verma", stars: 5, text: "Ordered from Vipoonyam.Com. Very smooth direct WhatsApp support." }
     ];
 
+    // ================= GOOGLE DRIVE DIRECT IMAGE LINK CONVERTER =================
+    function toDirectDriveImg(url) {
+      if (!url || typeof url !== "string") return "";
+      const clean = url.trim();
+      if (clean.startsWith("data:image/")) return clean;
+      if (!clean.startsWith("http")) return "";
+
+      const idMatch = clean.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || clean.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+      if (idMatch && idMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1200`;
+      }
+      return clean;
+    }
+
     // ================= STRICT ADMIN CHECK (#Vipoonyam@$036405 ONLY) =================
     function checkAdminHash() {
       let decodedHash = "";
@@ -1206,32 +1222,67 @@
       history.replaceState(null, "", window.location.pathname);
     }
 
-    // Normalize any product object format from Google Sheet
+    // Smart extractor that handles both normal and shifted columns in Vipoonyam_Database
+    function extractImageUrlsFromAnyField(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.map(toDirectDriveImg).filter(Boolean);
+      const str = String(val).trim();
+      if (!str || !str.includes("http")) return [];
+      try {
+        const parsed = JSON.parse(str);
+        if (Array.isArray(parsed)) return parsed.map(toDirectDriveImg).filter(Boolean);
+      } catch (e) {}
+      return str.split(",").map(s => toDirectDriveImg(s)).filter(Boolean);
+    }
+
     function normalizeProduct(raw, index) {
-      let imgs = [];
-      if (Array.isArray(raw.images)) {
-        imgs = raw.images.filter(Boolean);
-      } else if (typeof raw.images === "string" && raw.images.trim()) {
-        try {
-          const parsed = JSON.parse(raw.images);
-          imgs = Array.isArray(parsed) ? parsed : [raw.images];
-        } catch (e) {
-          imgs = raw.images.split(",").map(s => s.trim()).filter(Boolean);
+      let imgs = extractImageUrlsFromAnyField(raw.images);
+      if (imgs.length === 0) imgs = extractImageUrlsFromAnyField(raw.outOfStock || raw.OutOfStock);
+      if (imgs.length === 0) imgs = extractImageUrlsFromAnyField(raw.ImagesJSON);
+      if (imgs.length === 0) imgs = extractImageUrlsFromAnyField(raw.image || raw.img || raw.photo || raw.imageUrl);
+
+      const title = String(raw.name || raw.Name || raw.title || "Vipoonyam Product");
+      const category = String(raw.category || raw.Category || "Home & Kitchen");
+
+      const candidates = [
+        raw.description,
+        raw.Description,
+        raw.variants,
+        raw.VariantsJSON,
+        raw.desc
+      ];
+      let desc = "";
+      for (const c of candidates) {
+        if (c !== undefined && c !== null) {
+          const s = String(c).trim();
+          if (s && s.toLowerCase() !== "true" && s.toLowerCase() !== "false" && !s.startsWith("http") && isNaN(Number(s))) {
+            desc = s;
+            break;
+          }
         }
-      } else if (raw.image || raw.img || raw.photo || raw.imageUrl) {
-        imgs = [raw.image || raw.img || raw.photo || raw.imageUrl];
+      }
+      if (!desc) {
+        desc = `• ${title}\n• Category: ${category}\n• Quality Checked & Fast Dispatched by Vipoonyam.Com with direct WhatsApp order support.`;
       }
 
+      const oosVal = String(raw.outOfStock ?? raw.OutOfStock ?? "").trim().toLowerCase();
+      const isOutOfStock = (oosVal === "yes" || oosVal === "out of stock");
+
+      const prodId = String(raw.id || raw.ID || (Date.now() + index));
+
+      const ratingCandidate = Number(raw.rating || raw.Rating || raw.ImagesJSON);
+      const finalRating = (!isNaN(ratingCandidate) && ratingCandidate >= 1 && ratingCandidate <= 5) ? ratingCandidate : 4.8;
+
       return {
-        id: Number(raw.id) || (Date.now() + index),
-        name: String(raw.name || raw.title || raw.productName || "Vipoonyam Product"),
-        category: String(raw.category || "Home & Kitchen"),
-        price: Number(raw.price || raw.sellingPrice || 0),
-        oldPrice: Number(raw.oldPrice || raw.mrp || 0),
-        outOfStock: Boolean(raw.outOfStock === true || raw.outOfStock === "true" || raw.stock === 0),
-        description: String(raw.description || raw.desc || ""),
+        id: prodId,
+        name: title,
+        category: category,
+        price: Number(raw.price || raw.Price || raw.sellingPrice || 0),
+        oldPrice: Number(raw.oldPrice || raw.OldPrice || raw.mrp || 0),
+        outOfStock: isOutOfStock,
+        description: desc,
         images: imgs,
-        rating: Number(raw.rating || 4.8),
+        rating: finalRating,
         emoji: String(raw.emoji || "🛍️")
       };
     }
@@ -1317,7 +1368,7 @@
       showWishlistOnly = false;
       currentCategory = document.getElementById("searchCatSelect").value;
       document.querySelectorAll(".cat-link").forEach(b => {
-        b.classList.toggle("active", b.textContent.includes(currentCategory) || (currentCategory === "All" && b.textContent.includes("All")));
+        b.classList.toggle("active", b.textContent.includes(currentCategory) || (currentCategory === "All" && b.textContent.includes("All Deals")));
       });
       renderProducts();
     }
@@ -1367,12 +1418,13 @@
               <button class="btn-std btn-gold-solid" onclick="fetchLiveCatalog()">🔄 Retry Loading Products</button>
             </div>`;
         } else {
-          grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">No products found in Google Sheet yet.</p>`;
+          grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">No products found in this category.</p>`;
         }
         return;
       }
 
       grid.innerHTML = filtered.map(p => {
+        const safeId = String(p.id).replace(/'/g, "\\'");
         const price = Number(p.price);
         const oldPrice = Number(p.oldPrice || 0);
         const discountPct = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
@@ -1380,7 +1432,7 @@
         const hasImages = p.images && p.images.length > 0;
 
         const imgHtml = hasImages
-          ? `<img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+          ? `<img src="${p.images[0]}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'font-size:4rem;\\'>${p.emoji || '🛍️'}</div>';" />
              <span class="zoom-hint-badge">🔍 ${p.images.length} Photo(s)</span>`
           : `<div style="font-size:4rem;">${p.emoji || "🛍️"}</div>`;
 
@@ -1390,17 +1442,17 @@
               ? `<span class="tag-oos">Out of Stock</span>`
               : (discountPct > 0 ? `<span class="tag-deal">${discountPct}% off</span>` : "")}
 
-            <button class="wish-heart" onclick="toggleWishlist(${p.id})" title="Save item">
+            <button class="wish-heart" onclick="toggleWishlist('${safeId}')" title="Save item">
               ${isWished ? "❤️" : "🤍"}
             </button>
 
-            <div class="p-img-box" onclick="openDetailModal(${p.id})">${imgHtml}</div>
+            <div class="p-img-box" onclick="openDetailModal('${safeId}')">${imgHtml}</div>
 
             <div class="p-body">
               <div class="p-cat">${p.category}</div>
-              <div class="p-title" onclick="openDetailModal(${p.id})">${p.name}</div>
+              <div class="p-title" onclick="openDetailModal('${safeId}')">${p.name}</div>
               <div class="p-rating">
-                <span class="stars-gold">★★★★☆</span>
+                <span class="stars-gold">★★★★★</span>
                 <span>${p.rating || 4.8}</span>
               </div>
 
@@ -1410,12 +1462,12 @@
                 <div class="p-delivery">✓ Fast Dispatch • Vipoonyam Fulfilled</div>
               </div>
 
-              <button class="btn-amz-yellow" ${p.outOfStock ? "disabled" : ""} onclick="addToCart(${p.id}, 1)">Add to Cart</button>
-              <button class="btn-amz-wa" ${p.outOfStock ? "disabled" : ""} onclick="orderSingleWhatsApp(${p.id}, 1)">💬 Buy on WhatsApp</button>
+              <button class="btn-amz-yellow" ${p.outOfStock ? "disabled" : ""} onclick="addToCart('${safeId}', 1)">Add to Cart</button>
+              <button class="btn-amz-wa" ${p.outOfStock ? "disabled" : ""} onclick="orderSingleWhatsApp('${safeId}', 1)">💬 Buy on WhatsApp</button>
 
               <div class="admin-card-controls">
-                <button class="btn-std" style="flex:1; background:#f3f4f6; border:1px solid #ccc;" onclick="openProductForm(${p.id})">✏️ Edit</button>
-                <button class="btn-std btn-danger-solid" style="flex:1;" onclick="deleteProduct(${p.id})">🗑️ Delete</button>
+                <button class="btn-std" style="flex:1; background:#f3f4f6; border:1px solid #ccc;" onclick="openProductForm('${safeId}')">✏️ Edit</button>
+                <button class="btn-std btn-danger-solid" style="flex:1;" onclick="deleteProduct('${safeId}')">🗑️ Delete</button>
               </div>
             </div>
           </div>
@@ -1425,14 +1477,14 @@
 
     // ================= AMAZON PRODUCT DETAIL + INTERACTIVE ZOOM =================
     function openDetailModal(id) {
-      const p = products.find(item => item.id === id);
+      const p = products.find(item => String(item.id) === String(id));
       if (!p) return;
 
       resetInlineZoom();
       document.getElementById("detCat").textContent = p.category;
       document.getElementById("detTitle").textContent = p.name;
       document.getElementById("detRating").textContent = `★★★★★ ${p.rating || 4.8} out of 5 ratings`;
-      document.getElementById("detDesc").textContent = p.description || "Premium quality everyday essential from Vipoonyam.Com.";
+      document.getElementById("detDesc").textContent = p.description;
       document.getElementById("detQtySelect").value = "1";
 
       const price = Number(p.price);
@@ -1457,15 +1509,16 @@
 
       const mainImg = document.getElementById("activeGalleryImg");
       const thumbBox = document.getElementById("detThumbs");
+      const svgFallback = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%23f8fafc'/><text x='50%' y='50%' font-size='90' text-anchor='middle' dy='.3em'>${encodeURIComponent(p.emoji || '🛍️')}</text></svg>`;
 
       if (p.images && p.images.length > 0) {
+        mainImg.onerror = () => { mainImg.src = svgFallback; };
         mainImg.src = p.images[0];
         mainImg.style.display = "block";
         thumbBox.innerHTML = p.images.map((src, idx) =>
-          `<img src="${src}" class="${idx === 0 ? 'active' : ''}" onclick="switchGalleryImg('${src}', this)" />`
+          `<img src="${src}" class="${idx === 0 ? 'active' : ''}" onerror="this.style.display='none'" onclick="switchGalleryImg('${src}', this)" />`
         ).join("");
       } else {
-        const svgFallback = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%23f8fafc'/><text x='50%' y='50%' font-size='90' text-anchor='middle' dy='.3em'>${encodeURIComponent(p.emoji || '🛍️')}</text></svg>`;
         mainImg.src = svgFallback;
         thumbBox.innerHTML = "";
       }
@@ -1698,7 +1751,7 @@
     // ================= WISHLIST & CART =================
     function toggleWishlist(id) {
       if (wishlist.includes(id)) {
-        wishlist = wishlist.filter(x => x !== id);
+        wishlist = wishlist.filter(x => String(x) !== String(id));
       } else {
         wishlist.push(id);
       }
@@ -1712,7 +1765,7 @@
     }
 
     function orderSingleWhatsApp(id, qty = 1) {
-      const p = products.find(item => item.id === id);
+      const p = products.find(item => String(item.id) === String(id));
       if (!p) return;
       const total = Number(p.price) * qty;
       const msg = `Hello Vipoonyam.Com! I want to order:\n• *${p.name}*\n• Quantity: ${qty}\n• Total Price: ₹${total}\nPlease confirm availability and delivery.`;
@@ -1720,9 +1773,9 @@
     }
 
     function addToCart(id, qty = 1) {
-      const p = products.find(item => item.id === id);
+      const p = products.find(item => String(item.id) === String(id));
       if (!p) return;
-      const existing = cart.find(c => c.id === id);
+      const existing = cart.find(c => String(c.id) === String(id));
       if (existing) existing.qty += qty;
       else cart.push({ id: p.id, name: p.name, price: p.price, qty: qty });
       saveCart();
@@ -1801,7 +1854,7 @@
       descriptionWasAutoGenerated = false;
 
       if (id) {
-        const p = products.find(item => item.id === id);
+        const p = products.find(item => String(item.id) === String(id));
         document.getElementById("prodModalTitle").textContent = "Edit Product";
         document.getElementById("editProdId").value = p.id;
         document.getElementById("pName").value = p.name;
@@ -1833,10 +1886,10 @@
       btn.textContent = "⏳ Saving Photos & Product to Live Sheet...";
 
       const existingId = document.getElementById("editProdId").value;
-      const existingProd = existingId ? products.find(p => p.id === Number(existingId)) : null;
+      const existingProd = existingId ? products.find(p => String(p.id) === String(existingId)) : null;
 
       const productPayload = {
-        id: existingId ? Number(existingId) : Date.now(),
+        id: existingId ? existingId : "VP-" + Date.now(),
         name: document.getElementById("pName").value.trim(),
         category: document.getElementById("pCat").value,
         emoji: document.getElementById("pEmoji").value.trim() || "🛍️",
@@ -1857,7 +1910,7 @@
         if (data.ok) {
           const savedItem = normalizeProduct(data.product || productPayload, 0);
           if (existingId) {
-            products = products.map(p => p.id === productPayload.id ? savedItem : p);
+            products = products.map(p => String(p.id) === String(productPayload.id) ? savedItem : p);
           } else {
             products.push(savedItem);
           }
@@ -1884,7 +1937,7 @@
         });
         const data = await res.json();
         if (data.ok) {
-          products = products.filter(p => p.id !== id);
+          products = products.filter(p => String(p.id) !== String(id));
           lastSyncedLabel = new Date().toLocaleTimeString();
           renderProducts();
           if (document.getElementById("liveDataModal").classList.contains("open")) {
@@ -1932,6 +1985,7 @@
 
       const tbody = document.getElementById("liveProductsTableBody");
       tbody.innerHTML = products.map(p => {
+        const safeId = String(p.id).replace(/'/g, "\\'");
         const thumb = (p.images && p.images.length > 0)
           ? `<img src="${p.images[0]}" style="width:38px; height:38px; object-fit:cover; border-radius:4px;" />`
           : `<span>${p.emoji || "🛍️"}</span>`;
@@ -1944,7 +1998,7 @@
             <td>${(p.images && p.images.length) || 0}</td>
             <td>${p.outOfStock ? `<span style="color:#b91c1c; font-weight:700;">Out of Stock</span>` : `<span style="color:#007600; font-weight:700;">Active</span>`}</td>
             <td>
-              <button onclick="closeModal('liveDataModal'); openProductForm(${p.id});" style="padding:3px 8px; cursor:pointer; border:1px solid #ccc; border-radius:4px;">Edit</button>
+              <button onclick="closeModal('liveDataModal'); openProductForm('${safeId}');" style="padding:3px 8px; cursor:pointer; border:1px solid #ccc; border-radius:4px;">Edit</button>
             </td>
           </tr>
         `;
