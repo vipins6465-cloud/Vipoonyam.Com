@@ -877,7 +877,7 @@
   <!-- ================= HIDDEN ADMIN BAR (#Vipoonyam@$036405) ================= -->
   <div id="adminBar">
     <div>
-      <strong>🛠️ Vipoonyam Store Manager</strong> — Live Google Sheet & Drive Sync.
+      <strong>🛠️ Vipoonyam Store Manager</strong> — Live Google Sheet & Drive Sync Active.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button class="btn-std btn-gold-solid" onclick="openProductForm()">+ Add New Product</button>
@@ -894,7 +894,7 @@
       <span id="itemCountText" style="font-size:0.84rem; color:var(--muted);"></span>
     </div>
 
-    <div id="loader" class="loader">⏳ Syncing live products from your Google Sheet...</div>
+    <div id="loader" class="loader">⏳ Loading live products from your Google Sheet...</div>
     <div class="product-grid" id="productGrid"></div>
   </div>
 
@@ -1155,8 +1155,8 @@
   </div>
 
   <script>
-    // LIVE GOOGLE APPS SCRIPT WEB APP URL
-    const API_URL = "https://script.google.com/macros/s/AKfycbwtl6qotPSIS42xsYwZZyiXJINVYxmQYWvizMr8zUuAm3Hub6hPkqTHp3PEcPwPDsd3ZA/exec";
+    // UPDATED LIVE GOOGLE APPS SCRIPT WEB APP URL
+    const API_URL = "https://script.google.com/macros/s/AKfycbzYms30ZPvIxGLCu3O-RAYxUCo1A7GuD17a4k-ZpTc2Do_E9rsGDL8NKwSGfe41Pmu5Lw/exec";
     const SECRET_ADMIN_HASH = "#Vipoonyam@$036405";
 
     let products = [];
@@ -1218,8 +1218,8 @@
         } catch (e) {
           imgs = raw.images.split(",").map(s => s.trim()).filter(Boolean);
         }
-      } else if (raw.image || raw.img || raw.photo) {
-        imgs = [raw.image || raw.img || raw.photo];
+      } else if (raw.image || raw.img || raw.photo || raw.imageUrl) {
+        imgs = [raw.image || raw.img || raw.photo || raw.imageUrl];
       }
 
       return {
@@ -1247,7 +1247,6 @@
     async function fetchLiveCatalog() {
       lastSyncError = "";
       try {
-        // Cache-busting timestamp so browser always fetches fresh live sheet data
         const sep = API_URL.includes("?") ? "&" : "?";
         const res = await fetch(`${API_URL}${sep}t=${Date.now()}`, {
           method: "GET",
@@ -1258,7 +1257,7 @@
         try {
           data = JSON.parse(text);
         } catch (parseErr) {
-          throw new Error("Apps Script ne JSON ke bajaye HTML page bheja (Check 'Who has access: Anyone' in Apps Script deployment).");
+          throw new Error("Apps Script ne JSON ke bajaye HTML page bheja. Deploy > Manage deployments mein 'Who has access: Anyone' check karein.");
         }
 
         const rawList = Array.isArray(data)
