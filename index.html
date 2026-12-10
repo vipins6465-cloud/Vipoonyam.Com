@@ -373,7 +373,7 @@
 
     .category-grid{
       display:grid;
-      grid-template-columns:repeat(6, minmax(0,1fr));
+      grid-template-columns:repeat(4, minmax(0,1fr));
       gap:12px;
       margin-bottom:16px;
     }
@@ -423,34 +423,43 @@
 
     .product-image{
       position:relative;
-      height:190px;
+      height:195px;
       display:grid;place-items:center;
       background:linear-gradient(135deg,#f5e8ff,#fff7ed);
-      font-size:82px;
+      font-size:74px;
       cursor:zoom-in;
       user-select:none;
+      overflow:hidden;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
     .product-promo{
       position:absolute;
       left:12px;top:12px;
-      background:rgba(255,255,255,.88);
+      background:rgba(255,255,255,.92);
       padding:6px 10px;
       border-radius:10px;
       font-size:11px;
       font-weight:800;
       color:var(--purple-900);
+      z-index:2;
     }
 
     .zoom-hint{
       position:absolute;
       right:12px;bottom:12px;
-      background:rgba(17,24,39,.78);
+      background:rgba(17,24,39,.82);
       color:#fff;
       padding:5px 9px;
       border-radius:8px;
       font-size:11px;
       font-weight:700;
+      z-index:2;
     }
 
     .product-body{
@@ -677,7 +686,14 @@
       display:grid;place-items:center;
       background:linear-gradient(135deg,#f5e8ff,#fff7ed);
       border-radius:12px;
-      font-size:28px;
+      font-size:26px;
+      overflow:hidden;
+    }
+
+    .cart-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
     .cart-item-name{
@@ -773,6 +789,16 @@
       font-size:105px;
       transition:transform .2s ease;
       transform-origin:center center;
+      display:grid;
+      place-items:center;
+      width:100%;
+      height:100%;
+    }
+
+    .zoom-visual img{
+      max-height:100%;
+      max-width:100%;
+      object-fit:contain;
     }
 
     .zoom-controls{
@@ -816,7 +842,7 @@
       .header-inner{flex-wrap:wrap}
       .search-wrap{order:3;width:100%;max-width:none}
       .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
 
     @media (max-width:700px){
@@ -863,7 +889,7 @@
 
       <div class="search-wrap">
         <form id="searchForm" class="search-box">
-          <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products" />
+          <input id="searchInput" type="search" placeholder="Search pull chopper, push chopper, towel..." aria-label="Search products" />
           <button type="submit">⌕</button>
         </form>
       </div>
@@ -887,7 +913,7 @@
         <div class="hero-content">
           <span class="hero-badge">Smart Shopping</span>
           <h1>Everyday needs,<br>at your doorstep.</h1>
-          <p>Quality products, affordable prices, and trusted service for your daily lifestyle needs.</p>
+          <p>Pull choppers, push choppers, and microfiber towels for your kitchen and daily routine.</p>
           <div class="hero-actions">
             <button class="primary-btn" id="shopNowBtn" type="button">Shop Now</button>
             <button class="secondary-btn" type="button">Explore Deals</button>
@@ -1001,7 +1027,7 @@
         <button type="button" class="zoom-btn" id="zoomResetBtn">Reset (100%)</button>
       </div>
       <div class="zoom-stage" id="zoomStage">
-        <div class="zoom-visual" id="zoomVisual">🎧</div>
+        <div class="zoom-visual" id="zoomVisual">🔪</div>
       </div>
       <div id="zoomMeta" style="margin-bottom:12px"></div>
       <button type="button" class="add-cart" id="zoomAddBtn">🛒 Add to Cart</button>
@@ -1013,26 +1039,34 @@
   <script>
     "use strict";
 
-    const products = [
-      { id:1, name:"Wireless Bluetooth Headphones", category:"Electronics", price:1299, oldPrice:1999, rating:4.5, emoji:"🎧" },
-      { id:2, name:"Smart Watch Fitness Pro", category:"Electronics", price:1799, oldPrice:2499, rating:4.3, emoji:"⌚" },
-      { id:3, name:"Cotton Casual T-Shirt", category:"Fashion", price:499, oldPrice:799, rating:4.2, emoji:"👕" },
-      { id:4, name:"Urban Everyday Backpack", category:"Fashion", price:899, oldPrice:1299, rating:4.4, emoji:"🎒" },
-      { id:5, name:"Steel Water Bottle", category:"Home & Kitchen", price:349, oldPrice:599, rating:4.6, emoji:"🧴" },
-      { id:6, name:"Non-Stick Cooking Pan", category:"Home & Kitchen", price:799, oldPrice:1199, rating:4.1, emoji:"🍳" },
-      { id:7, name:"Daily Care Gift Set", category:"Beauty", price:599, oldPrice:899, rating:4.3, emoji:"💄" },
-      { id:8, name:"Indoor Green Plant", category:"Home & Kitchen", price:299, oldPrice:449, rating:4.7, emoji:"🪴" },
-      { id:9, name:"Kids Building Blocks Set", category:"Toys", price:699, oldPrice:999, rating:4.5, emoji:"🧸" },
-      { id:10, name:"Sports Training Shoes", category:"Fashion", price:1499, oldPrice:2199, rating:4.2, emoji:"👟" },
-      { id:11, name:"Classic Analog Watch", category:"Fashion", price:999, oldPrice:1599, rating:4.4, emoji:"⏱️" },
-      { id:12, name:"Desk LED Lamp", category:"Electronics", price:649, oldPrice:949, rating:4.1, emoji:"💡" },
-      { id:13, name:"Manual Chopper Pro", category:"Home & Kitchen", price:299, oldPrice:499, rating:4.5, emoji:"🔪" },
-      { id:14, name:"Mini Vegetable Chopper", category:"Home & Kitchen", price:249, oldPrice:399, rating:4.3, emoji:"🥗" },
-      { id:15, name:"Heavy Duty Chopper Set", category:"Home & Kitchen", price:449, oldPrice:699, rating:4.6, emoji:"🍲" }
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXRZjuL2msqIMOG9sCtyJio8fWdM6v2v9dTw5a-vEM6x4XBGz22ZPmwCTzH9Yj-6T_8w/exec";
+    const WHATSAPP_NUMBER = "919310833172";
+
+    const defaultProducts = [
+      // 5 Pull Choppers
+      { id:1, name:"Cord Pull Chopper 500ml", category:"Pull Chopper", price:249, oldPrice:399, rating:4.6, emoji:"🪢", image:"images/pull-chopper-1.jpg" },
+      { id:2, name:"3-Blade Pull String Chopper 900ml", category:"Pull Chopper", price:329, oldPrice:549, rating:4.5, emoji:"🪢", image:"images/pull-chopper-2.jpg" },
+      { id:3, name:"Heavy Cord Onion & Veggie Pull Chopper", category:"Pull Chopper", price:279, oldPrice:449, rating:4.4, emoji:"🪢", image:"images/pull-chopper-3.jpg" },
+      { id:4, name:"Compact Travel Pull Chopper 400ml", category:"Pull Chopper", price:199, oldPrice:349, rating:4.3, emoji:"🪢", image:"images/pull-chopper-4.jpg" },
+      { id:5, name:"Anti-Skid Base Pull Chopper Pro", category:"Pull Chopper", price:359, oldPrice:599, rating:4.7, emoji:"🪢", image:"images/pull-chopper-5.jpg" },
+
+      // 7 Push Choppers
+      { id:6, name:"Quick Press Push Chopper 650ml", category:"Push Chopper", price:269, oldPrice:449, rating:4.4, emoji:"🔪", image:"images/push-chopper-1.jpg" },
+      { id:7, name:"Spring Action Push Vegetable Chopper", category:"Push Chopper", price:299, oldPrice:499, rating:4.5, emoji:"🔪", image:"images/push-chopper-2.jpg" },
+      { id:8, name:"Stainless Steel Blade Push Chopper", category:"Push Chopper", price:349, oldPrice:579, rating:4.6, emoji:"🔪", image:"images/push-chopper-3.jpg" },
+      { id:9, name:"Mini Garlic & Herb Push Chopper", category:"Push Chopper", price:189, oldPrice:329, rating:4.2, emoji:"🔪", image:"images/push-chopper-4.jpg" },
+      { id:10, name:"Family Size Push Chopper 1000ml", category:"Push Chopper", price:399, oldPrice:649, rating:4.5, emoji:"🔪", image:"images/push-chopper-5.jpg" },
+      { id:11, name:"Easy Twist & Push Kitchen Chopper", category:"Push Chopper", price:319, oldPrice:529, rating:4.3, emoji:"🔪", image:"images/push-chopper-6.jpg" },
+      { id:12, name:"Turbo Push Chopper with Lid Lock", category:"Push Chopper", price:379, oldPrice:599, rating:4.6, emoji:"🔪", image:"images/push-chopper-7.jpg" },
+
+      // 3 Microfiber Towels
+      { id:13, name:"Super Absorbent Microfiber Towel Pack", category:"Microfiber Towel", price:299, oldPrice:499, rating:4.6, emoji:"🧻", image:"images/microfiber-towel-1.jpg" },
+      { id:14, name:"Quick Dry Lint-Free Microfiber Towel", category:"Microfiber Towel", price:249, oldPrice:399, rating:4.4, emoji:"🧻", image:"images/microfiber-towel-2.jpg" },
+      { id:15, name:"Soft Multi-Purpose Microfiber Towel Set", category:"Microfiber Towel", price:349, oldPrice:549, rating:4.7, emoji:"🧻", image:"images/microfiber-towel-3.jpg" }
     ];
 
-    const categories = ["All", "Electronics", "Fashion", "Home & Kitchen", "Beauty", "Toys"];
-    const WHATSAPP_NUMBER = "919310833172";
+    let products = [...defaultProducts];
+    let categories = ["All", "Pull Chopper", "Push Chopper", "Microfiber Towel"];
     let selectedCategory = "All";
     let searchText = "";
     let zoomScale = 1;
@@ -1088,12 +1122,35 @@
 
     function getEmojiForCategory(cat) {
       return ({
-        Electronics: "🎧",
-        Fashion: "👕",
-        "Home & Kitchen": "🏠",
-        Beauty: "🌸",
-        Toys: "🧸"
+        "Pull Chopper": "🪢",
+        "Push Chopper": "🔪",
+        "Microfiber Towel": "🧻"
       })[cat] || "✨";
+    }
+
+    function normalizeDriveUrl(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return "";
+      const dMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const idMatch = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const id = (dMatch && dMatch[1]) || (idMatch && idMatch[1]) || "";
+      return id ? `https://lh3.googleusercontent.com/d/${id}` : clean;
+    }
+
+    function renderProductVisual(product) {
+      const safeName = escapeHTML(product.name);
+      const safeEmoji = escapeHTML(product.emoji || getEmojiForCategory(product.category));
+      const imgUrl = normalizeDriveUrl(product.image);
+      if (imgUrl) {
+        return `<img src="${escapeHTML(imgUrl)}" alt="${safeName}" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\\'true\\'>${safeEmoji}</span>'" />`;
+      }
+      return `<span aria-hidden="true">${safeEmoji}</span>`;
+    }
+
+    function rebuildCategories() {
+      const dynamicCats = [...new Set(products.map(p => String(p.category || "").trim()).filter(Boolean))];
+      categories = ["All", ...dynamicCats];
+      if (!categories.includes(selectedCategory)) selectedCategory = "All";
     }
 
     function renderCategoryNav() {
@@ -1101,7 +1158,7 @@
       if (!nav) return;
       nav.innerHTML = categories.map(cat => `
         <button type="button" class="nav-item ${selectedCategory === cat ? "active" : ""}" data-category="${escapeHTML(cat)}">
-          ${cat === "All" ? "All Products" : escapeHTML(cat)}
+          ${cat === "All" ? `All Products (${products.length})` : escapeHTML(cat)}
         </button>
       `).join("");
     }
@@ -1142,13 +1199,13 @@
           <article class="product-card">
             <div class="product-image" data-zoom="${product.id}" title="Click to zoom">
               ${discount ? `<span class="product-promo">${discount}% OFF</span>` : ""}
-              <span>${escapeHTML(product.emoji)}</span>
+              ${renderProductVisual(product)}
               <span class="zoom-hint">Zoom</span>
             </div>
             <div class="product-body">
               <div class="product-category">${escapeHTML(product.category)}</div>
               <div class="product-name" data-zoom="${product.id}">${escapeHTML(product.name)}</div>
-              <div class="rating">★ ${Number(product.rating).toFixed(1)} | Popular</div>
+              <div class="rating">★ ${Number(product.rating || 4.5).toFixed(1)} | Popular</div>
               <div class="price-row">
                 <span class="current-price">${formatPrice(product.price)}</span>
                 ${product.oldPrice > product.price ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
@@ -1161,6 +1218,38 @@
       }).join("");
     }
 
+    async function loadLiveProductsFromSheet() {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+        const valid = list
+          .map((item, i) => ({
+            id: Number(item.id) || (i + 1),
+            name: String(item.name || "").trim(),
+            category: String(item.category || "Pull Chopper").trim(),
+            price: Number(item.price) || 0,
+            oldPrice: Number(item.oldPrice ?? item.oldprice) || 0,
+            rating: Number(item.rating) || 4.5,
+            emoji: String(item.emoji || getEmojiForCategory(item.category)).trim(),
+            image: String(item.image || item.photo || "").trim()
+          }))
+          .filter(p => p.name && p.price > 0);
+
+        if (valid.length > 0) {
+          products = valid;
+          rebuildCategories();
+          renderCategoryNav();
+          renderCategoryGrid();
+          renderProducts();
+        }
+      } catch {
+        // Keep defaultProducts if endpoint is private or unreachable
+      }
+    }
+
     function applyZoom() {
       const visual = document.getElementById("zoomVisual");
       if (visual) visual.style.transform = `scale(${zoomScale})`;
@@ -1170,11 +1259,11 @@
       const product = products.find(item => item.id === Number(id));
       if (!product) return;
       activeZoomProductId = product.id;
-      zoomScale = 1.25;
+      zoomScale = 1.2;
       document.getElementById("zoomTitle").textContent = product.name;
-      document.getElementById("zoomVisual").textContent = product.emoji;
+      document.getElementById("zoomVisual").innerHTML = renderProductVisual(product);
       document.getElementById("zoomMeta").innerHTML = `
-        <div style="font-size:13px;color:var(--muted)">${escapeHTML(product.category)} • ★ ${Number(product.rating).toFixed(1)}</div>
+        <div style="font-size:13px;color:var(--muted)">${escapeHTML(product.category)} • ★ ${Number(product.rating || 4.5).toFixed(1)}</div>
         <div style="font-size:20px;font-weight:900;margin-top:4px">${formatPrice(product.price)}</div>
       `;
       applyZoom();
@@ -1219,7 +1308,7 @@
 
         return `
           <div class="cart-item">
-            <div class="cart-thumb">${escapeHTML(product.emoji)}</div>
+            <div class="cart-thumb">${renderProductVisual(product)}</div>
             <div>
               <div class="cart-item-name">${escapeHTML(product.name)}</div>
               <div class="cart-item-price">${formatPrice(product.price)} each</div>
@@ -1294,10 +1383,12 @@
     }
 
     function initStorefront() {
+      rebuildCategories();
       renderCategoryNav();
       renderCategoryGrid();
       renderProducts();
       updateCartCount();
+      loadLiveProductsFromSheet();
 
       const yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
