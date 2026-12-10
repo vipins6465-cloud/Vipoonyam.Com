@@ -71,7 +71,7 @@
     }
 
     .brand-mark{
-      width:46px;height:46px;border-radius:12px;
+      width:46px;height:46px;border-radius:14px;
       display:grid;place-items:center;
       background:linear-gradient(135deg,var(--orange-500),var(--purple-700));
       color:#fff;
@@ -223,7 +223,7 @@
       position:absolute;
       inset:0;
       background:
-        radial-gradient(circle at 75% 20%, rgba(255,255,255,.16), transparent 22%),
+        radial-gradient(circle at 75% 20%, rgba(255,255,255,.22), transparent 18%),
         radial-gradient(circle at 80% 85%, rgba(255,255,255,.08), transparent 25%);
     }
 
@@ -237,7 +237,7 @@
       padding:7px 12px;
       background:rgba(255,255,255,.12);
       border:1px solid rgba(255,255,255,.22);
-      border-radius:10px;
+      border-radius:12px;
       font-size:11px;
       font-weight:800;
       letter-spacing:.04em;
@@ -292,20 +292,19 @@
       place-items:center;
       gap:8px;
       background:rgba(255,255,255,.1);
-      border:1px solid rgba(255,255,255,.22);
+      border:1px solid rgba(255,255,255,.24);
       text-align:center;
       flex-shrink:0;
     }
 
     .hero-showcase-emoji{
-      font-size:74px;
+      font-size:76px;
       line-height:1;
     }
 
     .hero-showcase-label{
       font-size:13px;
       font-weight:800;
-      letter-spacing:.02em;
     }
 
     .feature-row{
@@ -569,7 +568,7 @@
       border:0;
       border-radius:10px;
       padding:10px 14px;
-      background:var(--purple-700);
+      background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
       color:#fff;
       font-weight:800;
       font-size:13px;
@@ -831,7 +830,7 @@
         padding:18px;
       }
       .hero-showcase-emoji{
-        font-size:64px;
+        font-size:66px;
       }
       .feature-row{grid-template-columns:1fr}
       .membership-grid{grid-template-columns:1fr}
@@ -1278,136 +1277,4 @@
         "Please confirm product availability, delivery charges and final amount."
       ].join("\n");
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    }
-
-    document.getElementById("categoryNav").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      selectedCategory = btn.dataset.category;
-      renderCategoryNav();
-      renderProducts();
-    });
-
-    document.getElementById("categoryGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      selectedCategory = btn.dataset.category;
-      renderCategoryNav();
-      renderProducts();
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("productGrid").addEventListener("click", (e) => {
-      const addBtn = e.target.closest("[data-add]");
-      if (addBtn) {
-        addToCart(Number(addBtn.dataset.add));
-        return;
-      }
-      const zoomEl = e.target.closest("[data-zoom]");
-      if (zoomEl) openZoomModal(Number(zoomEl.dataset.zoom));
-    });
-
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      zoomScale = Math.min(2.6, Number((zoomScale + 0.35).toFixed(2)));
-      applyZoom();
-    });
-
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      zoomScale = Math.max(1, Number((zoomScale - 0.35).toFixed(2)));
-      applyZoom();
-    });
-
-    document.getElementById("zoomResetBtn").addEventListener("click", () => {
-      zoomScale = 1;
-      applyZoom();
-    });
-
-    document.getElementById("zoomAddBtn").addEventListener("click", () => {
-      if (activeZoomProductId) addToCart(activeZoomProductId);
-    });
-
-    document.getElementById("closeZoomBtn").addEventListener("click", closeZoomModal);
-    document.getElementById("zoomModal").addEventListener("click", (e) => {
-      if (e.target.id === "zoomModal") closeZoomModal();
-    });
-
-    document.getElementById("membershipSection").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-member]");
-      if (!btn) return;
-      const text = `Hello Vipoonyam .Com, I would like details about ${btn.dataset.member}.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    });
-
-    document.getElementById("cartItems").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      const id = Number(btn.dataset.id);
-      if (btn.dataset.action === "plus") updateQuantity(id, 1);
-      if (btn.dataset.action === "minus") updateQuantity(id, -1);
-      if (btn.dataset.action === "remove") removeOne(id);
-    });
-
-    document.getElementById("cartTotal").addEventListener("click", (e) => {
-      if (e.target.closest("#checkoutBtn")) checkoutWhatsApp();
-    });
-
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      searchText = document.getElementById("searchInput").value.trim();
-      renderProducts();
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchText = e.target.value.trim();
-      renderProducts();
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCart();
-      document.getElementById("cartOverlay").classList.add("open");
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      document.getElementById("cartOverlay").classList.remove("open");
-    });
-
-    document.getElementById("cartOverlay").addEventListener("click", (e) => {
-      if (e.target.id === "cartOverlay") {
-        document.getElementById("cartOverlay").classList.remove("open");
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.getElementById("cartOverlay").classList.remove("open");
-        closeZoomModal();
-      }
-    });
-
-    document.getElementById("shopNowBtn").addEventListener("click", () => {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    const exploreBtn = document.querySelector(".secondary-btn");
-    if (exploreBtn) {
-      exploreBtn.addEventListener("click", () => {
-        selectedCategory = "All";
-        searchText = "";
-        document.getElementById("searchInput").value = "";
-        renderCategoryNav();
-        renderProducts();
-        document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-      });
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    renderCategoryNav();
-    renderCategoryGrid();
-    renderProducts();
-    updateCartCount();
-  </script>
-</body>
-</html>
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank
