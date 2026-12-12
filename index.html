@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
   <title>Vipoonyam.Com — Curated Lifestyle & Essentials</title>
   <style>
     :root {
@@ -68,7 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
       display: flex;
@@ -109,7 +109,7 @@
 
     .search-box {
       flex: 1;
-      max-width: 480px;
+      max-width: 440px;
       position: relative;
     }
     .search-box input {
@@ -139,6 +139,28 @@
       pointer-events: none;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .admin-toggle-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .admin-toggle-btn.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: #92400e;
+    }
+
     .cart-trigger {
       display: inline-flex;
       align-items: center;
@@ -152,7 +174,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       transition: transform 0.15s, background 0.2s;
-      flex-shrink: 0;
     }
     .cart-trigger:hover { background: var(--obsidian-soft); transform: translateY(-1px); }
     .cart-count {
@@ -367,6 +388,21 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
+    .card-edit-photo-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+    }
+    .card-edit-photo-btn:hover { background: #b45309; }
 
     .card-body {
       padding: 16px;
@@ -431,6 +467,13 @@
       padding: 28px;
       box-shadow: var(--shadow-sm);
     }
+    .detail-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -442,9 +485,19 @@
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.9rem;
-      margin-bottom: 22px;
     }
     .back-btn:hover { background: #e2e8f0; }
+
+    .detail-edit-btn {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      color: #92400e;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .detail-edit-btn:hover { background: #fde68a; }
 
     .detail-layout {
       display: grid;
@@ -611,7 +664,7 @@
       border-radius: 16px;
     }
 
-    /* Slide-out Cart Drawer */
+    /* Slide-out Cart Drawer & Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -742,6 +795,187 @@
     }
     .wa-checkout-btn:hover { background: var(--wa-green-dark); }
 
+    /* Photo Editor Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-overlay.open { display: flex; }
+    .editor-modal {
+      background: #fff;
+      width: min(680px, 100%);
+      max-height: 92vh;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .editor-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .editor-head h3 { font-size: 1.1rem; font-weight: 800; }
+    .editor-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 18px;
+    }
+    .editor-section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+    .existing-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+    }
+    .photo-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 82px;
+      object-fit: contain;
+    }
+    .photo-tile-actions {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+    .tile-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px;
+    }
+    .tile-btn.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+    .upload-dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .upload-dropzone input[type="file"] { display: none; }
+    .upload-pick-btn {
+      background: var(--obsidian);
+      color: #fff;
+      border: 0;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .canvas-studio {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .canvas-studio.active { display: block; }
+    .canvas-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      margin-bottom: 12px;
+    }
+    #editCanvas {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+    }
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .studio-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .studio-btn.active {
+      background: var(--obsidian);
+      color: #fff;
+      border-color: var(--obsidian);
+    }
+    .brightness-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .add-edited-btn {
+      background: var(--emerald);
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .editor-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .save-drive-btn {
+      background: var(--obsidian);
+      color: #fff;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .save-drive-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -757,7 +991,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 90;
+      z-index: 95;
       box-shadow: var(--shadow-md);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -827,10 +1061,13 @@
       <input type="search" id="searchInput" placeholder="Search products, categories..." aria-label="Search products">
     </div>
 
-    <button type="button" class="cart-trigger" id="openCartBtn">
-      <span>Cart</span>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <div class="nav-actions">
+      <button type="button" class="admin-toggle-btn" id="adminToggleBtn">Admin</button>
+      <button type="button" class="cart-trigger" id="openCartBtn">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -880,7 +1117,10 @@
   </div>
 
   <div id="detail-view">
-    <button type="button" class="back-btn" id="backBtn">← Back to Products</button>
+    <div class="detail-top-bar">
+      <button type="button" class="back-btn" id="backBtn">← Back to Products</button>
+      <button type="button" class="detail-edit-btn" id="detailEditPhotoBtn" style="display:none;">Edit Photos</button>
+    </div>
     <div class="detail-layout">
       <div>
         <div class="zoom-box" id="zoomBox" title="Click to zoom">
@@ -914,6 +1154,7 @@
   </div>
 </main>
 
+<!-- Cart Drawer -->
 <div class="overlay" id="cartOverlay">
   <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
     <div class="cart-head">
@@ -935,6 +1176,53 @@
   </aside>
 </div>
 
+<!-- Photo Editor Modal -->
+<div class="modal-overlay" id="photoEditorModal">
+  <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-head">
+      <h3 id="editorTitle">Edit Product Photos</h3>
+      <button type="button" class="close-btn" id="closeEditorBtn" aria-label="Close editor">×</button>
+    </div>
+    <div class="editor-body">
+      <div>
+        <div class="editor-section-title">Current & Queued Photos</div>
+        <div class="existing-photo-grid" id="editorPhotoGrid"></div>
+      </div>
+
+      <div>
+        <div class="editor-section-title">Upload & Edit New Photo</div>
+        <div class="upload-dropzone">
+          <input type="file" id="photoFileInput" accept="image/*">
+          <button type="button" class="upload-pick-btn" id="pickPhotoBtn">+ Choose Photo from Laptop/Phone</button>
+          <p style="font-size:0.8rem; color:var(--muted); margin-top:6px;">Select an image to rotate, crop square, or adjust brightness before saving</p>
+        </div>
+      </div>
+
+      <div class="canvas-studio" id="canvasStudio">
+        <div class="canvas-wrap">
+          <canvas id="editCanvas"></canvas>
+        </div>
+        <div class="studio-controls">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="studio-btn" id="rotateLeftBtn">↺ 90°</button>
+            <button type="button" class="studio-btn" id="rotateRightBtn">↻ 90°</button>
+            <button type="button" class="studio-btn" id="cropSquareBtn">Crop 1:1</button>
+          </div>
+          <label class="brightness-control">
+            <span>Light:</span>
+            <input type="range" id="brightnessSlider" min="60" max="150" value="100" style="width:90px;">
+          </label>
+          <button type="button" class="add-edited-btn" id="confirmEditedBtn">✓ Add to Product</button>
+        </div>
+      </div>
+    </div>
+    <div class="editor-foot">
+      <button type="button" class="btn-outline" id="cancelEditorBtn">Cancel</button>
+      <button type="button" class="save-drive-btn" id="savePhotosDriveBtn">Save to Drive & Sheet</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <footer>
@@ -951,17 +1239,26 @@
 
 <script>
   const WHATSAPP_NUMBER = "919999125294";
-  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzchTzBusvJcR2BwnfK4F0tjj5cg8PSV12pPKg5IpkngUJ7fJgKnoLU-duyWPqLL9V7xA/exec";
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwT5qJMdQ8ZNVPQwweuRsxsP5PSA7zN7zPdfJ_Q4x7ZTpfoYyz_ciJoIKJPsfaCDVukYw/exec";
   const CART_STORAGE_KEY = "vipoonyam_cart_v1";
 
   let allProducts = [];
   let selectedCategory = "All";
   let currentProduct = null;
+  let adminPin = "";
+  let editingProduct = null;
+  let editorItems = []; // { type: 'existing'|'new', previewUrl, rawUrl, base64, mimeType }
+
+  // Canvas Studio State
+  let studioImg = null;
+  let studioRotation = 0;
+  let studioCropSquare = false;
+  let studioBrightness = 100;
 
   function sanitizeUrl(url) {
     try {
       const parsed = new URL(String(url || "").trim());
-      return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+      return (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "data:") ? parsed.href : "";
     } catch {
       return "";
     }
@@ -985,8 +1282,33 @@
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   }
+
+  /* Admin Mode Toggle */
+  document.getElementById("adminToggleBtn").addEventListener("click", () => {
+    const btn = document.getElementById("adminToggleBtn");
+    if (adminPin) {
+      adminPin = "";
+      btn.classList.remove("active");
+      btn.textContent = "Admin";
+      document.getElementById("detailEditPhotoBtn").style.display = "none";
+      renderProducts();
+      showToast("Admin mode turned off");
+      return;
+    }
+
+    const entered = prompt("Enter Admin PIN to edit product photos (Default: 1234):");
+    if (!entered) return;
+    adminPin = entered.trim();
+    btn.classList.add("active");
+    btn.textContent = "Admin ON";
+    if (currentProduct) {
+      document.getElementById("detailEditPhotoBtn").style.display = "inline-block";
+    }
+    renderProducts();
+    showToast("Admin mode enabled — click 'Edit Photos' on any product");
+  });
 
   /* Cart Persistence */
   function loadCart() {
@@ -1230,6 +1552,18 @@
 
       media.append(badge, img);
 
+      if (adminPin) {
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "card-edit-photo-btn";
+        editBtn.textContent = "Edit Photos";
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          openPhotoEditor(product);
+        };
+        media.appendChild(editBtn);
+      }
+
       const body = document.createElement("div");
       body.className = "card-body";
 
@@ -1269,6 +1603,7 @@
     currentProduct = product;
     document.getElementById("catalog-view").style.display = "none";
     document.getElementById("detail-view").style.display = "block";
+    document.getElementById("detailEditPhotoBtn").style.display = adminPin ? "inline-block" : "none";
 
     const zoomBox = document.getElementById("zoomBox");
     const detailImg = document.getElementById("detailImg");
@@ -1314,6 +1649,7 @@
   }
 
   function showCatalogView() {
+    currentProduct = null;
     document.getElementById("detail-view").style.display = "none";
     document.getElementById("catalog-view").style.display = "block";
   }
@@ -1337,6 +1673,237 @@
 
     document.getElementById("waOrderBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
+
+  /* Photo Editor Logic */
+  function openPhotoEditor(product) {
+    editingProduct = product;
+    document.getElementById("editorTitle").textContent = `Edit Photos: ${product.name}`;
+
+    const displayUrls = Array.isArray(product.images) ? product.images : (product.image ? [product.image] : []);
+    const rawUrls = Array.isArray(product.rawImages) && product.rawImages.length ? product.rawImages : displayUrls;
+
+    editorItems = displayUrls.map((disp, idx) => ({
+      type: "existing",
+      previewUrl: sanitizeUrl(disp),
+      rawUrl: rawUrls[idx] || disp
+    }));
+
+    resetCanvasStudio();
+    renderEditorGrid();
+    document.getElementById("photoEditorModal").classList.add("open");
+  }
+
+  function closePhotoEditor() {
+    document.getElementById("photoEditorModal").classList.remove("open");
+    editingProduct = null;
+    editorItems = [];
+    resetCanvasStudio();
+  }
+
+  function renderEditorGrid() {
+    const grid = document.getElementById("editorPhotoGrid");
+    grid.innerHTML = "";
+
+    if (editorItems.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem;">No photos selected. Upload a photo below.</div>`;
+      return;
+    }
+
+    editorItems.forEach((item, idx) => {
+      const tile = document.createElement("div");
+      tile.className = "photo-tile";
+
+      const img = document.createElement("img");
+      img.src = item.previewUrl;
+      img.alt = "Photo " + (idx + 1);
+
+      const actions = document.createElement("div");
+      actions.className = "photo-tile-actions";
+
+      if (idx > 0) {
+        const makePrimary = document.createElement("button");
+        makePrimary.type = "button";
+        makePrimary.className = "tile-btn";
+        makePrimary.textContent = "★ Main";
+        makePrimary.title = "Set as main cover photo";
+        makePrimary.onclick = () => {
+          const [moved] = editorItems.splice(idx, 1);
+          editorItems.unshift(moved);
+          renderEditorGrid();
+        };
+        actions.appendChild(makePrimary);
+      }
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "tile-btn del";
+      delBtn.textContent = "Remove";
+      delBtn.onclick = () => {
+        editorItems.splice(idx, 1);
+        renderEditorGrid();
+      };
+
+      actions.appendChild(delBtn);
+      tile.append(img, actions);
+      grid.appendChild(tile);
+    });
+  }
+
+  function resetCanvasStudio() {
+    studioImg = null;
+    studioRotation = 0;
+    studioCropSquare = false;
+    studioBrightness = 100;
+    document.getElementById("brightnessSlider").value = 100;
+    document.getElementById("cropSquareBtn").classList.remove("active");
+    document.getElementById("canvasStudio").classList.remove("active");
+    document.getElementById("photoFileInput").value = "";
+  }
+
+  function drawStudioCanvas() {
+    if (!studioImg) return;
+    const canvas = document.getElementById("editCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let sx = 0, sy = 0, sw = studioImg.width, sh = studioImg.height;
+    if (studioCropSquare) {
+      const side = Math.min(sw, sh);
+      sx = (sw - side) / 2;
+      sy = (sh - side) / 2;
+      sw = side;
+      sh = side;
+    }
+
+    const isVertical = Math.abs(studioRotation % 180) === 90;
+    const maxDim = 1000;
+    const scale = Math.min(1, maxDim / Math.max(sw, sh));
+    const targetW = Math.round(sw * scale);
+    const targetH = Math.round(sh * scale);
+
+    canvas.width = isVertical ? targetH : targetW;
+    canvas.height = isVertical ? targetW : targetH;
+
+    ctx.save();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.filter = `brightness(${studioBrightness}%)`;
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate((studioRotation * Math.PI) / 180);
+    ctx.drawImage(studioImg, sx, sy, sw, sh, -targetW / 2, -targetH / 2, targetW, targetH);
+    ctx.restore();
+  }
+
+  document.getElementById("pickPhotoBtn").addEventListener("click", () => {
+    document.getElementById("photoFileInput").click();
+  });
+
+  document.getElementById("photoFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        studioImg = img;
+        studioRotation = 0;
+        studioCropSquare = false;
+        studioBrightness = 100;
+        document.getElementById("brightnessSlider").value = 100;
+        document.getElementById("cropSquareBtn").classList.remove("active");
+        document.getElementById("canvasStudio").classList.add("active");
+        drawStudioCanvas();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("rotateLeftBtn").addEventListener("click", () => {
+    studioRotation = (studioRotation - 90) % 360;
+    drawStudioCanvas();
+  });
+
+  document.getElementById("rotateRightBtn").addEventListener("click", () => {
+    studioRotation = (studioRotation + 90) % 360;
+    drawStudioCanvas();
+  });
+
+  document.getElementById("cropSquareBtn").addEventListener("click", (e) => {
+    studioCropSquare = !studioCropSquare;
+    e.currentTarget.classList.toggle("active", studioCropSquare);
+    drawStudioCanvas();
+  });
+
+  document.getElementById("brightnessSlider").addEventListener("input", (e) => {
+    studioBrightness = Number(e.target.value) || 100;
+    drawStudioCanvas();
+  });
+
+  document.getElementById("confirmEditedBtn").addEventListener("click", () => {
+    if (!studioImg) return;
+    const canvas = document.getElementById("editCanvas");
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+    editorItems.push({
+      type: "new",
+      previewUrl: dataUrl,
+      base64: dataUrl,
+      mimeType: "image/jpeg"
+    });
+    resetCanvasStudio();
+    renderEditorGrid();
+    showToast("Photo added to list — click 'Save to Drive & Sheet' to apply");
+  });
+
+  document.getElementById("savePhotosDriveBtn").addEventListener("click", async () => {
+    if (!editingProduct || !adminPin) return;
+    const saveBtn = document.getElementById("savePhotosDriveBtn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    const keepUrls = editorItems.filter(i => i.type === "existing").map(i => i.rawUrl);
+    const newUploads = editorItems
+      .filter(i => i.type === "new")
+      .map(i => ({ base64: i.base64, mimeType: i.mimeType }));
+
+    try {
+      const res = await fetch(SHEET_API_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          pin: adminPin,
+          rowNumber: editingProduct.rowNumber || Number(editingProduct.id) + 1,
+          productName: editingProduct.name,
+          keepUrls,
+          newUploads
+        })
+      });
+
+      const result = await res.json();
+      if (!result.ok) {
+        throw new Error(result.error || "Failed to save");
+      }
+
+      const savedProductKey = editingProduct._key;
+      closePhotoEditor();
+      showToast("Photos updated in Drive & Sheet!");
+      await init();
+
+      if (currentProduct && currentProduct._key === savedProductKey) {
+        const refreshed = allProducts.find(p => p._key === savedProductKey);
+        if (refreshed) openDetail(refreshed);
+      }
+    } catch (err) {
+      alert("Error saving photos: " + err.message + "\n\nMake sure Apps Script doPost() is deployed as a New Version.");
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save to Drive & Sheet";
+    }
+  });
+
+  document.getElementById("detailEditPhotoBtn").addEventListener("click", () => {
+    if (currentProduct) openPhotoEditor(currentProduct);
+  });
+  document.getElementById("closeEditorBtn").addEventListener("click", closePhotoEditor);
+  document.getElementById("cancelEditorBtn").addEventListener("click", closePhotoEditor);
 
   /* Event Bindings */
   document.getElementById("searchInput").addEventListener("input", () => {
