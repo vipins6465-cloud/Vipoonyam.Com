@@ -41,6 +41,12 @@
     .zoom-box.zoomed img { transform: scale(2); }
     .zoom-hint { font-size: 0.8rem; color: #6b7280; text-align: center; margin-top: 6px; }
 
+    /* Amazon-style Thumbnails */
+    .thumb-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .thumb-btn { width: 58px; height: 58px; border: 2px solid #e5e7eb; border-radius: 6px; padding: 3px; background: #fff; cursor: pointer; overflow: hidden; }
+    .thumb-btn.active { border-color: #111827; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+
     .detail-info h2 { font-size: 1.4rem; margin-bottom: 8px; }
     .detail-price { font-size: 1.5rem; font-weight: 700; color: #059669; margin: 10px 0; }
     .detail-desc { color: #374151; margin-bottom: 18px; white-space: pre-line; }
@@ -79,6 +85,7 @@
           <img id="detailImg" src="" alt="">
         </div>
         <div class="zoom-hint">Click image to zoom in / out</div>
+        <div class="thumb-row" id="thumbRow"></div>
       </div>
       <div class="detail-info">
         <div class="card-cat" id="detailCat"></div>
@@ -98,7 +105,6 @@
 <footer>Vipoonyam.Com • Direct WhatsApp Ordering</footer>
 
 <script>
-  // === CONFIGURATION ===
   const WHATSAPP_NUMBER = "919999125294";
   const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwkbksu7WhhWDuTQOOPZ_lSxB7egTkrBQtY2iZ1EaaUPTzzoQ-qnqzXMP3znBbR8JhQGA/exec";
 
@@ -106,7 +112,6 @@
   let selectedCategory = "All";
   let currentProduct = null;
 
-  // Security helper: allow only safe http/https URLs
   function sanitizeUrl(url) {
     try {
       const parsed = new URL(String(url || "").trim());
@@ -178,7 +183,8 @@
       card.onclick = () => openDetail(product);
 
       const img = document.createElement("img");
-      img.src = sanitizeUrl(product.image);
+      const firstImg = Array.isArray(product.images) && product.images.length ? product.images[0] : product.image;
+      img.src = sanitizeUrl(firstImg);
       img.alt = String(product.name || "Product");
       img.loading = "lazy";
 
@@ -209,11 +215,37 @@
     document.getElementById("detail-view").style.display = "block";
 
     const zoomBox = document.getElementById("zoomBox");
+    const detailImg = document.getElementById("detailImg");
+    const thumbRow = document.getElementById("thumbRow");
     zoomBox.classList.remove("zoomed");
+    thumbRow.innerHTML = "";
 
-    const img = document.getElementById("detailImg");
-    img.src = sanitizeUrl(product.image);
-    img.alt = String(product.name || "");
+    const imgs = (Array.isArray(product.images) && product.images.length ? product.images : [product.image])
+      .map(sanitizeUrl)
+      .filter(Boolean);
+
+    detailImg.src = imgs[0] || "";
+    detailImg.alt = String(product.name || "");
+
+    if (imgs.length > 1) {
+      imgs.forEach((src, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "thumb-btn" + (idx === 0 ? " active" : "");
+        btn.type = "button";
+        const tImg = document.createElement("img");
+        tImg.src = src;
+        tImg.alt = "Thumbnail " + (idx + 1);
+        btn.appendChild(tImg);
+
+        btn.onclick = () => {
+          zoomBox.classList.remove("zoomed");
+          detailImg.src = src;
+          thumbRow.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        };
+        thumbRow.appendChild(btn);
+      });
+    }
 
     document.getElementById("detailCat").textContent = String(product.category || "General");
     document.getElementById("detailName").textContent = String(product.name || "");
@@ -242,7 +274,6 @@
     document.getElementById("waOrderBtn").href = url;
   }
 
-  // Event Listeners
   document.getElementById("searchInput").addEventListener("input", renderProducts);
   document.getElementById("qtyInput").addEventListener("input", updateWhatsAppLink);
   document.getElementById("backBtn").addEventListener("click", () => {
@@ -250,7 +281,6 @@
     document.getElementById("catalog-view").style.display = "block";
   });
 
-  // Amazon-style click-to-zoom + mouse pan
   const zoomBox = document.getElementById("zoomBox");
   const detailImg = document.getElementById("detailImg");
   zoomBox.addEventListener("click", () => zoomBox.classList.toggle("zoomed"));
