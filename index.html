@@ -109,7 +109,7 @@
 
     .search-box {
       flex: 1;
-      max-width: 440px;
+      max-width: 420px;
       position: relative;
     }
     .search-box input {
@@ -145,6 +145,19 @@
       gap: 8px;
       flex-shrink: 0;
     }
+    .add-listing-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+    .add-listing-btn:hover { background: var(--emerald-dark); }
+
     .admin-toggle-btn {
       height: 42px;
       padding: 0 14px;
@@ -388,7 +401,7 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .card-edit-photo-btn {
+    .card-edit-btn {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -402,7 +415,7 @@
       box-shadow: var(--shadow-sm);
       z-index: 5;
     }
-    .card-edit-photo-btn:hover { background: #b45309; }
+    .card-edit-btn:hover { background: #b45309; }
 
     .card-body {
       padding: 16px;
@@ -795,7 +808,7 @@
     }
     .wa-checkout-btn:hover { background: var(--wa-green-dark); }
 
-    /* Photo Editor Modal */
+    /* Listing & Product Editor Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -810,7 +823,7 @@
     .modal-overlay.open { display: flex; }
     .editor-modal {
       background: #fff;
-      width: min(680px, 100%);
+      width: min(700px, 100%);
       max-height: 92vh;
       border-radius: 20px;
       display: flex;
@@ -826,15 +839,45 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .editor-head h3 { font-size: 1.1rem; font-weight: 800; }
+    .editor-head h3 { font-size: 1.15rem; font-weight: 800; }
     .editor-body {
       padding: 18px 20px;
       overflow-y: auto;
       display: grid;
-      gap: 18px;
+      gap: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--obsidian);
     }
     .editor-section-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
@@ -851,7 +894,6 @@
       border-radius: 10px;
       padding: 6px;
       background: #fff;
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -859,7 +901,7 @@
     }
     .photo-tile img {
       width: 100%;
-      height: 82px;
+      height: 80px;
       object-fit: contain;
     }
     .photo-tile-actions {
@@ -881,7 +923,7 @@
     .upload-dropzone {
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       background: #f8fafc;
     }
@@ -892,7 +934,7 @@
       border: 0;
       padding: 9px 16px;
       border-radius: 9px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
@@ -912,12 +954,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 220px;
+      min-height: 200px;
       margin-bottom: 12px;
     }
     #editCanvas {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       object-fit: contain;
     }
     .studio-controls {
@@ -962,8 +1004,18 @@
       border-top: 1px solid var(--border);
       background: #f8fafc;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
+    }
+    .delete-prod-btn {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
     }
     .save-drive-btn {
       background: var(--obsidian);
@@ -1037,6 +1089,7 @@
       .detail-layout { grid-template-columns: 1fr; gap: 22px; }
       .zoom-box { height: 300px; }
       #detail-view { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1062,6 +1115,7 @@
     </div>
 
     <div class="nav-actions">
+      <button type="button" class="add-listing-btn" id="openNewListingBtn">+ Add Product</button>
       <button type="button" class="admin-toggle-btn" id="adminToggleBtn">Admin</button>
       <button type="button" class="cart-trigger" id="openCartBtn">
         <span>Cart</span>
@@ -1119,7 +1173,7 @@
   <div id="detail-view">
     <div class="detail-top-bar">
       <button type="button" class="back-btn" id="backBtn">← Back to Products</button>
-      <button type="button" class="detail-edit-btn" id="detailEditPhotoBtn" style="display:none;">Edit Photos</button>
+      <button type="button" class="detail-edit-btn" id="detailEditBtn" style="display:none;">Edit Listing</button>
     </div>
     <div class="detail-layout">
       <div>
@@ -1176,25 +1230,44 @@
   </aside>
 </div>
 
-<!-- Photo Editor Modal -->
-<div class="modal-overlay" id="photoEditorModal">
-  <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+<!-- Product Listing & Photo Editor Modal -->
+<div class="modal-overlay" id="listingModal">
+  <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="editor-head">
-      <h3 id="editorTitle">Edit Product Photos</h3>
-      <button type="button" class="close-btn" id="closeEditorBtn" aria-label="Close editor">×</button>
+      <h3 id="modalHeading">Add New Product</h3>
+      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
     </div>
     <div class="editor-body">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="fieldName">Product Name *</label>
+          <input type="text" id="fieldName" placeholder="e.g. Premium Microfiber Towel">
+        </div>
+        <div class="form-field">
+          <label for="fieldCategory">Category *</label>
+          <input type="text" id="fieldCategory" placeholder="e.g. Home & Kitchen">
+        </div>
+        <div class="form-field">
+          <label for="fieldPrice">Price (₹) *</label>
+          <input type="number" id="fieldPrice" min="0" step="1" placeholder="e.g. 199">
+        </div>
+        <div class="form-field full">
+          <label for="fieldDesc">Description</label>
+          <textarea id="fieldDesc" rows="3" placeholder="Product features, size, material..."></textarea>
+        </div>
+      </div>
+
       <div>
-        <div class="editor-section-title">Current & Queued Photos</div>
+        <div class="editor-section-title">Product Photos</div>
         <div class="existing-photo-grid" id="editorPhotoGrid"></div>
       </div>
 
       <div>
-        <div class="editor-section-title">Upload & Edit New Photo</div>
+        <div class="editor-section-title">Upload & Edit Photo</div>
         <div class="upload-dropzone">
           <input type="file" id="photoFileInput" accept="image/*">
-          <button type="button" class="upload-pick-btn" id="pickPhotoBtn">+ Choose Photo from Laptop/Phone</button>
-          <p style="font-size:0.8rem; color:var(--muted); margin-top:6px;">Select an image to rotate, crop square, or adjust brightness before saving</p>
+          <button type="button" class="upload-pick-btn" id="pickPhotoBtn">+ Choose Photo from Device</button>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:6px;">Rotate, crop 1:1, or adjust brightness before adding</p>
         </div>
       </div>
 
@@ -1212,13 +1285,18 @@
             <span>Light:</span>
             <input type="range" id="brightnessSlider" min="60" max="150" value="100" style="width:90px;">
           </label>
-          <button type="button" class="add-edited-btn" id="confirmEditedBtn">✓ Add to Product</button>
+          <button type="button" class="add-edited-btn" id="confirmEditedBtn">✓ Add Photo</button>
         </div>
       </div>
     </div>
     <div class="editor-foot">
-      <button type="button" class="btn-outline" id="cancelEditorBtn">Cancel</button>
-      <button type="button" class="save-drive-btn" id="savePhotosDriveBtn">Save to Drive & Sheet</button>
+      <div>
+        <button type="button" class="delete-prod-btn" id="deleteListingBtn" style="display:none;">Delete Product</button>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-outline" id="cancelModalBtn">Cancel</button>
+        <button type="button" class="save-drive-btn" id="saveListingBtn">Save Listing</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1246,8 +1324,8 @@
   let selectedCategory = "All";
   let currentProduct = null;
   let adminPin = "";
-  let editingProduct = null;
-  let editorItems = []; // { type: 'existing'|'new', previewUrl, rawUrl, base64, mimeType }
+  let editingProduct = null; // null = create mode, object = edit mode
+  let editorItems = [];
 
   // Canvas Studio State
   let studioImg = null;
@@ -1288,26 +1366,29 @@
   /* Admin Mode Toggle */
   document.getElementById("adminToggleBtn").addEventListener("click", () => {
     const btn = document.getElementById("adminToggleBtn");
+    const addBtn = document.getElementById("openNewListingBtn");
     if (adminPin) {
       adminPin = "";
       btn.classList.remove("active");
       btn.textContent = "Admin";
-      document.getElementById("detailEditPhotoBtn").style.display = "none";
+      addBtn.style.display = "none";
+      document.getElementById("detailEditBtn").style.display = "none";
       renderProducts();
-      showToast("Admin mode turned off");
+      showToast("Admin mode OFF");
       return;
     }
 
-    const entered = prompt("Enter Admin PIN to edit product photos (Default: 1234):");
+    const entered = prompt("Enter Admin PIN (Default: 1234):");
     if (!entered) return;
     adminPin = entered.trim();
     btn.classList.add("active");
     btn.textContent = "Admin ON";
+    addBtn.style.display = "inline-block";
     if (currentProduct) {
-      document.getElementById("detailEditPhotoBtn").style.display = "inline-block";
+      document.getElementById("detailEditBtn").style.display = "inline-block";
     }
     renderProducts();
-    showToast("Admin mode enabled — click 'Edit Photos' on any product");
+    showToast("Admin mode ON — Add or Edit listings anytime");
   });
 
   /* Cart Persistence */
@@ -1555,11 +1636,11 @@
       if (adminPin) {
         const editBtn = document.createElement("button");
         editBtn.type = "button";
-        editBtn.className = "card-edit-photo-btn";
-        editBtn.textContent = "Edit Photos";
+        editBtn.className = "card-edit-btn";
+        editBtn.textContent = "Edit Listing";
         editBtn.onclick = (e) => {
           e.stopPropagation();
-          openPhotoEditor(product);
+          openListingModal(product);
         };
         media.appendChild(editBtn);
       }
@@ -1603,7 +1684,7 @@
     currentProduct = product;
     document.getElementById("catalog-view").style.display = "none";
     document.getElementById("detail-view").style.display = "block";
-    document.getElementById("detailEditPhotoBtn").style.display = adminPin ? "inline-block" : "none";
+    document.getElementById("detailEditBtn").style.display = adminPin ? "inline-block" : "none";
 
     const zoomBox = document.getElementById("zoomBox");
     const detailImg = document.getElementById("detailImg");
@@ -1674,27 +1755,37 @@
     document.getElementById("waOrderBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  /* Photo Editor Logic */
-  function openPhotoEditor(product) {
+  /* Listing & Photo Editor Modal Logic */
+  function openListingModal(product = null) {
     editingProduct = product;
-    document.getElementById("editorTitle").textContent = `Edit Photos: ${product.name}`;
+    const isEdit = Boolean(product);
 
-    const displayUrls = Array.isArray(product.images) ? product.images : (product.image ? [product.image] : []);
-    const rawUrls = Array.isArray(product.rawImages) && product.rawImages.length ? product.rawImages : displayUrls;
+    document.getElementById("modalHeading").textContent = isEdit ? "Edit Product Listing" : "Add New Product";
+    document.getElementById("fieldName").value = isEdit ? String(product.name || "") : "";
+    document.getElementById("fieldCategory").value = isEdit ? String(product.category || "") : "";
+    document.getElementById("fieldPrice").value = isEdit ? Number(product.price || 0) : "";
+    document.getElementById("fieldDesc").value = isEdit ? String(product.description || "") : "";
+    document.getElementById("deleteListingBtn").style.display = isEdit ? "inline-block" : "none";
 
-    editorItems = displayUrls.map((disp, idx) => ({
-      type: "existing",
-      previewUrl: sanitizeUrl(disp),
-      rawUrl: rawUrls[idx] || disp
-    }));
+    if (isEdit) {
+      const displayUrls = Array.isArray(product.images) ? product.images : (product.image ? [product.image] : []);
+      const rawUrls = Array.isArray(product.rawImages) && product.rawImages.length ? product.rawImages : displayUrls;
+      editorItems = displayUrls.map((disp, idx) => ({
+        type: "existing",
+        previewUrl: sanitizeUrl(disp),
+        rawUrl: rawUrls[idx] || disp
+      }));
+    } else {
+      editorItems = [];
+    }
 
     resetCanvasStudio();
     renderEditorGrid();
-    document.getElementById("photoEditorModal").classList.add("open");
+    document.getElementById("listingModal").classList.add("open");
   }
 
-  function closePhotoEditor() {
-    document.getElementById("photoEditorModal").classList.remove("open");
+  function closeListingModal() {
+    document.getElementById("listingModal").classList.remove("open");
     editingProduct = null;
     editorItems = [];
     resetCanvasStudio();
@@ -1705,7 +1796,7 @@
     grid.innerHTML = "";
 
     if (editorItems.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem;">No photos selected. Upload a photo below.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem;">No photos yet. Upload a photo below.</div>`;
       return;
     }
 
@@ -1725,7 +1816,6 @@
         makePrimary.type = "button";
         makePrimary.className = "tile-btn";
         makePrimary.textContent = "★ Main";
-        makePrimary.title = "Set as main cover photo";
         makePrimary.onclick = () => {
           const [moved] = editorItems.splice(idx, 1);
           editorItems.unshift(moved);
@@ -1851,12 +1941,22 @@
     });
     resetCanvasStudio();
     renderEditorGrid();
-    showToast("Photo added to list — click 'Save to Drive & Sheet' to apply");
+    showToast("Photo added to listing");
   });
 
-  document.getElementById("savePhotosDriveBtn").addEventListener("click", async () => {
-    if (!editingProduct || !adminPin) return;
-    const saveBtn = document.getElementById("savePhotosDriveBtn");
+  document.getElementById("saveListingBtn").addEventListener("click", async () => {
+    if (!adminPin) return;
+    const name = document.getElementById("fieldName").value.trim();
+    const category = document.getElementById("fieldCategory").value.trim() || "General";
+    const price = Number(document.getElementById("fieldPrice").value || 0);
+    const description = document.getElementById("fieldDesc").value.trim();
+
+    if (!name) {
+      alert("Please enter Product Name.");
+      return;
+    }
+
+    const saveBtn = document.getElementById("saveListingBtn");
     saveBtn.disabled = true;
     saveBtn.textContent = "Saving...";
 
@@ -1865,45 +1965,82 @@
       .filter(i => i.type === "new")
       .map(i => ({ base64: i.base64, mimeType: i.mimeType }));
 
+    const isEdit = Boolean(editingProduct);
+
     try {
       const res = await fetch(SHEET_API_URL, {
         method: "POST",
         body: JSON.stringify({
+          action: isEdit ? "update" : "create",
           pin: adminPin,
-          rowNumber: editingProduct.rowNumber || Number(editingProduct.id) + 1,
-          productName: editingProduct.name,
+          rowNumber: isEdit ? (editingProduct.rowNumber || Number(editingProduct.id) + 1) : null,
+          name,
+          category,
+          price,
+          description,
           keepUrls,
           newUploads
         })
       });
 
       const result = await res.json();
-      if (!result.ok) {
-        throw new Error(result.error || "Failed to save");
-      }
+      if (!result.ok) throw new Error(result.error || "Failed to save listing");
 
-      const savedProductKey = editingProduct._key;
-      closePhotoEditor();
-      showToast("Photos updated in Drive & Sheet!");
+      const savedKey = isEdit ? editingProduct._key : null;
+      closeListingModal();
+      showToast(isEdit ? "Listing updated!" : "New product listed!");
       await init();
 
-      if (currentProduct && currentProduct._key === savedProductKey) {
-        const refreshed = allProducts.find(p => p._key === savedProductKey);
+      if (savedKey && currentProduct && currentProduct._key === savedKey) {
+        const refreshed = allProducts.find(p => p._key === savedKey);
         if (refreshed) openDetail(refreshed);
       }
     } catch (err) {
-      alert("Error saving photos: " + err.message + "\n\nMake sure Apps Script doPost() is deployed as a New Version.");
+      alert("Error: " + err.message + "\n\nEnsure Apps Script doPost() is deployed as a New Version.");
     } finally {
       saveBtn.disabled = false;
-      saveBtn.textContent = "Save to Drive & Sheet";
+      saveBtn.textContent = "Save Listing";
     }
   });
 
-  document.getElementById("detailEditPhotoBtn").addEventListener("click", () => {
-    if (currentProduct) openPhotoEditor(currentProduct);
+  document.getElementById("deleteListingBtn").addEventListener("click", async () => {
+    if (!editingProduct || !adminPin) return;
+    if (!confirm(`Delete "${editingProduct.name}" from store?`)) return;
+
+    const delBtn = document.getElementById("deleteListingBtn");
+    delBtn.disabled = true;
+    delBtn.textContent = "Deleting...";
+
+    try {
+      const res = await fetch(SHEET_API_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "delete",
+          pin: adminPin,
+          rowNumber: editingProduct.rowNumber || Number(editingProduct.id) + 1
+        })
+      });
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.error || "Delete failed");
+
+      closeListingModal();
+      showCatalogView();
+      showToast("Product deleted");
+      await init();
+    } catch (err) {
+      alert("Error deleting product: " + err.message);
+    } finally {
+      delBtn.disabled = false;
+      delBtn.textContent = "Delete Product";
+    }
   });
-  document.getElementById("closeEditorBtn").addEventListener("click", closePhotoEditor);
-  document.getElementById("cancelEditorBtn").addEventListener("click", closePhotoEditor);
+
+  document.getElementById("openNewListingBtn").addEventListener("click", () => openListingModal(null));
+  document.getElementById("detailEditBtn").addEventListener("click", () => {
+    if (currentProduct) openListingModal(currentProduct);
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", closeListingModal);
+  document.getElementById("cancelModalBtn").addEventListener("click", closeListingModal);
 
   /* Event Bindings */
   document.getElementById("searchInput").addEventListener("input", () => {
