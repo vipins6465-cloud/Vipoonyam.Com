@@ -242,6 +242,7 @@
 
     const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
     const payload = {
+      action: "order",
       Product_ID: currentOrder.id,
       Product_Name: currentOrder.name,
       Unit_Price: currentOrder.price,
@@ -253,11 +254,8 @@
     };
 
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      const params = new URLSearchParams(payload);
+      const res = await fetch(`${SCRIPT_URL}?${params.toString()}`);
       const result = await res.json();
 
       if (result.status === "success") {
@@ -271,7 +269,7 @@
       }
     } catch (err) {
       status.className = "status-msg status-err";
-      status.innerText = "Unable to submit automatically. Please call/WhatsApp us at +91 9999125294 to confirm your order.";
+      status.innerText = "Error: " + err.message + " — Please call/WhatsApp +91 9999125294.";
       status.style.display = "block";
       btn.disabled = false;
       btn.innerText = "Retry Order";
