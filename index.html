@@ -1,22 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vipoonyam.com | Online Shopping</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#090d16;color:#f8fafc}header{background:#111827;border-bottom:1px solid #1f2937;padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.wrap{max-width:1100px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px;display:flex;flex-direction:column}.zbox{height:150px;background:#1f2937;border-radius:10px;overflow:hidden;display:grid;place-items:center;position:relative;cursor:zoom-in}.zbox img{width:100%;height:100%;object-fit:contain;transition:transform .15s}.zbox:hover img,.zbox.on img{transform:scale(2.2)}.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:center;justify-content:center;padding:14px}.ov.open{display:flex}.box{background:#111827;border:1px solid #374151;border-radius:16px;width:min(520px,100%);max-height:92vh;overflow-y:auto;padding:18px}.inp{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#fff;margin-top:6px}</style></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vipoonyam | Daily Home & Kitchen Essentials</title>
+  <meta name="description" content="Shop quality single items and value combos at Vipoonyam. Fast delivery across India & easy returns.">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f5f7fa; color: #1e293b; }
+    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+    .trust-bar { font-size: 13px; color: #cbd5e1; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .section-title { margin: 24px 0 12px; font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
+    .badge-combo { background: #fef3c7; color: #b45309; }
+    .badge-single { background: #e0f2fe; color: #0369a1; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .desc { font-size: 13px; color: #64748b; margin: 0 0 12px; }
+    .price { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+    .price del { font-size: 13px; color: #94a3b8; font-weight: 400; margin-left: 6px; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn:hover { background: #1d4ed8; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-box { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 400px; }
+    .modal-box input, .modal-box textarea { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .close-btn { background: #e2e8f0; color: #1e293b; margin-top: 8px; }
+    .status-msg { font-size: 13px; margin-top: 10px; padding: 8px; border-radius: 6px; display: none; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-err { background: #fee2e2; color: #991b1b; }
+    footer { background: #e2e8f0; padding: 18px 20px; text-align: center; font-size: 13px; margin-top: 40px; color: #334155; line-height: 1.6; }
+  </style>
+</head>
 <body>
-<header><b style="font-size:20px;color:#fbbf24;cursor:pointer" onclick="sc='All';q.value='';R()">🛍️ Vipoonyam.com</b><input id="q" oninput="R()" placeholder="Search products..." style="flex:1;min-width:150px;max-width:340px;padding:8px 12px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#fff"><button onclick="openCart()" style="background:#fbbf24;color:#090d16;border:0;padding:8px 14px;border-radius:8px;font-weight:800;cursor:pointer">🛒 Cart (<span id="cc">0</span>)</button></header>
-<div class="wrap">
-  <div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:16px;padding:18px;margin-bottom:14px"><h2 style="margin:0 0 4px;color:#fde68a">Vipoonyam.com — Premium Store</h2><p style="margin:0;color:#c7d2fe;font-size:13px">Everyday needs, at your doorstep • 📞 <a href="tel:9999125294" style="color:#fbbf24">9999125294</a></p></div>
-  <div id="cats" style="display:flex;gap:8px;overflow-x:auto;margin-bottom:14px"></div>
-  <div id="grid" class="grid"><p>Loading products...</p></div>
+
+<header>
+  <div class="brand">Vipoonyam</div>
+  <div class="trust-bar">Free Delivery Above ₹499 | GST Registered | 7-Day Easy Return</div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" onclick="filterItems('all', this)">All Products</button>
+    <button class="tab" onclick="filterItems('combo', this)">Value Combos (Save More)</button>
+    <button class="tab" onclick="filterItems('single', this)">Single Listings</button>
+  </div>
+
+  <div id="combo-section">
+    <h2 class="section-title">Value Combo Packs</h2>
+    <div class="grid" id="combo-grid"></div>
+  </div>
+
+  <div id="single-section">
+    <h2 class="section-title">Single Essentials</h2>
+    <div class="grid" id="single-grid"></div>
+  </div>
 </div>
-<div id="vOv" class="ov" onclick="if(event.target===this)this.classList.remove('open')"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="vCat" style="color:#fbbf24;font-size:12px"></b><button onclick="vOv.classList.remove('open')" style="background:#374151;color:#fff;border:0;border-radius:50%;width:28px;height:28px;cursor:pointer">×</button></div><div class="zbox" style="height:260px;background:#090d16" onmousemove="zm(event,this)" onclick="this.classList.toggle('on')"><img id="vImg" src=""></div><div id="vTh" style="display:flex;gap:8px;margin-top:8px;overflow-x:auto"></div><h3 id="vName" style="margin:10px 0 4px"></h3><b id="vPrice" style="color:#34d399;font-size:20px"></b><p id="vDesc" style="color:#cbd5e1;font-size:13px;white-space:pre-line;margin:8px 0 14px"></p><div style="display:flex;gap:8px"><button id="vAdd" style="flex:1;padding:10px;border:0;border-radius:8px;background:#4f46e5;color:#fff;font-weight:800;cursor:pointer">+ Cart</button><button id="vWa" style="padding:10px 14px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">Order on WhatsApp</button></div></div></div>
-<div id="cOv" class="ov" style="justify-content:flex-end;padding:0" onclick="if(event.target===this)this.classList.remove('open')"><div class="box" style="width:min(380px,100%);height:100%;max-height:100%;border-radius:0;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center"><b>Your Cart</b><button onclick="cOv.classList.remove('open')" style="background:#374151;color:#fff;border:0;border-radius:50%;width:28px;height:28px;cursor:pointer">×</button></div><div id="ci" style="flex:1;overflow-y:auto;margin:10px 0"></div><div id="ct"></div></div></div>
+
+<!-- Direct Email Order Modal -->
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <h3 style="margin-top:0;">Confirm Your Order</h3>
+    <p id="selectedItemText" style="font-size:14px; font-weight:600; color:#2563eb;"></p>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <input type="text" id="custName" placeholder="Your Full Name" required>
+      <input type="tel" id="custPhone" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" required>
+      <input type="email" id="custEmail" placeholder="Your Email (for order receipt)" required>
+      <textarea id="custAddress" rows="3" placeholder="Complete Delivery Address & Pincode" required></textarea>
+      <button type="submit" id="submitBtn" class="btn">Place Order</button>
+      <button type="button" class="btn close-btn" onclick="closeModal()">Cancel</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <strong>Vipoonyam</strong> — Dispatch in 24–48 Hours | Delivery: 3–5 Working Days<br>
+  Customer Support & Orders: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | Call / WhatsApp: <a href="tel:+919999125294">+91 9999125294</a>
+</footer>
+
 <script>
-const API="https://script.google.com/macros/s/AKfycby2J8NpypK1km8kN21ccXT-cGi-YuV0kDzyncOEtZ_yZxEZHel06BcPLBnkt-_n2CyQ/exec",WA="919999125294";
-let P=[],sc="All",cart=JSON.parse(localStorage.getItem("vpCart")||"{}");
-const sv=()=>{localStorage.setItem("vpCart",JSON.stringify(cart));cc.textContent=Object.values(cart).reduce((a,b)=>a+b,0);},zm=(e,b)=>{const r=b.getBoundingClientRect(),i=b.querySelector("img");if(i)i.style.transformOrigin=`${((e.clientX-r.left)/r.width)*100}% ${((e.clientY-r.top)/r.height)*100}%`;};
-const R=()=>{cats.innerHTML=["All",...new Set(P.map(x=>x.c))].map(x=>`<button onclick="sc='${x}';R()" style="padding:6px 13px;border-radius:99px;border:1px solid #374151;background:${sc===x?'#fbbf24':'#1f2937'};color:${sc===x?'#090d16':'#fff'};font-weight:700;cursor:pointer;white-space:nowrap">${x}</button>`).join("");const f=P.filter(x=>(sc==="All"||x.c===sc)&&(x.n+x.c+x.desc).toLowerCase().includes(q.value.toLowerCase()));grid.innerHTML=f.length?f.map(x=>`<div class="card"><div class="zbox" onmousemove="zm(event,this)" onclick="openView('${x.id}')">${x.img?`<img src="${x.img}">`:'<span style="font-size:44px">🛍️</span>'}${x.imgs.length>1?`<span style="position:absolute;bottom:6px;right:6px;background:#090d16cc;color:#fbbf24;font-size:10px;padding:2px 6px;border-radius:99px">+${x.imgs.length}</span>`:""}</div><small style="color:#9ca3af;margin-top:8px">${x.c}</small><b onclick="openView('${x.id}')" style="margin:4px 0;font-size:14px;cursor:pointer">${x.n}</b><b style="color:#34d399;font-size:18px;margin-top:auto">₹${x.p}</b><div style="display:flex;gap:6px;margin-top:8px"><button onclick="cart['${x.id}']=(cart['${x.id}']||0)+1;sv()" style="flex:1;padding:8px;border:0;border-radius:8px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer">+ Cart</button><button onclick="waOrder('1x ${x.n} (₹${x.p})',${x.p})" style="padding:8px 10px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer">WhatsApp</button></div></div>`).join(""):"<p>No products found.</p>";};
-const openView=id=>{const x=P.find(i=>i.id===id);if(!x)return;vCat.textContent=x.c;vName.textContent=x.n;vPrice.textContent="₹"+x.p;vDesc.textContent=x.desc;const l=x.imgs.length?x.imgs:(x.img?[x.img]:[]);vImg.src=l[0]||"";vTh.innerHTML=l.map(s=>`<img src="${s}" onclick="vImg.src='${s}'" style="width:52px;height:52px;object-fit:contain;background:#090d16;border:1px solid #374151;border-radius:6px;cursor:pointer">`).join("");vAdd.onclick=()=>{cart[x.id]=(cart[x.id]||0)+1;sv();vOv.classList.remove("open");};vWa.onclick=()=>waOrder(`1x ${x.n} (₹${x.p})`,x.p);vOv.classList.add("open");};
-const openCart=()=>{const e=Object.entries(cart).filter(([,v])=>v>0);let t=0;ci.innerHTML=e.length?e.map(([id,q])=>{const x=P.find(i=>i.id===id);if(!x)return"";t+=x.p*q;return`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1f2937"><span><b>${x.n}</b><br><small>₹${x.p} × ${q}</small></span><div><button onclick="cart['${id}']--;if(cart['${id}']<=0)delete cart['${id}'];sv();openCart()">−</button> <button onclick="cart['${id}']++;sv();openCart()">+</button></div></div>`;}).join(""):"<p>Cart empty</p>";ct.innerHTML=e.length?`<input id="cN" class="inp" placeholder="Name"><input id="cP" class="inp" placeholder="Phone/Address" style="margin-bottom:8px"><b>Total: ₹${t}</b><button onclick="waOrder(Object.entries(cart).filter(([,v])=>v>0).map(([i,q])=>{const p=P.find(x=>x.id===i);return p?p.n+' x '+q+' = ₹'+p.p*q:'';}).join('\\n'),${t},cN.value,cP.value)" style="width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">Checkout on WhatsApp</button>`:"";cOv.classList.add("open");};
-const waOrder=(sum,tot,nm="Customer",phn="")=>{fetch(API,{method:"POST",body:JSON.stringify({customerName:nm,customerPhone:phn,itemsSummary:sum,total:tot})}).catch(()=>{});window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hello Vipoonyam.com, Order:\n\n${sum}\n\nTotal: ₹${tot}\nName: ${nm}\nAddress: ${phn}`)}`,"_blank");};sv();fetch(API).then(r=>r.json()).then(d=>{P=d.map((x,i)=>({id:String(x.id||i+1),n:String(x.name||""),c:String(x.category||"General"),p:Number(x.price||0),desc:String(x.description||""),img:x.image||"",imgs:x.images||[]}));R();}).catch(()=>grid.innerHTML="<p>Failed to load</p>");
-</script></body></html>
+  const OWNER_EMAIL = "vipins6465@gmail.com";
+
+  const products = [
+    // Combo Listings
+    { id: "VP-C1", type: "combo", name: "Complete Kitchen Starter Combo", desc: "1 Heavy-Duty Chopper + 4 Microfiber Cloths + 1 Silicone Spatula", price: 549, mrp: 899 },
+    { id: "VP-C2", type: "combo", name: "Home Cleaning Super Saver Pack", desc: "Pack of 8 Microfiber Cloths + 2 Lint-Free Glass Wipers", price: 449, mrp: 749 },
+    { id: "VP-C3", type: "combo", name: "Chopper & Storage Duo Combo", desc: "1 Large Push Chopper + Set of 3 Airtight Kitchen Containers", price: 599, mrp: 999 },
+
+    // Single Listings
+    { id: "VP-S1", type: "single", name: "Heavy-Duty Vegetable Chopper (900ml)", desc: "Stainless steel blades, unbreakable ABS body, easy pull cord.", price: 299, mrp: 499 },
+    { id: "VP-S2", type: "single", name: "Microfiber Cleaning Cloth (Pack of 4)", desc: "350 GSM super absorbent, scratch-free for kitchen & car.", price: 249, mrp: 399 },
+    { id: "VP-S3", type: "single", name: "Multipurpose Oil Dispenser Bottle (1L)", desc: "Leak-proof nozzle with clear measurement markings.", price: 229, mrp: 399 },
+    { id: "VP-S4", type: "single", name: "Silicone Sink Organizer & Drain Tray", desc: "Quick-dry anti-slip holder for soap, sponge & scrubber.", price: 199, mrp: 349 }
+  ];
+
+  let currentOrder = {};
+
+  function renderCards(list, targetId) {
+    document.getElementById(targetId).innerHTML = list.map(p => `
+      <div class="card">
+        <div>
+          <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
+            ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
+          </span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+        </div>
+        <div>
+          <div class="price">₹${p.price} <del>₹${p.mrp}</del></div>
+          <button class="btn" onclick="openOrder('${p.id}', '${p.name}', ${p.price})">Order Now</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  renderCards(products.filter(p => p.type === "combo"), "combo-grid");
+  renderCards(products.filter(p => p.type === "single"), "single-grid");
+
+  function filterItems(type, btn) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("combo-section").style.display = (type === "all" || type === "combo") ? "block" : "none";
+    document.getElementById("single-section").style.display = (type === "all" || type === "single") ? "block" : "none";
+  }
+
+  function openOrder(id, name, price) {
+    currentOrder = { id, name, price };
+    document.getElementById("selectedItemText").innerText = `${name} — ₹${price}`;
+    document.getElementById("statusMsg").style.display = "none";
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("submitBtn").innerText = "Place Order";
+    document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+  }
+
+  async function submitOrder(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("statusMsg");
+    btn.disabled = true;
+    btn.innerText = "Sending Order...";
+
+    const payload = {
+      _subject: `New Vipoonyam Order: ${currentOrder.name} (${currentOrder.id})`,
+      _replyto: document.getElementById("custEmail").value.trim(),
+      Product_ID: currentOrder.id,
+      Product_Name: currentOrder.name,
+      Amount: `₹${currentOrder.price}`,
+      Customer_Name: document.getElementById("custName").value.trim(),
+      Mobile_Number: document.getElementById("custPhone").value.trim(),
+      Customer_Email: document.getElementById("custEmail").value.trim(),
+      Delivery_Address: document.getElementById("custAddress").value.trim()
+    };
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        status.className = "status-msg status-ok";
+        status.innerText = "Order confirmed! We have received your details and will contact you shortly on 9999125294.";
+        status.style.display = "block";
+        document.getElementById("orderForm").reset();
+        btn.innerText = "Order Placed";
+      } else {
+        throw new Error("Submission failed");
+      }
+    } catch (err) {
+      status.className = "status-msg status-err";
+      status.innerText = "Could not send automatically. Please call/WhatsApp us at 9999125294 to confirm.";
+      status.style.display = "block";
+      btn.disabled = false;
+      btn.innerText = "Retry Order";
+    }
+  }
+</script>
+</body>
+</html>
