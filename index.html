@@ -18,9 +18,14 @@
     .section-title { margin: 24px 0 14px; font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
-    .prod-img { width: 100%; height: 220px; object-fit: contain; border-radius: 8px; margin-bottom: 8px; background: #f1f5f9; }
+
+    /* Image Zoom Container (Desktop Hover + Mobile Tap Lightbox) */
+    .img-zoom-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; border-radius: 8px; margin-bottom: 8px; background: #f1f5f9; cursor: zoom-in; }
+    .prod-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.15s ease-out; transform-origin: center center; display: block; }
+    .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 12px; pointer-events: none; }
+
     .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 4px; }
-    .thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 1.5px solid #cbd5e1; }
+    .thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 1.5px solid #cbd5e1; flex-shrink: 0; }
     .thumbs img:hover { border-color: #2563eb; }
     .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
     .badge-combo { background: #fef3c7; color: #b45309; }
@@ -44,6 +49,19 @@
     .status-ok { background: #dcfce7; color: #166534; }
     .status-err { background: #fee2e2; color: #991b1b; }
     .loader { text-align: center; padding: 50px 20px; color: #64748b; font-weight: 600; }
+
+    /* Fullscreen Lightbox (Mobile Pinch/Double-Tap & Desktop Full View) */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 200; flex-direction: column; justify-content: space-between; padding: 14px; }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; color: #f8fafc; font-size: 13px; gap: 10px; }
+    .lb-actions { display: flex; gap: 8px; }
+    .lb-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pinch-zoom pan-x pan-y; position: relative; }
+    .lb-stage img { max-width: 100%; max-height: 75vh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; }
+    .lb-stage img.zoomed { transform: scale(2.3); cursor: zoom-out; max-width: none; max-height: none; }
+    .lb-thumbs { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding-top: 8px; }
+    .lb-thumbs img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; opacity: 0.75; }
+    .lb-thumbs img.active { border-color: #38bdf8; opacity: 1; }
+
     footer { background: #e2e8f0; padding: 22px 20px; text-align: center; font-size: 13px; margin-top: 48px; color: #334155; line-height: 1.7; }
     .policy-links { margin-top: 8px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .policy-links a { color: #1d4ed8; text-decoration: underline; cursor: pointer; font-weight: 600; }
@@ -76,6 +94,21 @@
   </div>
 </div>
 
+<!-- Fullscreen Image Zoom Lightbox -->
+<div class="lightbox" id="imageLightbox">
+  <div class="lb-top">
+    <span id="lbHint">Pinch or Double-Tap to Zoom</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbZoomToggle" onclick="toggleLightboxZoom()">Zoom 2.3x</button>
+      <button type="button" class="lb-btn" onclick="closeLightbox()">✕ Close</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="" alt="Product Zoom" onclick="toggleLightboxZoom()">
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
 <!-- Order Confirmation Modal -->
 <div class="modal" id="orderModal">
   <div class="modal-box">
@@ -98,7 +131,7 @@
       <input type="tel" id="custPhone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
 
       <label for="custEmail">Email Address (for order receipt)</label>
-      <input type="email" id="custEmail" placeholder="you@example.com" required>
+      <input type="email" id="custEmail" placeholder="you@example.com" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,6}" required>
 
       <label for="custAddress">Complete Delivery Address with Pincode</label>
       <textarea id="custAddress" rows="3" placeholder="House/Flat No, Street, City, State - Pincode" required></textarea>
@@ -136,10 +169,12 @@
 </footer>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyuMWwlF62Dj-d0W6r7fBhVMoi1k8aqoyVs27CaEtvtrGYhhcHizn58G1WTqqlymup0/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFldO0FP642G_041q0T-qrhV-0phb8gILatLh3ot57tLSFN-AqA117dte4TX5bxko5/exec";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='15'>Vipoonyam Product</text></svg>";
+  const IS_TOUCH_DEVICE = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
   let currentOrder = {};
+  let productGalleryMap = {};
 
   async function loadProducts() {
     try {
@@ -175,17 +210,27 @@
 
   function renderCards(list, targetId) {
     document.getElementById(targetId).innerHTML = list.map((p, idx) => {
-      const mainImg = p.images && p.images.length ? p.images[0] : FALLBACK_IMG;
+      const imgs = (p.images && p.images.length) ? p.images : [FALLBACK_IMG];
+      const mainImg = imgs[0];
       const imgId = `${targetId}-img-${idx}`;
+      productGalleryMap[imgId] = imgs;
+
       const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-      const thumbHtml = (p.images && p.images.length > 1)
-        ? `<div class="thumbs">${p.images.map(src => `<img src="${src}" onerror="this.style.display='none'" onclick="document.getElementById('${imgId}').src='${src}'" loading="lazy">`).join("")}</div>`
+      const thumbHtml = (imgs.length > 1)
+        ? `<div class="thumbs">${imgs.map(src => `<img src="${src}" onerror="this.style.display='none'" onclick="switchCardImage('${imgId}', '${src}')" loading="lazy">`).join("")}</div>`
         : "";
+      const hintLabel = IS_TOUCH_DEVICE ? "Tap to Zoom" : "Hover to Zoom";
 
       return `
         <div class="card">
           <div>
-            <img id="${imgId}" src="${mainImg}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="prod-img" loading="lazy">
+            <div class="img-zoom-wrap"
+                 onmousemove="desktopZoomMove(event, '${imgId}')"
+                 onmouseleave="desktopZoomReset('${imgId}')"
+                 onclick="openLightbox('${imgId}')">
+              <img id="${imgId}" src="${mainImg}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="prod-img" loading="lazy">
+              <span class="zoom-hint">${hintLabel}</span>
+            </div>
             ${thumbHtml}
             <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
               ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
@@ -204,6 +249,79 @@
         </div>
       `;
     }).join("");
+  }
+
+  function switchCardImage(imgId, src) {
+    const imgEl = document.getElementById(imgId);
+    if (imgEl) {
+      imgEl.src = src;
+      desktopZoomReset(imgId);
+    }
+  }
+
+  /* Laptop / Desktop Hover Cursor-Follow Zoom */
+  function desktopZoomMove(e, imgId) {
+    if (IS_TOUCH_DEVICE) return;
+    const wrap = e.currentTarget;
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    const rect = wrap.getBoundingClientRect();
+    const xPercent = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPercent = ((e.clientY - rect.top) / rect.height) * 100;
+    img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+    img.style.transform = "scale(2.2)";
+  }
+
+  function desktopZoomReset(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    img.style.transformOrigin = "center center";
+    img.style.transform = "scale(1)";
+  }
+
+  /* Mobile Phone & Fullscreen Lightbox Zoom */
+  function openLightbox(imgId) {
+    const currentImg = document.getElementById(imgId);
+    const activeSrc = currentImg ? currentImg.src : FALLBACK_IMG;
+    const gallery = productGalleryMap[imgId] || [activeSrc];
+
+    const lbImg = document.getElementById("lbImg");
+    lbImg.src = activeSrc;
+    lbImg.classList.remove("zoomed");
+    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
+    document.getElementById("lbHint").innerText = IS_TOUCH_DEVICE ? "Pinch or Tap Image to Zoom" : "Click Image to Toggle Zoom";
+
+    const thumbsContainer = document.getElementById("lbThumbs");
+    if (gallery.length > 1) {
+      thumbsContainer.innerHTML = gallery.map(src =>
+        `<img src="${src}" class="${src === activeSrc ? 'active' : ''}" onerror="this.style.display='none'" onclick="selectLightboxThumb(this, '${src}')">`
+      ).join("");
+    } else {
+      thumbsContainer.innerHTML = "";
+    }
+
+    document.getElementById("imageLightbox").style.display = "flex";
+  }
+
+  function selectLightboxThumb(thumbEl, src) {
+    const lbImg = document.getElementById("lbImg");
+    lbImg.src = src;
+    lbImg.classList.remove("zoomed");
+    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
+    document.querySelectorAll("#lbThumbs img").forEach(el => el.classList.remove("active"));
+    thumbEl.classList.add("active");
+  }
+
+  function toggleLightboxZoom() {
+    const lbImg = document.getElementById("lbImg");
+    const btn = document.getElementById("lbZoomToggle");
+    const isZoomed = lbImg.classList.toggle("zoomed");
+    btn.innerText = isZoomed ? "Reset 1x" : "Zoom 2.3x";
+  }
+
+  function closeLightbox() {
+    document.getElementById("imageLightbox").style.display = "none";
+    document.getElementById("lbImg").classList.remove("zoomed");
   }
 
   function filterItems(type, btn) {
