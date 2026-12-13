@@ -4,49 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vipoonyam | Daily Home & Kitchen Essentials</title>
-  <meta name="description" content="Shop quality single items and value combos at Vipoonyam. Fast delivery across India & easy returns.">
+  <meta name="description" content="Shop durable daily home & kitchen essentials and value combos at Vipoonyam. Fast dispatch across India & 7-day easy returns.">
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f5f7fa; color: #1e293b; }
-    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
-    .trust-bar { font-size: 13px; color: #cbd5e1; }
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 50; }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
+    .trust-bar { font-size: 12.5px; color: #cbd5e1; }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
     .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tab { padding: 8px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .tab { padding: 8px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
     .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .section-title { margin: 24px 0 12px; font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
-    .prod-img { width: 100%; height: 210px; object-fit: contain; border-radius: 8px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .section-title { margin: 24px 0 14px; font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .prod-img { width: 100%; height: 220px; object-fit: contain; border-radius: 8px; margin-bottom: 8px; background: #f1f5f9; }
     .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 4px; }
-    .thumbs img { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 1px solid #cbd5e1; }
+    .thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 1.5px solid #cbd5e1; }
+    .thumbs img:hover { border-color: #2563eb; }
     .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
     .badge-combo { background: #fef3c7; color: #b45309; }
     .badge-single { background: #e0f2fe; color: #0369a1; }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .desc { font-size: 13px; color: #64748b; margin: 0 0 12px; line-height: 1.4; }
-    .price { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
-    .price del { font-size: 13px; color: #94a3b8; font-weight: 400; margin-left: 6px; }
-    .btn { background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; }
+    .desc { font-size: 13px; color: #475569; margin: 0 0 14px; line-height: 1.45; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .price { font-size: 20px; font-weight: 800; color: #0f172a; }
+    .mrp { font-size: 13px; color: #94a3b8; text-decoration: line-through; }
+    .off { font-size: 12px; font-weight: 700; color: #16a34a; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 7px; font-weight: 600; font-size: 14px; cursor: pointer; width: 100%; }
     .btn:hover { background: #1d4ed8; }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-box { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 400px; }
-    .modal-box input, .modal-box textarea { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-box { background: #fff; padding: 22px; border-radius: 12px; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; }
+    .modal-box label { font-size: 12.5px; font-weight: 600; color: #334155; display: block; margin-top: 8px; }
+    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 9px 10px; margin: 4px 0 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    .total-box { background: #f1f5f9; padding: 10px 12px; border-radius: 6px; font-weight: 700; display: flex; justify-content: space-between; margin: 10px 0; }
     .close-btn { background: #e2e8f0; color: #1e293b; margin-top: 8px; }
-    .status-msg { font-size: 13px; margin-top: 10px; padding: 8px; border-radius: 6px; display: none; }
+    .status-msg { font-size: 13px; margin-top: 10px; padding: 10px; border-radius: 6px; display: none; line-height: 1.4; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-err { background: #fee2e2; color: #991b1b; }
-    .loader { text-align: center; padding: 40px; color: #64748b; font-weight: 600; }
-    footer { background: #e2e8f0; padding: 18px 20px; text-align: center; font-size: 13px; margin-top: 40px; color: #334155; line-height: 1.6; }
+    .loader { text-align: center; padding: 50px 20px; color: #64748b; font-weight: 600; }
+    footer { background: #e2e8f0; padding: 22px 20px; text-align: center; font-size: 13px; margin-top: 48px; color: #334155; line-height: 1.7; }
+    .policy-links { margin-top: 8px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .policy-links a { color: #1d4ed8; text-decoration: underline; cursor: pointer; font-weight: 600; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="brand">Vipoonyam</div>
-  <div class="trust-bar">Free Delivery Above ₹349 | GST Registered | 7-Day Easy Return</div>
+  <div class="trust-bar">Free Shipping Above ₹349 | GST Compliant | 7-Day Easy Return</div>
 </header>
 
 <div class="container">
@@ -56,7 +63,7 @@
     <button class="tab" onclick="filterItems('single', this)">Single Listings</button>
   </div>
 
-  <div id="loading" class="loader">Loading Vipoonyam Products...</div>
+  <div id="loading" class="loader">Loading Vipoonyam Store...</div>
 
   <div id="combo-section" style="display:none;">
     <h2 class="section-title">Value Combo Deals</h2>
@@ -69,37 +76,76 @@
   </div>
 </div>
 
-<!-- Order Modal -->
+<!-- Order Confirmation Modal -->
 <div class="modal" id="orderModal">
   <div class="modal-box">
-    <h3 style="margin-top:0;">Confirm Your Order</h3>
-    <p id="selectedItemText" style="font-size:14px; font-weight:600; color:#2563eb;"></p>
+    <h3 style="margin:0 0 4px;">Confirm Your Order</h3>
+    <p id="selectedItemText" style="font-size:13.5px; font-weight:600; color:#2563eb; margin:0 0 8px;"></p>
     <form id="orderForm" onsubmit="submitOrder(event)">
-      <input type="text" id="custName" placeholder="Your Full Name" required>
-      <input type="tel" id="custPhone" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" required>
-      <input type="email" id="custEmail" placeholder="Your Email (for order confirmation)" required>
-      <textarea id="custAddress" rows="3" placeholder="Complete Delivery Address & Pincode" required></textarea>
-      <button type="submit" id="submitBtn" class="btn">Place Order</button>
+      <label for="custQty">Quantity</label>
+      <select id="custQty" onchange="updateTotal()">
+        <option value="1">1 Unit</option>
+        <option value="2">2 Units</option>
+        <option value="3">3 Units</option>
+        <option value="4">4 Units</option>
+        <option value="5">5 Units</option>
+      </select>
+
+      <label for="custName">Full Name</label>
+      <input type="text" id="custName" placeholder="Enter your full name" required>
+
+      <label for="custPhone">10-Digit Mobile Number</label>
+      <input type="tel" id="custPhone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+
+      <label for="custEmail">Email Address (for order receipt)</label>
+      <input type="email" id="custEmail" placeholder="you@example.com" required>
+
+      <label for="custAddress">Complete Delivery Address with Pincode</label>
+      <textarea id="custAddress" rows="3" placeholder="House/Flat No, Street, City, State - Pincode" required></textarea>
+
+      <div class="total-box">
+        <span>Total Payable:</span>
+        <span id="totalPriceText">₹0</span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn">Confirm Order</button>
       <button type="button" class="btn close-btn" onclick="closeModal()">Cancel</button>
       <div id="statusMsg" class="status-msg"></div>
     </form>
   </div>
 </div>
 
+<!-- Policy Modal -->
+<div class="modal" id="policyModal">
+  <div class="modal-box">
+    <h3 id="policyTitle" style="margin-top:0;">Policy</h3>
+    <p id="policyBody" style="font-size:13.5px; color:#334155; line-height:1.55;"></p>
+    <button type="button" class="btn close-btn" onclick="document.getElementById('policyModal').style.display='none'">Close</button>
+  </div>
+</div>
+
 <footer>
-  <strong>Vipoonyam</strong> — Dispatch in 24–48 Hours | Delivery: 3–5 Working Days<br>
-  Customer Support & Orders: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | Call / WhatsApp: <a href="tel:+919999125294">+91 9999125294</a>
+  <strong>Vipoonyam</strong> — Daily Home & Kitchen Essentials<br>
+  Dispatch within 24–48 Hours | Delivery: 3–5 Working Days across India<br>
+  Support & Orders: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | Call / WhatsApp: <a href="tel:+919999125294">+91 9999125294</a>
+  <div class="policy-links">
+    <a onclick="showPolicy('shipping')">Shipping Policy</a>
+    <a onclick="showPolicy('returns')">7-Day Return & Refund</a>
+    <a onclick="showPolicy('contact')">Contact & Business Info</a>
+  </div>
 </footer>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZqHTZBWiFcVosQIRAj-6sQxvgxBNpuRKihiOBVbSSVF8PSH_vedcvlG-W6V_WGGqX/exec";
+  const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='15'>Vipoonyam Product</text></svg>";
 
   let currentOrder = {};
 
   async function loadProducts() {
     try {
       const res = await fetch(SCRIPT_URL);
-      const products = await res.json();
+      const data = await res.json();
+      const products = Array.isArray(data) ? data : (data.products || []);
 
       document.getElementById("loading").style.display = "none";
       document.getElementById("combo-section").style.display = "block";
@@ -129,16 +175,17 @@
 
   function renderCards(list, targetId) {
     document.getElementById(targetId).innerHTML = list.map((p, idx) => {
-      const mainImg = p.images && p.images.length ? p.images[0] : "";
+      const mainImg = p.images && p.images.length ? p.images[0] : FALLBACK_IMG;
       const imgId = `${targetId}-img-${idx}`;
+      const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
       const thumbHtml = (p.images && p.images.length > 1)
-        ? `<div class="thumbs">${p.images.map(src => `<img src="${src}" onclick="document.getElementById('${imgId}').src='${src}'" loading="lazy">`).join("")}</div>`
+        ? `<div class="thumbs">${p.images.map(src => `<img src="${src}" onerror="this.style.display='none'" onclick="document.getElementById('${imgId}').src='${src}'" loading="lazy">`).join("")}</div>`
         : "";
 
       return `
         <div class="card">
           <div>
-            ${mainImg ? `<img id="${imgId}" src="${mainImg}" alt="${p.name}" class="prod-img" loading="lazy">` : ""}
+            <img id="${imgId}" src="${mainImg}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="prod-img" loading="lazy">
             ${thumbHtml}
             <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
               ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
@@ -147,7 +194,11 @@
             <p class="desc">${p.desc}</p>
           </div>
           <div>
-            <div class="price">₹${p.price} <del>₹${p.mrp}</del></div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+              ${discount > 0 ? `<span class="off">${discount}% OFF</span>` : ""}
+            </div>
             <button class="btn" onclick="openOrder('${p.id}', '${String(p.name).replace(/'/g, "\\'")}', ${p.price})">Order Now</button>
           </div>
         </div>
@@ -164,11 +215,18 @@
 
   function openOrder(id, name, price) {
     currentOrder = { id, name, price };
-    document.getElementById("selectedItemText").innerText = `${name} — ₹${price}`;
+    document.getElementById("selectedItemText").innerText = `${name} (₹${price} / unit)`;
+    document.getElementById("custQty").value = "1";
+    updateTotal();
     document.getElementById("statusMsg").style.display = "none";
     document.getElementById("submitBtn").disabled = false;
-    document.getElementById("submitBtn").innerText = "Place Order";
+    document.getElementById("submitBtn").innerText = "Confirm Order";
     document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function updateTotal() {
+    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
+    document.getElementById("totalPriceText").innerText = `₹${qty * currentOrder.price}`;
   }
 
   function closeModal() {
@@ -182,10 +240,12 @@
     btn.disabled = true;
     btn.innerText = "Confirming Order...";
 
+    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
     const payload = {
       Product_ID: currentOrder.id,
       Product_Name: currentOrder.name,
-      Amount: currentOrder.price,
+      Unit_Price: currentOrder.price,
+      Quantity: qty,
       Customer_Name: document.getElementById("custName").value.trim(),
       Mobile_Number: document.getElementById("custPhone").value.trim(),
       Customer_Email: document.getElementById("custEmail").value.trim(),
@@ -193,25 +253,45 @@
     };
 
     try {
-      await fetch(SCRIPT_URL, {
+      const res = await fetch(SCRIPT_URL, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      const result = await res.json();
 
-      status.className = "status-msg status-ok";
-      status.innerText = "Order confirmed! Saved & emailed. We will contact you shortly on 9999125294.";
-      status.style.display = "block";
-      document.getElementById("orderForm").reset();
-      btn.innerText = "Order Placed";
+      if (result.status === "success") {
+        status.className = "status-msg status-ok";
+        status.innerText = `Order #${result.orderId} confirmed (Total: ₹${result.total})! Confirmation email sent. We will call you shortly on 9999125294.`;
+        status.style.display = "block";
+        document.getElementById("orderForm").reset();
+        btn.innerText = "Order Confirmed";
+      } else {
+        throw new Error(result.message || "Order error");
+      }
     } catch (err) {
       status.className = "status-msg status-err";
-      status.innerText = "Error placing order. Please call/WhatsApp us at 9999125294.";
+      status.innerText = "Unable to submit automatically. Please call/WhatsApp us at +91 9999125294 to confirm your order.";
       status.style.display = "block";
       btn.disabled = false;
       btn.innerText = "Retry Order";
     }
+  }
+
+  function showPolicy(type) {
+    const title = document.getElementById("policyTitle");
+    const body = document.getElementById("policyBody");
+    if (type === "shipping") {
+      title.innerText = "Shipping & Delivery Policy";
+      body.innerText = "All orders are dispatched within 24–48 business hours. Standard delivery takes 3–5 working days across India. Free shipping applies on orders of ₹349 and above.";
+    } else if (type === "returns") {
+      title.innerText = "7-Day Easy Return & Replacement Policy";
+      body.innerText = "If you receive a damaged, defective, or incorrect product, contact us within 7 days of delivery at vipins6465@gmail.com or +91 9999125294 with an unboxing photo/video for a free replacement or full refund.";
+    } else {
+      title.innerText = "Contact & Business Details";
+      body.innerText = "Vipoonyam (Operated by Ganpati Traders, Delhi). For order queries, bulk orders, or support, reach us at vipins6465@gmail.com or call/WhatsApp +91 9999125294 (Mon–Sat, 10 AM – 7 PM).";
+    }
+    document.getElementById("policyModal").style.display = "flex";
   }
 
   loadProducts();
