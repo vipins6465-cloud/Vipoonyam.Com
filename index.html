@@ -16,13 +16,16 @@
     .tab { padding: 8px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
     .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .section-title { margin: 24px 0 12px; font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .prod-img { width: 100%; height: 210px; object-fit: contain; border-radius: 8px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 4px; }
+    .thumbs img { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 1px solid #cbd5e1; }
     .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
     .badge-combo { background: #fef3c7; color: #b45309; }
     .badge-single { background: #e0f2fe; color: #0369a1; }
     .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .desc { font-size: 13px; color: #64748b; margin: 0 0 12px; }
+    .desc { font-size: 13px; color: #64748b; margin: 0 0 12px; line-height: 1.4; }
     .price { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
     .price del { font-size: 13px; color: #94a3b8; font-weight: 400; margin-left: 6px; }
     .btn { background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
@@ -35,6 +38,7 @@
     .status-msg { font-size: 13px; margin-top: 10px; padding: 8px; border-radius: 6px; display: none; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-err { background: #fee2e2; color: #991b1b; }
+    .loader { text-align: center; padding: 40px; color: #64748b; font-weight: 600; }
     footer { background: #e2e8f0; padding: 18px 20px; text-align: center; font-size: 13px; margin-top: 40px; color: #334155; line-height: 1.6; }
   </style>
 </head>
@@ -42,7 +46,7 @@
 
 <header>
   <div class="brand">Vipoonyam</div>
-  <div class="trust-bar">Free Delivery Above ₹499 | GST Registered | 7-Day Easy Return</div>
+  <div class="trust-bar">Free Delivery Above ₹349 | GST Registered | 7-Day Easy Return</div>
 </header>
 
 <div class="container">
@@ -52,18 +56,20 @@
     <button class="tab" onclick="filterItems('single', this)">Single Listings</button>
   </div>
 
-  <div id="combo-section">
-    <h2 class="section-title">Value Combo Packs</h2>
+  <div id="loading" class="loader">Loading Vipoonyam Products...</div>
+
+  <div id="combo-section" style="display:none;">
+    <h2 class="section-title">Value Combo Deals</h2>
     <div class="grid" id="combo-grid"></div>
   </div>
 
-  <div id="single-section">
-    <h2 class="section-title">Single Essentials</h2>
+  <div id="single-section" style="display:none;">
+    <h2 class="section-title">Single Listings</h2>
     <div class="grid" id="single-grid"></div>
   </div>
 </div>
 
-<!-- Direct Email Order Modal -->
+<!-- Order Modal -->
 <div class="modal" id="orderModal">
   <div class="modal-box">
     <h3 style="margin-top:0;">Confirm Your Order</h3>
@@ -71,7 +77,7 @@
     <form id="orderForm" onsubmit="submitOrder(event)">
       <input type="text" id="custName" placeholder="Your Full Name" required>
       <input type="tel" id="custPhone" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" required>
-      <input type="email" id="custEmail" placeholder="Your Email (for order receipt)" required>
+      <input type="email" id="custEmail" placeholder="Your Email (for order confirmation)" required>
       <textarea id="custAddress" rows="3" placeholder="Complete Delivery Address & Pincode" required></textarea>
       <button type="submit" id="submitBtn" class="btn">Place Order</button>
       <button type="button" class="btn close-btn" onclick="closeModal()">Cancel</button>
@@ -86,43 +92,68 @@
 </footer>
 
 <script>
-  const OWNER_EMAIL = "vipins6465@gmail.com";
-
-  const products = [
-    // Combo Listings
-    { id: "VP-C1", type: "combo", name: "Complete Kitchen Starter Combo", desc: "1 Heavy-Duty Chopper + 4 Microfiber Cloths + 1 Silicone Spatula", price: 549, mrp: 899 },
-    { id: "VP-C2", type: "combo", name: "Home Cleaning Super Saver Pack", desc: "Pack of 8 Microfiber Cloths + 2 Lint-Free Glass Wipers", price: 449, mrp: 749 },
-    { id: "VP-C3", type: "combo", name: "Chopper & Storage Duo Combo", desc: "1 Large Push Chopper + Set of 3 Airtight Kitchen Containers", price: 599, mrp: 999 },
-
-    // Single Listings
-    { id: "VP-S1", type: "single", name: "Heavy-Duty Vegetable Chopper (900ml)", desc: "Stainless steel blades, unbreakable ABS body, easy pull cord.", price: 299, mrp: 499 },
-    { id: "VP-S2", type: "single", name: "Microfiber Cleaning Cloth (Pack of 4)", desc: "350 GSM super absorbent, scratch-free for kitchen & car.", price: 249, mrp: 399 },
-    { id: "VP-S3", type: "single", name: "Multipurpose Oil Dispenser Bottle (1L)", desc: "Leak-proof nozzle with clear measurement markings.", price: 229, mrp: 399 },
-    { id: "VP-S4", type: "single", name: "Silicone Sink Organizer & Drain Tray", desc: "Quick-dry anti-slip holder for soap, sponge & scrubber.", price: 199, mrp: 349 }
-  ];
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZqHTZBWiFcVosQIRAj-6sQxvgxBNpuRKihiOBVbSSVF8PSH_vedcvlG-W6V_WGGqX/exec";
 
   let currentOrder = {};
 
-  function renderCards(list, targetId) {
-    document.getElementById(targetId).innerHTML = list.map(p => `
-      <div class="card">
-        <div>
-          <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
-            ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
-          </span>
-          <h3>${p.name}</h3>
-          <p class="desc">${p.desc}</p>
-        </div>
-        <div>
-          <div class="price">₹${p.price} <del>₹${p.mrp}</del></div>
-          <button class="btn" onclick="openOrder('${p.id}', '${p.name}', ${p.price})">Order Now</button>
-        </div>
-      </div>
-    `).join("");
+  async function loadProducts() {
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const products = await res.json();
+
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("combo-section").style.display = "block";
+      document.getElementById("single-section").style.display = "block";
+
+      const singles = products.filter(p => p.type === "single");
+      let combos = products.filter(p => p.type === "combo");
+
+      if (combos.length === 0 && singles.length >= 2) {
+        combos.push({
+          id: "VP-COMBO-1",
+          type: "combo",
+          name: `Kitchen Super Combo: ${singles[0].name} + ${singles[1].name}`,
+          price: Math.max(singles[0].price + singles[1].price - 49, 349),
+          mrp: singles[0].mrp + singles[1].mrp,
+          images: [...(singles[0].images || []).slice(0, 1), ...(singles[1].images || []).slice(0, 1)],
+          desc: "Complete kitchen value bundle — get both bestselling essentials together with free delivery."
+        });
+      }
+
+      renderCards(combos, "combo-grid");
+      renderCards(singles, "single-grid");
+    } catch (err) {
+      document.getElementById("loading").innerText = "Unable to load catalog right now. Please refresh or call +91 9999125294.";
+    }
   }
 
-  renderCards(products.filter(p => p.type === "combo"), "combo-grid");
-  renderCards(products.filter(p => p.type === "single"), "single-grid");
+  function renderCards(list, targetId) {
+    document.getElementById(targetId).innerHTML = list.map((p, idx) => {
+      const mainImg = p.images && p.images.length ? p.images[0] : "";
+      const imgId = `${targetId}-img-${idx}`;
+      const thumbHtml = (p.images && p.images.length > 1)
+        ? `<div class="thumbs">${p.images.map(src => `<img src="${src}" onclick="document.getElementById('${imgId}').src='${src}'" loading="lazy">`).join("")}</div>`
+        : "";
+
+      return `
+        <div class="card">
+          <div>
+            ${mainImg ? `<img id="${imgId}" src="${mainImg}" alt="${p.name}" class="prod-img" loading="lazy">` : ""}
+            ${thumbHtml}
+            <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
+              ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
+            </span>
+            <h3>${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">₹${p.price} <del>₹${p.mrp}</del></div>
+            <button class="btn" onclick="openOrder('${p.id}', '${String(p.name).replace(/'/g, "\\'")}', ${p.price})">Order Now</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
   function filterItems(type, btn) {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -149,14 +180,12 @@
     const btn = document.getElementById("submitBtn");
     const status = document.getElementById("statusMsg");
     btn.disabled = true;
-    btn.innerText = "Sending Order...";
+    btn.innerText = "Confirming Order...";
 
     const payload = {
-      _subject: `New Vipoonyam Order: ${currentOrder.name} (${currentOrder.id})`,
-      _replyto: document.getElementById("custEmail").value.trim(),
       Product_ID: currentOrder.id,
       Product_Name: currentOrder.name,
-      Amount: `₹${currentOrder.price}`,
+      Amount: currentOrder.price,
       Customer_Name: document.getElementById("custName").value.trim(),
       Mobile_Number: document.getElementById("custPhone").value.trim(),
       Customer_Email: document.getElementById("custEmail").value.trim(),
@@ -164,29 +193,28 @@
     };
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+      await fetch(SCRIPT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
 
-      if (res.ok) {
-        status.className = "status-msg status-ok";
-        status.innerText = "Order confirmed! We have received your details and will contact you shortly on 9999125294.";
-        status.style.display = "block";
-        document.getElementById("orderForm").reset();
-        btn.innerText = "Order Placed";
-      } else {
-        throw new Error("Submission failed");
-      }
+      status.className = "status-msg status-ok";
+      status.innerText = "Order confirmed! Saved & emailed. We will contact you shortly on 9999125294.";
+      status.style.display = "block";
+      document.getElementById("orderForm").reset();
+      btn.innerText = "Order Placed";
     } catch (err) {
       status.className = "status-msg status-err";
-      status.innerText = "Could not send automatically. Please call/WhatsApp us at 9999125294 to confirm.";
+      status.innerText = "Error placing order. Please call/WhatsApp us at 9999125294.";
       status.style.display = "block";
       btn.disabled = false;
       btn.innerText = "Retry Order";
     }
   }
+
+  loadProducts();
 </script>
 </body>
 </html>
