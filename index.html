@@ -1,1 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIPOONYAM | All-in-One Online Marketplace</title>
+  <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials and value combos at Vipoonyam. Fast dispatch across India & 7-day easy returns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Three.js r128 for Real-Time Hypersonic WebGL Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-void: #020308;
+      --bg-card: rgba(9, 13, 28, 0.84);
+      --bg-card-solid: #090e20;
+      --ink-white: #f8fafc;
+      --ink-silver: #d4def0;
+      --ink-muted: #7f93b8;
+      --cyan-plasma: #00f5ff;
+      --blue-ion: #38bdf8;
+      --quantum-violet: #a855f7;
+      --solar-flare: #ff5500;
+      --emerald-lock: #00ffa3;
+      --whatsapp-green: #25D366;
+      --border-plasma: rgba(0, 245, 255, 0.34);
+    }
 
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 75% 18%, #160c36 0%, #060918 48%, #010205 100%);
+      color: var(--ink-white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fullscreen Quantum Wormhole & Gravitational Lensing Canvas */
+    #hypersonic-warp-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Interactive Quantum Ripple & Plasma Trail Canvas */
+    #cursor-trail-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    /* Quantum Singularity Telemetry Progress Bar */
+    .mach-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--quantum-violet), var(--cyan-plasma), var(--solar-flare));
+      box-shadow: 0 0 18px var(--cyan-plasma), 0 0 28px var(--quantum-violet);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Quantum Command Header */
+    header {
+      background: rgba(4, 7, 18, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.78);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-3d-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 30% 30%, #24104d, #03050e);
+      border: 1.5px solid var(--cyan-plasma);
+      box-shadow: 0 0 26px rgba(0, 245, 255, 0.42), 0 0 38px rgba(168, 85, 247, 0.35), inset 0 0 14px rgba(0, 245, 255, 0.3);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    #logo-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      background: linear-gradient(90deg, #ffffff 0%, #00f5ff 45%, #c084fc 80%, #ff7733 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-family: "Orbitron", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--cyan-plasma);
+      letter-spacing: 1.9px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .trust-bar {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-silver);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .mach-telemetry {
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      color: #02040a;
+      background: linear-gradient(90deg, var(--cyan-plasma), #c084fc);
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.55);
+      letter-spacing: 0.9px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+    }
+
+    /* FULL-SCREEN FIRST-PAGE SOLAR SYSTEM WELCOME EXPERIENCE */
+    .universe-first-screen {
+      position: relative;
+      min-height: calc(100vh - 78px);
+      border-radius: 28px;
+      margin: 14px 0 32px;
+      background: radial-gradient(circle at 50% 48%, rgba(22, 16, 56, 0.72) 0%, rgba(3, 6, 16, 0.92) 100%);
+      border: 1.5px solid rgba(0, 245, 255, 0.38);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), inset 0 0 60px rgba(168, 85, 247, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .universe-first-screen:active { cursor: grabbing; }
+
+    #hero-reactor-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Floating 3D Planet Name Labels Layer */
+    #planet-labels-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .planet-tag {
+      position: absolute;
+      transform: translate(-50%, -140%);
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+      background: rgba(4, 9, 22, 0.78);
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(0, 245, 255, 0.7);
+      transition: opacity 0.15s ease;
+    }
+
+    .planet-tag.sun-tag {
+      color: #ffd166;
+      border-color: #ffb703;
+      background: rgba(35, 18, 2, 0.85);
+      font-size: 11px;
+    }
+
+    .universe-top-overlay {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      pointer-events: none;
+      padding-top: 4px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--cyan-plasma);
+      background: rgba(4, 10, 24, 0.78);
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .universe-welcome-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin: 0 auto 12px;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff 0%, #00f5ff 35%, #ffd166 70%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+    }
+
+    .universe-ecommerce-line {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 1.85vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.48;
+      color: #f8fafc;
+      background: linear-gradient(90deg, rgba(6, 12, 28, 0.84), rgba(20, 14, 48, 0.84));
+      border: 1px solid rgba(255, 209, 102, 0.48);
+      padding: 12px 24px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .universe-ecommerce-line span {
+      color: #ffd166;
+      display: block;
+    }
+
+    .universe-bottom-overlay {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Flight Mode Selector */
+    .flight-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      font-family: "Orbitron", sans-serif;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 245, 255, 0.4);
+      background: rgba(4, 10, 24, 0.82);
+      color: var(--ink-silver);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.6px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active, .mode-btn:hover {
+      background: linear-gradient(90deg, rgba(0, 245, 255, 0.25), rgba(168, 85, 247, 0.3));
+      color: #ffffff;
+      border-color: var(--cyan-plasma);
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.4);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-igniter {
+      font-family: "Orbitron", sans-serif;
+      background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
+      color: #02040a;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-igniter:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.85);
+    }
+
+    .btn-afterburner {
+      font-family: "Orbitron", sans-serif;
+      background: rgba(15, 10, 28, 0.85);
+      color: #ffd166;
+      border: 1.5px solid #ffb703;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-afterburner:hover {
+      background: linear-gradient(90deg, #ff7b00, #ffb703);
+      color: #030711;
+      box-shadow: 0 0 32px rgba(255, 183, 3, 0.75);
+    }
+
+    .hud-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hud-tag {
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan-plasma);
+      background: rgba(3, 8, 18, 0.82);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    .hud-tag.flare {
+      color: #ffd166;
+      border-color: rgba(255, 183, 3, 0.45);
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: rgba(11, 18, 32, 0.85);
+      color: var(--ink-silver);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: all 0.2s ease;
+    }
+
+    .tab:hover {
+      border-color: var(--cyan-plasma);
+      color: #ffffff;
+    }
+
+    .tab.active {
+      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion));
+      color: #030711;
+      border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+
+    .section-title {
+      font-family: "Orbitron", sans-serif;
+      margin: 30px 0 18px;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      border-left: 4px solid var(--cyan-plasma);
+      padding-left: 14px;
+    }
+
+    /* 5D Gyroscopic Product Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 22px;
+      perspective: 1300px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 245, 255, 0.24), rgba(168, 85, 247, 0.12) 40%, transparent 68%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 22px;
+      padding: 1.5px;
+      background: linear-gradient(125deg, transparent 20%, rgba(0, 245, 255, 0.7), rgba(168, 85, 247, 0.7), transparent 80%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover::before, .card:hover::after { opacity: 1; }
+
+    .card:hover {
+      border-color: var(--cyan-plasma);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 32px rgba(168, 85, 247, 0.3);
+    }
+
+    .img-zoom-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e6eef8 100%);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      cursor: zoom-in;
+    }
+
+    .prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.15s ease-out;
+      transform-origin: center center;
+      display: block;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 10, 22, 0.86);
+      color: var(--cyan-plasma);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+    }
+
+    .thumbs img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .thumbs img:hover { border-color: var(--cyan-plasma); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      width: fit-content;
+      letter-spacing: 0.7px;
+    }
+
+    .badge-combo {
+      background: rgba(255, 85, 0, 0.16);
+      color: #ff9966;
+      border: 1px solid rgba(255, 85, 0, 0.45);
+    }
+
+    .badge-single {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan-plasma);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .badge-cat {
+      background: rgba(168, 85, 247, 0.16);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .badge-oos {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--ink-silver);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-family: "Orbitron", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mrp {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .off {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--emerald-lock);
+      background: rgba(0, 255, 163, 0.12);
+      border: 1px solid rgba(0, 255, 163, 0.3);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .btn {
+      font-family: "Orbitron", sans-serif;
+      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion));
+      color: #030711;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.7px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.5);
+    }
+
+    .btn:disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp-green);
+      color: #03150a;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: 900;
+    }
+
+    .btn-wa:hover {
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 12, 0.84);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-box {
+      background: #0a1024;
+      color: var(--ink-white);
+      padding: 24px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1.5px solid var(--cyan-plasma);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 245, 255, 0.22);
+    }
+
+    .modal-box label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-silver);
+      display: block;
+      margin-top: 8px;
+    }
+
+    .modal-box input, .modal-box select, .modal-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 4px 0 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .total-box {
+      background: rgba(0, 245, 255, 0.12);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      margin-top: 8px;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .status-ok { background: rgba(0, 255, 163, 0.14); color: #6ee7b7; border: 1px solid #10b981; }
+    .status-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
+    .loader { text-align: center; padding: 50px 20px; color: var(--ink-silver); font-weight: 700; }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 12, 0.95);
+      z-index: 200;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .lb-top { display: flex; justify-content: space-between; align-items: center; color: #f8fafc; font-size: 13px; gap: 10px; }
+    .lb-actions { display: flex; gap: 8px; }
+    .lb-btn { background: rgba(0, 245, 255, 0.16); color: #fff; border: 1px solid rgba(0, 245, 255, 0.4); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pinch-zoom pan-x pan-y; position: relative; }
+    .lb-stage img { max-width: 100%; max-height: 75vh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; }
+    .lb-stage img.zoomed { transform: scale(2.3); cursor: zoom-out; max-width: none; max-height: none; }
+    .lb-thumbs { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding-top: 8px; }
+    .lb-thumbs img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; opacity: 0.75; }
+    .lb-thumbs img.active { border-color: var(--cyan-plasma); opacity: 1; }
+
+    /* Dedicated Interactive 3D Earth World Clock & Solar System Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(6, 12, 26, 0.96) 0%, #02040a 100%);
+      color: #ffffff;
+      margin-top: 60px;
+      border-top: 2px solid var(--cyan-plasma);
+      box-shadow: 0 -16px 45px rgba(0, 245, 255, 0.14);
+    }
+
+    .footer-hypersonic-banner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .footer-3d-box {
+      width: 100%;
+      height: 330px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 45%, #071936, #01030a);
+      border: 1.5px solid var(--cyan-plasma);
+      box-shadow: 0 0 38px rgba(0, 245, 255, 0.32), inset 0 0 28px rgba(0, 245, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+    }
+
+    .footer-3d-box:active { cursor: grabbing; }
+
+    #footer-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .earth-pin-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .earth-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      background: rgba(3, 10, 24, 0.86);
+      color: #ffffff;
+      border: 1.5px solid #00f5ff;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .earth-pin:hover, .earth-pin.selected {
+      background: #ffb703;
+      color: #030711;
+      border-color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.14);
+      z-index: 5;
+    }
+
+    .footer-3d-tag {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Orbitron", sans-serif;
+      background: rgba(3, 9, 22, 0.86);
+      border: 1px solid var(--cyan-plasma);
+      color: var(--cyan-plasma);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Live World Clock & Day Card triggered by clicking Earth locations */
+    .world-time-card {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.12), rgba(168, 85, 247, 0.14));
+      border: 1.5px solid rgba(0, 245, 255, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 12px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wt-loc {
+      font-family: "Orbitron", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
+    .wt-clock {
+      font-family: "Orbitron", sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #00f5ff;
+      letter-spacing: 1px;
+    }
+
+    .wt-day {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .quick-city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .city-pill {
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-silver);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .city-pill:hover, .city-pill.active {
+      background: var(--cyan-plasma);
+      color: #030711;
+      border-color: var(--cyan-plasma);
+    }
+
+    .footer-details {
+      text-align: left;
+      line-height: 1.75;
+    }
+
+    .footer-details h3 {
+      font-family: "Orbitron", sans-serif;
+      font-size: 21px;
+      margin: 0 0 10px;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+
+    .footer-dispatch-pill {
+      display: inline-block;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid var(--cyan-plasma);
+      color: var(--cyan-plasma);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .footer-details p {
+      margin: 4px 0;
+      font-size: 13.5px;
+      color: var(--ink-silver);
+    }
+
+    .footer-details a {
+      color: var(--cyan-plasma);
+      font-weight: 600;
+    }
+
+    .policy-links {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .policy-links a {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 7px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .policy-links a:hover {
+      background: var(--cyan-plasma);
+      color: #030711;
+      border-color: var(--cyan-plasma);
+    }
+
+    @media (max-width: 840px) {
+      .universe-first-screen { min-height: 88vh; padding: 18px 14px; }
+      .footer-hypersonic-banner { grid-template-columns: 1fr; text-align: center; }
+      .footer-3d-box { height: 280px; }
+      .footer-details { text-align: center; }
+      .world-time-card, .quick-city-pills, .policy-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mach-progress-bar" id="machProgressBar"></div>
+
+<!-- Fullscreen Hypersonic Star-Warp & Mach Shockwave Canvas -->
+<canvas id="hypersonic-warp-canvas"></canvas>
+
+<!-- Interactive Plasma Cursor Trail Canvas -->
+<canvas id="cursor-trail-canvas"></canvas>
+
+<header>
+  <div class="brand">
+    <!-- Live 3D Quantum Singularity Emblem -->
+    <div class="logo-3d-wrap" title="Vipoonyam Solar System Emblem">
+      <canvas id="logo-3d-canvas"></canvas>
+    </div>
+    <div class="brand-text-group">
+      <span class="brand-title">VIPOONYAM</span>
+      <span class="brand-sub">All-in-One Online Marketplace</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="trust-bar">Free Shipping Above ₹349 &bull; GST Compliant &bull; 7-Day Return</div>
+    <div class="mach-telemetry" id="machBadge">9 PLANETS ORBITING</div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- FULL-SCREEN FIRST-PAGE SOLAR SYSTEM WELCOME EXPERIENCE -->
+  <section class="universe-first-screen" id="heroReactorStage">
+    <canvas id="hero-reactor-canvas"></canvas>
+    <!-- Live 3D Floating Names for Sun & All 9 Planets -->
+    <div id="planet-labels-layer"></div>
+
+    <div class="universe-top-overlay">
+      <span class="hero-eyebrow">&#9728; Vipoonyam Brahmand &bull; Sun + 9 Graha Live Orbit</span>
+      <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe</h1>
+      <div class="universe-ecommerce-line">
+        Everything You Need.
+        <span>One Destination.</span>
+      </div>
+    </div>
+
+    <div class="universe-bottom-overlay">
+      <div class="flight-controls">
+        <button type="button" class="mode-btn active" onclick="setFlightMode('LIVE-ORBIT', this)">LIVE ORBIT (SCENIC)</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL UNIVERSE 1X</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">GALAXY TOP VIEW</button>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-igniter" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">EXPLORE STORE &amp; COMBOS &#8595;</button>
+        <button type="button" class="btn-afterburner" onclick="fireSonicBoom()">&#9728; SOLAR FLARE PULSE</button>
+      </div>
+
+      <div class="hud-strip">
+        <span class="hud-tag" id="hudVector">REAL UNIVERSE TIME ZONE &bull; LIVE</span>
+        <span class="hud-tag flare" id="hudVelocity">EARTH: 29.78 KM/S &bull; 1,670 KM/H SPIN</span>
+        <span class="hud-tag">DRAG SOLAR SYSTEM TO ROTATE 360°</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button type="button" class="tab active" onclick="filterItems('all', this)">All Products</button>
+    <button type="button" class="tab" onclick="filterItems('combo', this)">Value Combos (Save More)</button>
+    <button type="button" class="tab" onclick="filterItems('single', this)">Single Listings</button>
+  </div>
+
+  <div id="loading" class="loader">Loading Vipoonyam Store...</div>
+
+  <div id="combo-section">
+    <h2 class="section-title">Value Combo Deals</h2>
+    <div class="grid" id="combo-grid"></div>
+  </div>
+
+  <div id="single-section">
+    <h2 class="section-title">Single Listings</h2>
+    <div class="grid" id="single-grid"></div>
+  </div>
+</div>
+
+<!-- Fullscreen Image Zoom Lightbox -->
+<div class="lightbox" id="imageLightbox">
+  <div class="lb-top">
+    <span id="lbHint">Pinch or Double-Tap to Zoom</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbZoomToggle" onclick="toggleLightboxZoom()">Zoom 2.3x</button>
+      <button type="button" class="lb-btn" onclick="closeLightbox()">✕ Close</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'400'%20height%3D'220'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E" alt="Product Zoom" onclick="toggleLightboxZoom()">
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<!-- Order Confirmation Modal -->
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 4px;">Confirm Your Order</h3>
+    <p id="selectedItemText" style="font-size:13.5px; font-weight:700; color:var(--cyan-plasma); margin:0 0 8px;"></p>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <label for="custQty">Quantity</label>
+      <select id="custQty" onchange="updateTotal()">
+        <option value="1">1 Unit</option>
+        <option value="2">2 Units</option>
+        <option value="3">3 Units</option>
+        <option value="4">4 Units</option>
+        <option value="5">5 Units</option>
+      </select>
+
+      <label for="custName">Full Name</label>
+      <input type="text" id="custName" placeholder="Enter your full name" required>
+
+      <label for="custPhone">10-Digit Mobile Number (WhatsApp)</label>
+      <input type="tel" id="custPhone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+
+      <label for="custEmail">Email Address (for order receipt)</label>
+      <input type="email" id="custEmail" placeholder="you@example.com" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,12}" required>
+
+      <label for="custAddress">Complete Delivery Address with Pincode</label>
+      <textarea id="custAddress" rows="3" placeholder="House/Flat No, Street, City, State - Pincode" required></textarea>
+
+      <div class="total-box">
+        <span>Total Payable:</span>
+        <span id="totalPriceText">₹0</span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn">CONFIRM ORDER</button>
+      <button type="button" class="btn close-btn" onclick="closeModal()">CANCEL</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Policy Modal -->
+<div class="modal" id="policyModal">
+  <div class="modal-box">
+    <h3 id="policyTitle" style="margin-top:0;">Policy</h3>
+    <p id="policyBody" style="font-size:13.5px; color:var(--ink-silver); line-height:1.6;"></p>
+    <button type="button" class="btn close-btn" onclick="document.getElementById('policyModal').style.display='none'">CLOSE</button>
+  </div>
+</div>
+
+<!-- Interactive 3D Earth World Clock & Solar System Footer -->
+<footer>
+  <div class="footer-hypersonic-banner">
+    <div class="footer-3d-box" id="earthGlobeBox" title="Drag to rotate Earth or click any location pin for Real Universe Time Zone">
+      <canvas id="footer-3d-canvas"></canvas>
+      <div class="earth-pin-layer" id="earthPinLayer"></div>
+      <span class="footer-3d-tag">&#127757; Real Universe Time Zone &bull; Drag or Click Earth</span>
+    </div>
+    <div class="footer-details">
+      <h3>Vipoonyam — All-in-One Online Marketplace</h3>
+      <span class="footer-dispatch-pill">Everything You Need. One Destination. &bull; Dispatch 24–48 Hrs</span>
+
+      <!-- Live World Location Time & Day Display -->
+      <div class="world-time-card" id="worldTimeCard">
+        <div>
+          <div class="wt-loc" id="wtLocationName">&#128205; New Delhi, India (IST)</div>
+          <div class="wt-day" id="wtDayDate">Loading Real Universe Time Zone...</div>
+          <div style="font-size:11.5px; color:#93c5fd; margin-top:3px;" id="wtUniverseMeta">Real Universe Time Zone (UTC+05:30) &bull; Earth Spin: 1,670 km/h</div>
+        </div>
+        <div class="wt-clock" id="wtLiveTime">--:--:--</div>
+      </div>
+
+      <div class="quick-city-pills" id="quickCityPills"></div>
+
+      <p>Support &amp; Orders: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | Call / WhatsApp: <a href="https://wa.me/919999125294" target="_blank" rel="noopener">+91 9999125294</a></p>
+      <div class="policy-links">
+        <a onclick="showPolicy('shipping')">Shipping Policy</a>
+        <a onclick="showPolicy('returns')">7-Day Return &amp; Refund</a>
+        <a onclick="showPolicy('contact')">Contact &amp; Business Info</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq1ziC8scwUVMW_EVfEoBNyQh1DVl8nqosf92QpweAgZFbUUkGzN1Kwt5SYgyOyZSI/exec";
+  const STORE_WHATSAPP = "919999125294";
+  const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
+  const IS_TOUCH_DEVICE = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+  let currentOrder = {};
+  let productGalleryMap = {};
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderCatalog(products) {
+    const singles = products.filter(p => p.type === "single");
+    let combos = products.filter(p => p.type === "combo");
+
+    if (combos.length === 0 && singles.length >= 2) {
+      const s0 = singles.find(p => p.inStock !== false) || singles[0];
+      const s1 = singles.find(p => p !== s0 && p.inStock !== false) || singles[1];
+      const combinedPrice = s0.price + s1.price;
+      const comboPrice = combinedPrice > 398 ? combinedPrice - 49 : combinedPrice;
+      combos.push({
+        id: "VP-COMBO-1",
+        type: "combo",
+        inStock: (s0.inStock !== false) && (s1.inStock !== false),
+        category: "Value Combo",
+        name: `Super Value Combo: ${s0.name} + ${s1.name}`,
+        price: comboPrice,
+        mrp: s0.mrp + s1.mrp,
+        images: [...(s0.images || []).slice(0, 1), ...(s1.images || []).slice(0, 1)],
+        desc: "Complete value bundle — get both bestselling products together with fast dispatch."
+      });
+    }
+
+    renderCards(combos, "combo-grid");
+    renderCards(singles, "single-grid");
+  }
+
+  async function loadProducts() {
+    const loader = document.getElementById("loading");
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      const products = Array.isArray(data) ? data : (data.products || []);
+      if (products.length > 0) {
+        loader.style.display = "none";
+        renderCatalog(products);
+      } else {
+        loader.innerText = "No products available right now. Please check back soon.";
+      }
+    } catch (err) {
+      loader.innerText = "Unable to load catalog right now. Please refresh or WhatsApp +91 9999125294.";
+    }
+  }
+
+  function renderCards(list, targetId) {
+    document.getElementById(targetId).innerHTML = list.map((p, idx) => {
+      const imgs = (p.images && p.images.length) ? p.images : [FALLBACK_IMG];
+      const mainImg = imgs[0];
+      const imgId = `${targetId}-img-${idx}`;
+      productGalleryMap[imgId] = imgs;
+      const inStock = p.inStock !== false;
+
+      const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const thumbHtml = (imgs.length > 1)
+        ? `<div class="thumbs">${imgs.map(src => `<img src="${escapeHtml(src)}" onerror="this.style.display='none'" onclick="switchCardImage('${imgId}', '${escapeHtml(src)}')" loading="lazy">`).join("")}</div>`
+        : "";
+      const hintLabel = IS_TOUCH_DEVICE ? "Tap to Zoom" : "Hover to Zoom";
+      const safeNameAttr = String(p.name).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      return `
+        <div class="card"
+             onmousemove="tiltCardGyro(event, this)"
+             onmouseleave="resetCardGyro(this)">
+          <div>
+            <div class="img-zoom-wrap"
+                 onmousemove="desktopZoomMove(event, '${imgId}')"
+                 onmouseleave="desktopZoomReset('${imgId}')"
+                 onclick="openLightbox('${imgId}')">
+              <img id="${imgId}" src="${escapeHtml(mainImg)}" onerror="this.src='${FALLBACK_IMG}'" alt="${escapeHtml(p.name)}" class="prod-img" loading="lazy">
+              <span class="zoom-hint">${hintLabel}</span>
+            </div>
+            ${thumbHtml}
+            <div class="badge-row">
+              <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">
+                ${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}
+              </span>
+              ${p.category ? `<span class="badge badge-cat">${escapeHtml(p.category)}</span>` : ""}
+              ${!inStock ? `<span class="badge badge-oos">OUT OF STOCK</span>` : ""}
+            </div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <p class="desc">${escapeHtml(p.desc)}</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+              ${discount > 0 ? `<span class="off">${discount}% OFF</span>` : ""}
+            </div>
+            <button type="button" class="btn" ${!inStock ? "disabled" : ""} onclick="openOrder('${escapeHtml(p.id)}', '${safeNameAttr}', ${Number(p.price)})">
+              ${inStock ? "ORDER NOW" : "OUT OF STOCK"}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function tiltCardGyro(e, cardEl) {
+    if (IS_TOUCH_DEVICE) return;
+    const rect = cardEl.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    cardEl.style.setProperty("--mx", `${x}px`);
+    cardEl.style.setProperty("--my", `${y}px`);
+    const rx = ((y / rect.height) - 0.5) * -11;
+    const ry = ((x / rect.width) - 0.5) * 11;
+    cardEl.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+  }
+
+  function resetCardGyro(cardEl) {
+    cardEl.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+  }
+
+  function switchCardImage(imgId, src) {
+    const imgEl = document.getElementById(imgId);
+    if (imgEl) {
+      imgEl.src = src;
+      desktopZoomReset(imgId);
+    }
+  }
+
+  function desktopZoomMove(e, imgId) {
+    if (IS_TOUCH_DEVICE) return;
+    const wrap = e.currentTarget;
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    const rect = wrap.getBoundingClientRect();
+    const xPercent = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPercent = ((e.clientY - rect.top) / rect.height) * 100;
+    img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+    img.style.transform = "scale(2.2)";
+  }
+
+  function desktopZoomReset(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    img.style.transformOrigin = "center center";
+    img.style.transform = "scale(1)";
+  }
+
+  function openLightbox(imgId) {
+    const currentImg = document.getElementById(imgId);
+    const activeSrc = currentImg ? currentImg.src : FALLBACK_IMG;
+    const gallery = productGalleryMap[imgId] || [activeSrc];
+
+    const lbImg = document.getElementById("lbImg");
+    lbImg.src = activeSrc;
+    lbImg.classList.remove("zoomed");
+    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
+    document.getElementById("lbHint").innerText = IS_TOUCH_DEVICE ? "Pinch or Tap Image to Zoom" : "Click Image to Toggle Zoom";
+
+    const thumbsContainer = document.getElementById("lbThumbs");
+    if (gallery.length > 1) {
+      thumbsContainer.innerHTML = gallery.map(src =>
+        `<img src="${escapeHtml(src)}" class="${src === activeSrc ? 'active' : ''}" onerror="this.style.display='none'" onclick="selectLightboxThumb(this, '${escapeHtml(src)}')">`
+      ).join("");
+    } else {
+      thumbsContainer.innerHTML = "";
+    }
+
+    document.getElementById("imageLightbox").style.display = "flex";
+  }
+
+  function selectLightboxThumb(thumbEl, src) {
+    const lbImg = document.getElementById("lbImg");
+    lbImg.src = src;
+    lbImg.classList.remove("zoomed");
+    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
+    document.querySelectorAll("#lbThumbs img").forEach(el => el.classList.remove("active"));
+    thumbEl.classList.add("active");
+  }
+
+  function toggleLightboxZoom() {
+    const lbImg = document.getElementById("lbImg");
+    const btn = document.getElementById("lbZoomToggle");
+    const isZoomed = lbImg.classList.toggle("zoomed");
+    btn.innerText = isZoomed ? "Reset 1x" : "Zoom 2.3x";
+  }
+
+  function closeLightbox() {
+    document.getElementById("imageLightbox").style.display = "none";
+    document.getElementById("lbImg").classList.remove("zoomed");
+  }
+
+  function filterItems(type, btn) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("combo-section").style.display = (type === "all" || type === "combo") ? "block" : "none";
+    document.getElementById("single-section").style.display = (type === "all" || type === "single") ? "block" : "none";
+  }
+
+  function openOrder(id, name, price) {
+    currentOrder = { id, name, price };
+    document.getElementById("selectedItemText").innerText = `${name} (₹${price} / unit)`;
+    document.getElementById("custQty").value = "1";
+    updateTotal();
+    document.getElementById("statusMsg").style.display = "none";
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("submitBtn").innerText = "CONFIRM ORDER";
+    document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function updateTotal() {
+    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
+    document.getElementById("totalPriceText").innerText = `₹${qty * currentOrder.price}`;
+  }
+
+  function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+  }
+
+  async function submitOrder(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("statusMsg");
+    btn.disabled = true;
+    btn.innerText = "CONFIRMING ORDER...";
+
+    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
+    const custName = document.getElementById("custName").value.trim();
+    const custPhone = document.getElementById("custPhone").value.trim();
+    const custEmail = document.getElementById("custEmail").value.trim();
+    const custAddress = document.getElementById("custAddress").value.trim();
+
+    const payload = {
+      action: "order",
+      Product_ID: currentOrder.id,
+      Product_Name: currentOrder.name,
+      Quantity: qty,
+      Customer_Name: custName,
+      Mobile_Number: custPhone,
+      Customer_Email: custEmail,
+      Delivery_Address: custAddress
+    };
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+
+      if (result.status === "success") {
+        const waText = encodeURIComponent(
+          `Hi Vipoonyam! Mera order confirm ho gaya hai:\n` +
+          `Order ID: #${result.orderId}\n` +
+          `Item: ${qty}x ${result.productName || currentOrder.name}\n` +
+          `Total: ₹${result.total}\n` +
+          `Name: ${custName}\n` +
+          `Address: ${custAddress}`
+        );
+        const waLink = `https://wa.me/${STORE_WHATSAPP}?text=${waText}`;
+        const waStatusNote = result.whatsappAutoSent
+          ? "Auto WhatsApp & Email confirmation bhej diya gaya hai!"
+          : "Email confirmation bhej diya gaya hai!";
+
+        status.className = "status-msg status-ok";
+        status.innerHTML =
+          `<strong>Order #${escapeHtml(result.orderId)} Confirmed (Total: ₹${result.total})!</strong><br>` +
+          `${waStatusNote}<br>` +
+          `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-wa">GET INSTANT WHATSAPP RECEIPT &#8599;</a>`;
+        status.style.display = "block";
+        document.getElementById("orderForm").reset();
+        btn.innerText = "ORDER CONFIRMED";
+        fireSonicBoom();
+      } else {
+        throw new Error(result.message || "Order error");
+      }
+    } catch (err) {
+      status.className = "status-msg status-err";
+      status.innerText = "Error: " + err.message + " — Please call/WhatsApp +91 9999125294.";
+      status.style.display = "block";
+      btn.disabled = false;
+      btn.innerText = "RETRY ORDER";
+    }
+  }
+
+  function showPolicy(type) {
+    const title = document.getElementById("policyTitle");
+    const body = document.getElementById("policyBody");
+    if (type === "shipping") {
+      title.innerText = "Shipping & Delivery Policy";
+      body.innerText = "All orders are dispatched within 24–48 business hours. Standard delivery takes 3–5 working days across India. Free shipping applies on orders of ₹349 and above.";
+    } else if (type === "returns") {
+      title.innerText = "7-Day Easy Return & Replacement Policy";
+      body.innerText = "If you receive a damaged, defective, or incorrect product, contact us within 7 days of delivery at vipins6465@gmail.com or +91 9999125294 with an unboxing photo/video for a free replacement or full refund.";
+    } else {
+      title.innerText = "Contact & Business Details";
+      body.innerText = "Vipoonyam (Operated by Ganpati Traders, Delhi). For order queries, bulk orders, or support, reach us at vipins6465@gmail.com or call/WhatsApp +91 9999125294 (Mon–Sat, 10 AM – 7 PM).";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  // =========================================================================
+  // 3D SOLAR SYSTEM (SUN + 9 PLANETS) & UNIVERSE GALAXY ENGINE
+  // =========================================================================
+  let flightMode = "LIVE-ORBIT";
+  let sonicBoost = 0;
+  let scrollVelocity = 0;
+  let lastScrollY = window.scrollY;
+
+  function setFlightMode(mode, btn) {
+    flightMode = mode;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    fireSonicBoom();
+  }
+
+  function playSonicSynth() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(140, now);
+      osc1.frequency.exponentialRampToValueAtTime(38, now + 0.65);
+
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(220, now);
+      osc2.frequency.exponentialRampToValueAtTime(980, now + 0.25);
+      osc2.frequency.exponentialRampToValueAtTime(330, now + 0.65);
+
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.7);
+      osc2.stop(now + 0.7);
+    } catch (e) {}
+  }
+
+  function fireSonicBoom() {
+    sonicBoost = 1.0;
+    playSonicSynth();
+  }
+
+  // Interactive Cosmic Stardust Cursor Trail Canvas
+  function initCursorTrail() {
+    if (IS_TOUCH_DEVICE) return;
+    const trailCanvas = document.getElementById("cursor-trail-canvas");
+    const ctx = trailCanvas.getContext("2d");
+    let points = [];
+    let ripples = [];
+
+    function resizeTrail() {
+      trailCanvas.width = window.innerWidth;
+      trailCanvas.height = window.innerHeight;
+    }
+    resizeTrail();
+    window.addEventListener("resize", resizeTrail);
+
+    window.addEventListener("mousemove", (e) => {
+      points.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+      if (points.length > 32) points.shift();
+    });
+
+    window.addEventListener("click", (e) => {
+      ripples.push({ x: e.clientX, y: e.clientY, r: 8, life: 1.0 });
+    });
+
+    function drawTrail() {
+      requestAnimationFrame(drawTrail);
+      if (document.hidden) return;
+      ctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+
+      for (let i = 0; i < ripples.length; i++) {
+        const rp = ripples[i];
+        rp.r += 7.5;
+        rp.life -= 0.032;
+        if (rp.life <= 0) continue;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 190, 60, ${rp.life * 0.75})`;
+        ctx.lineWidth = 2.5 * rp.life;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r * 0.68, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(0, 245, 255, ${rp.life * 0.6})`;
+        ctx.lineWidth = 1.5 * rp.life;
+        ctx.stroke();
+      }
+      ripples = ripples.filter(rp => rp.life > 0);
+
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        p1.life -= 0.038;
+        if (p1.life <= 0) continue;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = `rgba(0, 245, 255, ${p1.life * 0.55})`;
+        ctx.lineWidth = 3 * p1.life;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      points = points.filter(p => p.life > 0);
+    }
+
+    drawTrail();
+  }
+
+  function initHypersonicWebGL() {
+    if (typeof THREE === "undefined") return;
+
+    // 1. HEADER MINI SOLAR SYSTEM EMBLEM
+    const logoCanvas = document.getElementById("logo-3d-canvas");
+    const logoScene = new THREE.Scene();
+    const logoCam = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
+    logoCam.position.set(0, 0.9, 2.5);
+    logoCam.lookAt(0, 0, 0);
+
+    const logoRenderer = new THREE.WebGLRenderer({ canvas: logoCanvas, antialias: true, alpha: true });
+    logoRenderer.setSize(56, 56);
+    logoRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const logoSun = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xffb703 })
+    );
+    const logoRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.84, 0.91, 36),
+      new THREE.MeshBasicMaterial({ color: 0x00f5ff, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+    );
+    logoRing.rotation.x = Math.PI / 2;
+    const logoPlanet = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 14, 14),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+    );
+    logoScene.add(logoSun, logoRing, logoPlanet);
+
+    // 2. HERO FULL-SCREEN 3D SOLAR SYSTEM (SUN + ALL 9 PLANETS)
+    const heroStage = document.getElementById("heroReactorStage");
+    const heroCanvas = document.getElementById("hero-reactor-canvas");
+    const labelsLayer = document.getElementById("planet-labels-layer");
+
+    const heroScene = new THREE.Scene();
+    const heroCam = new THREE.PerspectiveCamera(46, heroStage.clientWidth / heroStage.clientHeight, 0.1, 100);
+    heroCam.position.set(0, 5.4, 12.2);
+    heroCam.lookAt(0, 0, 0);
+
+    const heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, antialias: true, alpha: true });
+    heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
+    heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const solarSystemGroup = new THREE.Group();
+    solarSystemGroup.rotation.x = 0.25;
+    heroScene.add(solarSystemGroup);
+
+    // Central Glowing Sun + Granulated Solar Texture
+    const sunTexCanvas = document.createElement("canvas");
+    sunTexCanvas.width = 512;
+    sunTexCanvas.height = 256;
+    const sCtx = sunTexCanvas.getContext("2d");
+    const sGrad = sCtx.createRadialGradient(256, 128, 10, 256, 128, 256);
+    sGrad.addColorStop(0, "#fff7cc");
+    sGrad.addColorStop(0.5, "#ffae00");
+    sGrad.addColorStop(1, "#e65100");
+    sCtx.fillStyle = sGrad;
+    sCtx.fillRect(0, 0, 512, 256);
+    for (let i = 0; i < 450; i++) {
+      sCtx.fillStyle = i % 2 === 0 ? "rgba(255,255,220,0.22)" : "rgba(180,40,0,0.2)";
+      sCtx.beginPath();
+      sCtx.arc(Math.random() * 512, Math.random() * 256, 2 + Math.random() * 8, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+    const sunTexture = new THREE.CanvasTexture(sunTexCanvas);
+
+    const sunMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.84, 36, 36),
+      new THREE.MeshBasicMaterial({ map: sunTexture })
+    );
+    const sunCorona = new THREE.Mesh(
+      new THREE.SphereGeometry(1.08, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xff6b00, transparent: true, opacity: 0.34 })
+    );
+    const sunOuterGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.38, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.14 })
+    );
+    solarSystemGroup.add(sunMesh, sunCorona, sunOuterGlow);
+
+    const sunLabelEl = document.createElement("div");
+    sunLabelEl.className = "planet-tag sun-tag";
+    sunLabelEl.textContent = "☀ SUN (सूर्य)";
+    if (labelsLayer) labelsLayer.appendChild(sunLabelEl);
+
+    const sunLight = new THREE.PointLight(0xfff3d1, 2.8, 35);
+    sunLight.position.set(0, 0, 0);
+    heroScene.add(sunLight, new THREE.AmbientLight(0x475569, 0.8));
+
+    function createPlanetTexture(pName, baseHex) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 128;
+      const g = c.getContext("2d");
+      g.fillStyle = "#" + baseHex.toString(16).padStart(6, "0");
+      g.fillRect(0, 0, 256, 128);
+
+      if (pName === "Earth") {
+        g.fillStyle = "#1d4ed8";
+        g.fillRect(0, 0, 256, 128);
+        g.fillStyle = "#16a34a";
+        [[170, 42, 26, 16], [180, 56, 8, 12], [136, 40, 14, 10], [138, 66, 13, 20], [66, 44, 20, 16], [82, 78, 12, 18], [210, 86, 13, 9]].forEach(([x, y, rx, ry]) => {
+          g.beginPath(); g.ellipse(x, y, rx, ry, 0.15, 0, Math.PI * 2); g.fill();
+        });
+        g.fillStyle = "rgba(255,255,255,0.72)";
+        g.fillRect(0, 0, 256, 10);
+        g.fillRect(0, 118, 256, 10);
+      } else if (pName === "Jupiter" || pName === "Saturn") {
+        const bands = pName === "Jupiter"
+          ? ["#d97706", "#fef3c7", "#b45309", "#fde68a", "#92400e", "#fed7aa"]
+          : ["#fde047", "#eab308", "#fef9c3", "#ca8a04", "#fef08a"];
+        for (let y = 0; y < 128; y += 12) {
+          g.fillStyle = bands[(y / 12) % bands.length];
+          g.fillRect(0, y, 256, 12);
+        }
+        if (pName === "Jupiter") {
+          g.fillStyle = "#dc2626";
+          g.beginPath(); g.ellipse(165, 76, 16, 9, 0, 0, Math.PI * 2); g.fill();
+        }
+      } else if (pName === "Mars") {
+        g.fillStyle = "#991b1b";
+        for (let i = 0; i < 18; i++) {
+          g.beginPath(); g.arc(Math.random() * 256, Math.random() * 128, 4 + Math.random() * 12, 0, Math.PI * 2); g.fill();
+        }
+        g.fillStyle = "#f8fafc";
+        g.fillRect(0, 0, 256, 8);
+      } else {
+        g.fillStyle = "rgba(255,255,255,0.18)";
+        for (let i = 0; i < 24; i++) {
+          g.beginPath(); g.arc(Math.random() * 256, Math.random() * 128, 2 + Math.random() * 7, 0, Math.PI * 2); g.fill();
+        }
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    const planetSpecs = [
+      { name: "Mercury", label: "Mercury (बुध)",      kms: 47.36, periodDays: 88,    radius: 0.12, dist: 1.32, speed: 2.35, color: 0xb0b0b0, tilt: 0.03 },
+      { name: "Venus",   label: "Venus (शुक्र)",      kms: 35.02, periodDays: 225,   radius: 0.16, dist: 1.75, speed: 1.85, color: 0xf59e0b, tilt: 0.05 },
+      { name: "Earth",   label: "Earth (पृथ्वी)",     kms: 29.78, periodDays: 365.25,radius: 0.20, dist: 2.24, speed: 1.50, color: 0x2563eb, tilt: 0.41, hasMoon: true },
+      { name: "Mars",    label: "Mars (मंगल)",        kms: 24.07, periodDays: 687,   radius: 0.14, dist: 2.74, speed: 1.22, color: 0xef4444, tilt: 0.44 },
+      { name: "Jupiter", label: "Jupiter (बृहस्पति)", kms: 13.07, periodDays: 4333,  radius: 0.36, dist: 3.48, speed: 0.85, color: 0xd97706, tilt: 0.05 },
+      { name: "Saturn",  label: "Saturn (शनि)",       kms: 9.68,  periodDays: 10759, radius: 0.30, dist: 4.30, speed: 0.65, color: 0xfacc15, tilt: 0.46, hasRings: true },
+      { name: "Uranus",  label: "Uranus (अरुण)",      kms: 6.80,  periodDays: 30687, radius: 0.23, dist: 5.02, speed: 0.48, color: 0x38bdf8, tilt: 1.40, hasThinRing: true },
+      { name: "Neptune", label: "Neptune (वरुण)",     kms: 5.43,  periodDays: 60190, radius: 0.22, dist: 5.66, speed: 0.36, color: 0x4f46e5, tilt: 0.49 },
+      { name: "Pluto",   label: "Pluto (प्लूटो)",      kms: 4.74,  periodDays: 90560, radius: 0.10, dist: 6.22, speed: 0.27, color: 0xcbd5e1, tilt: 0.30 }
+    ];
+
+    const planetObjects = [];
+    planetSpecs.forEach((p) => {
+      const orbitGeo = new THREE.RingGeometry(p.dist - 0.015, p.dist + 0.015, 96);
+      const orbitMat = new THREE.MeshBasicMaterial({
+        color: p.name === "Earth" ? 0x38bdf8 : (p.name === "Saturn" ? 0xfde047 : 0x64748b),
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.44
+      });
+      const orbitRing = new THREE.Mesh(orbitGeo, orbitMat);
+      orbitRing.rotation.x = Math.PI / 2;
+      solarSystemGroup.add(orbitRing);
+
+      const planetGroup = new THREE.Group();
+      const planetTex = createPlanetTexture(p.name, p.color);
+      const planetMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(p.radius, 28, 28),
+        new THREE.MeshStandardMaterial({
+          map: planetTex,
+          emissive: p.color,
+          emissiveIntensity: 0.18,
+          roughness: 0.42,
+          metalness: 0.1
+        })
+      );
+      planetMesh.rotation.z = p.tilt;
+      planetGroup.add(planetMesh);
+
+      let moonMesh = null;
+      if (p.hasMoon) {
+        moonMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.05, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+        );
+        planetGroup.add(moonMesh);
+      }
+
+      if (p.hasRings) {
+        const satRing = new THREE.Mesh(
+          new THREE.RingGeometry(p.radius * 1.35, p.radius * 2.25, 48),
+          new THREE.MeshBasicMaterial({ color: 0xfde68a, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        satRing.rotation.x = Math.PI / 2.4;
+        planetGroup.add(satRing);
+      }
+
+      if (p.hasThinRing) {
+        const uRing = new THREE.Mesh(
+          new THREE.RingGeometry(p.radius * 1.35, p.radius * 1.65, 36),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide, transparent: true, opacity: 0.52 })
+        );
+        uRing.rotation.y = Math.PI / 3;
+        planetGroup.add(uRing);
+      }
+
+      const labelEl = document.createElement("div");
+      labelEl.className = "planet-tag";
+      labelEl.textContent = p.label;
+      if (labelsLayer) labelsLayer.appendChild(labelEl);
+
+      const daysSinceJ2000 = (Date.now() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
+      const realStartAngle = ((daysSinceJ2000 / p.periodDays) * Math.PI * 2) % (Math.PI * 2);
+
+      solarSystemGroup.add(planetGroup);
+      planetObjects.push({
+        group: planetGroup,
+        mesh: planetMesh,
+        moon: moonMesh,
+        labelEl: labelEl,
+        dist: p.dist,
+        speed: p.speed,
+        periodDays: p.periodDays,
+        angle: realStartAngle
+      });
+    });
+
+    const asteroidCount = 280;
+    const astPos = new Float32Array(asteroidCount * 3);
+    for (let i = 0; i < asteroidCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 3.02 + Math.random() * 0.24;
+      astPos[i * 3] = Math.cos(a) * r;
+      astPos[i * 3 + 1] = (Math.random() - 0.5) * 0.14;
+      astPos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const astGeo = new THREE.BufferGeometry();
+    astGeo.setAttribute("position", new THREE.BufferAttribute(astPos, 3));
+    const asteroidBelt = new THREE.Points(
+      astGeo,
+      new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.045, transparent: true, opacity: 0.85 })
+    );
+    solarSystemGroup.add(asteroidBelt);
+
+    // 3. FOOTER INTERACTIVE 3D EARTH WORLD GLOBE + CLICKABLE TIME-ZONE LOCATIONS
+    const footerBox = document.getElementById("earthGlobeBox");
+    const footerCanvas = document.getElementById("footer-3d-canvas");
+    const earthPinLayer = document.getElementById("earthPinLayer");
+    const quickCityPills = document.getElementById("quickCityPills");
+
+    const WORLD_LOCATIONS = [
+      { id: "delhi",   name: "New Delhi, India",     tz: "Asia/Kolkata",        offset: "UTC+05:30", lat: 28.6,  lon: 77.2 },
+      { id: "dubai",   name: "Dubai, UAE",           tz: "Asia/Dubai",          offset: "UTC+04:00", lat: 25.2,  lon: 55.3 },
+      { id: "london",  name: "London, UK",           tz: "Europe/London",       offset: "UTC+00:00", lat: 51.5,  lon: -0.1 },
+      { id: "newyork", name: "New York, USA",        tz: "America/New_York",    offset: "UTC-05:00", lat: 40.7,  lon: -74.0 },
+      { id: "tokyo",   name: "Tokyo, Japan",         tz: "Asia/Tokyo",          offset: "UTC+09:00", lat: 35.7,  lon: 139.7 },
+      { id: "sydney",  name: "Sydney, Australia",    tz: "Australia/Sydney",    offset: "UTC+11:00", lat: -33.8, lon: 151.2 }
+    ];
+
+    let selectedWorldLoc = WORLD_LOCATIONS[0];
+
+    function updateWorldClockUI() {
+      const locEl = document.getElementById("wtLocationName");
+      const dayEl = document.getElementById("wtDayDate");
+      const timeEl = document.getElementById("wtLiveTime");
+      const metaEl = document.getElementById("wtUniverseMeta");
+      const hudVec = document.getElementById("hudVector");
+      if (!locEl || !dayEl || !timeEl) return;
+
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: selectedWorldLoc.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+
+        const dayDateStr = new Intl.DateTimeFormat("en-IN", {
+          timeZone: selectedWorldLoc.tz,
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+
+        const utcStr = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "UTC",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(now);
+
+        locEl.textContent = `📍 ${selectedWorldLoc.name}`;
+        dayEl.textContent = `${dayDateStr}`;
+        timeEl.textContent = timeStr;
+        if (metaEl) {
+          metaEl.textContent = `Real Universe Time Zone (${selectedWorldLoc.offset} | UTC ${utcStr}) • Earth Orbit: 29.78 km/s`;
+        }
+        if (hudVec) {
+          hudVec.textContent = `REAL UNIVERSE TIME ZONE: ${utcStr} UTC • ${selectedWorldLoc.name.split(',')[0].toUpperCase()} ${timeStr}`;
+        }
+      } catch (e) {
+        locEl.textContent = `📍 ${selectedWorldLoc.name}`;
+        dayEl.textContent = now.toDateString();
+        timeEl.textContent = now.toLocaleTimeString();
+      }
+    }
+
+    function selectWorldLocation(loc) {
+      selectedWorldLoc = loc;
+      updateWorldClockUI();
+      document.querySelectorAll(".city-pill, .earth-pin").forEach(el => {
+        el.classList.toggle("active", el.dataset.locId === loc.id);
+        el.classList.toggle("selected", el.dataset.locId === loc.id);
+      });
+    }
+
+    if (quickCityPills) {
+      quickCityPills.innerHTML = WORLD_LOCATIONS.map(loc =>
+        `<button type="button" class="city-pill ${loc.id === selectedWorldLoc.id ? 'active' : ''}" data-loc-id="${loc.id}">${loc.name.split(',')[0]}</button>`
+      ).join("");
+      quickCityPills.querySelectorAll(".city-pill").forEach((btn, idx) => {
+        btn.addEventListener("click", () => selectWorldLocation(WORLD_LOCATIONS[idx]));
+      });
+    }
+    updateWorldClockUI();
+    setInterval(updateWorldClockUI, 1000);
+
+    const footerScene = new THREE.Scene();
+    const footerCam = new THREE.PerspectiveCamera(42, footerBox.clientWidth / footerBox.clientHeight, 0.1, 30);
+    footerCam.position.set(0, 0.25, 4.1);
+    footerCam.lookAt(0, 0, 0);
+
+    const footerRenderer = new THREE.WebGLRenderer({ canvas: footerCanvas, antialias: true, alpha: true });
+    footerRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
+    footerRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const earthTexCanvas = document.createElement("canvas");
+    earthTexCanvas.width = 1024;
+    earthTexCanvas.height = 512;
+    const eCtx = earthTexCanvas.getContext("2d");
+
+    const oceanGrad = eCtx.createLinearGradient(0, 0, 0, 512);
+    oceanGrad.addColorStop(0, "#0a2e5c");
+    oceanGrad.addColorStop(0.5, "#0d47a1");
+    oceanGrad.addColorStop(1, "#08254d");
+    eCtx.fillStyle = oceanGrad;
+    eCtx.fillRect(0, 0, 1024, 512);
+
+    for (let i = 0; i < 600; i++) {
+      eCtx.fillStyle = "rgba(56, 189, 248, 0.08)";
+      eCtx.beginPath();
+      eCtx.ellipse(Math.random() * 1024, Math.random() * 512, 18 + Math.random() * 35, 4 + Math.random() * 10, 0, 0, Math.PI * 2);
+      eCtx.fill();
+    }
+
+    function drawContinent(pts, fill, stroke) {
+      eCtx.beginPath();
+      eCtx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) eCtx.lineTo(pts[i][0], pts[i][1]);
+      eCtx.closePath();
+      eCtx.fillStyle = fill;
+      eCtx.fill();
+      eCtx.strokeStyle = stroke;
+      eCtx.lineWidth = 3;
+      eCtx.stroke();
+    }
+
+    drawContinent([[140,95],[220,85],[295,105],[315,155],[270,200],[245,235],[215,215],[185,175],[145,140]], "#22c55e", "#86efac");
+    drawContinent([[330,45],[395,40],[405,85],[350,95]], "#e2e8f0", "#ffffff");
+    drawContinent([[285,255],[345,275],[375,330],[345,415],[310,455],[295,380],[275,310]], "#16a34a", "#4ade80");
+    drawContinent([[475,95],[565,80],[595,125],[555,158],[485,155],[468,125]], "#22c55e", "#86efac");
+    drawContinent([[475,175],[565,175],[615,230],[600,320],[555,390],[520,380],[505,295],[465,245]], "#65a30d", "#bef264");
+    drawContinent([[480,185],[570,185],[585,225],[480,225]], "#eab308", "rgba(253,224,71,0.5)");
+    drawContinent([[585,85],[765,75],[885,105],[895,175],[825,220],[765,215],[732,265],[708,215],[645,205],[595,165]], "#16a34a", "#86efac");
+    drawContinent([[805,315],[890,310],[915,365],[865,395],[805,375]], "#ca8a04", "#fde047");
+
+    eCtx.fillStyle = "rgba(248, 250, 252, 0.9)";
+    eCtx.fillRect(0, 0, 1024, 24);
+    eCtx.fillRect(0, 486, 1024, 26);
+
+    eCtx.strokeStyle = "rgba(0, 245, 255, 0.24)";
+    eCtx.lineWidth = 1.2;
+    for (let x = 0; x < 1024; x += 64) { eCtx.beginPath(); eCtx.moveTo(x, 0); eCtx.lineTo(x, 512); eCtx.stroke(); }
+    for (let y = 0; y < 512; y += 64) { eCtx.beginPath(); eCtx.moveTo(0, y); eCtx.lineTo(1024, y); eCtx.stroke(); }
+
+    const earthTexture = new THREE.CanvasTexture(earthTexCanvas);
+
+    const cloudCanvas = document.createElement("canvas");
+    cloudCanvas.width = 512;
+    cloudCanvas.height = 256;
+    const cCtx = cloudCanvas.getContext("2d");
+    for (let i = 0; i < 140; i++) {
+      cCtx.fillStyle = "rgba(255, 255, 255, 0.28)";
+      cCtx.beginPath();
+      cCtx.ellipse(Math.random() * 512, 25 + Math.random() * 206, 14 + Math.random() * 28, 3 + Math.random() * 6, 0.1, 0, Math.PI * 2);
+      cCtx.fill();
+    }
+    const cloudTexture = new THREE.CanvasTexture(cloudCanvas);
+
+    const earthGroup = new THREE.Group();
+    earthGroup.rotation.z = 0.23;
+    footerScene.add(earthGroup);
+
+    const earthSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.24, 48, 48),
+      new THREE.MeshStandardMaterial({
+        map: earthTexture,
+        emissive: 0x0b2545,
+        emissiveIntensity: 0.35,
+        roughness: 0.4,
+        metalness: 0.08
+      })
+    );
+    const cloudSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.265, 36, 36),
+      new THREE.MeshBasicMaterial({ map: cloudTexture, transparent: true, opacity: 0.65 })
+    );
+    const earthAtmo = new THREE.Mesh(
+      new THREE.SphereGeometry(1.33, 36, 36),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.BackSide })
+    );
+    const miniOrbitSun = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xffb703 })
+    );
+    const dirSunLight = new THREE.DirectionalLight(0xffffff, 1.45);
+    dirSunLight.position.set(3, 2, 4);
+    earthGroup.add(earthSphere, cloudSphere, earthAtmo);
+    footerScene.add(miniOrbitSun, dirSunLight, new THREE.AmbientLight(0x93c5fd, 0.85));
+
+    let earthDragging = false;
+    let earthPrevX = 0;
+    let earthPrevY = 0;
+    let earthUserRotOffset = 0;
+
+    footerBox.addEventListener("mousedown", (e) => {
+      if (e.target.classList.contains("earth-pin")) return;
+      earthDragging = true;
+      earthPrevX = e.clientX;
+      earthPrevY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!earthDragging) return;
+      earthUserRotOffset += (e.clientX - earthPrevX) * 0.014;
+      earthGroup.rotation.x = Math.max(-0.8, Math.min(0.8, earthGroup.rotation.x + (e.clientY - earthPrevY) * 0.01));
+      earthPrevX = e.clientX;
+      earthPrevY = e.clientY;
+    });
+    window.addEventListener("mouseup", () => { earthDragging = false; });
+
+    function latLonToVec3(lat, lon, radius) {
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lon + 180) * (Math.PI / 180);
+      return new THREE.Vector3(
+        -radius * Math.sin(phi) * Math.cos(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    const earthMarkers = WORLD_LOCATIONS.map(loc => {
+      const pos = latLonToVec3(loc.lat, loc.lon, 1.27);
+      const markerMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.065, 14, 14),
+        new THREE.MeshBasicMaterial({ color: 0xffb703 })
+      );
+      markerMesh.position.copy(pos);
+      earthGroup.add(markerMesh);
+
+      const pinEl = document.createElement("button");
+      pinEl.type = "button";
+      pinEl.className = `earth-pin ${loc.id === selectedWorldLoc.id ? "selected" : ""}`;
+      pinEl.dataset.locId = loc.id;
+      pinEl.textContent = loc.name.split(",")[0];
+      pinEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectWorldLocation(loc);
+      });
+      if (earthPinLayer) earthPinLayer.appendChild(pinEl);
+
+      return { loc, markerMesh, pinEl };
+    });
+
+    footerBox.addEventListener("click", (e) => {
+      const rect = footerBox.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+      let nearest = null;
+      let bestDist = Infinity;
+      earthMarkers.forEach(m => {
+        if (m.pinEl.style.display === "none") return;
+        const px = parseFloat(m.pinEl.style.left);
+        const py = parseFloat(m.pinEl.style.top);
+        const d = Math.hypot(px - clickX, py - clickY);
+        if (d < bestDist) { bestDist = d; nearest = m.loc; }
+      });
+      if (nearest) selectWorldLocation(nearest);
+    });
+
+    let dragging = false;
+    let prevX = 0;
+    let prevY = 0;
+    let pointerNX = 0;
+    let pointerNY = 0;
+
+    heroStage.addEventListener("mousedown", (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+    heroStage.addEventListener("touchstart", (e) => {
+      if (e.touches[0]) { dragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
+    }, { passive: true });
+
+    window.addEventListener("mousemove", (e) => {
+      pointerNX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerNY = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!dragging) return;
+      solarSystemGroup.rotation.y += (e.clientX - prevX) * 0.012;
+      solarSystemGroup.rotation.x += (e.clientY - prevY) * 0.010;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!dragging || !e.touches[0]) return;
+      solarSystemGroup.rotation.y += (e.touches[0].clientX - prevX) * 0.015;
+      solarSystemGroup.rotation.x += (e.touches[0].clientY - prevY) * 0.012;
+      prevX = e.touches[0].clientX;
+      prevY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("touchend", () => { dragging = false; });
+
+    const warpCanvas = document.getElementById("hypersonic-warp-canvas");
+    const warpScene = new THREE.Scene();
+    const warpCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
+    warpCam.position.set(0, 6, 22);
+    warpCam.lookAt(0, 0, 0);
+
+    const warpRenderer = new THREE.WebGLRenderer({ canvas: warpCanvas, antialias: false, alpha: true });
+    warpRenderer.setSize(window.innerWidth, window.innerHeight);
+    warpRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+    const starCount = 950;
+    const starPositions = new Float32Array(starCount * 3);
+    const starColors = new Float32Array(starCount * 3);
+    const palette = [
+      new THREE.Color(0xffffff),
+      new THREE.Color(0x00f5ff),
+      new THREE.Color(0xc084fc),
+      new THREE.Color(0xffd166)
+    ];
+
+    for (let i = 0; i < starCount; i++) {
+      if (i < 550) {
+        const branch = i % 4;
+        const radius = 2 + Math.random() * 26;
+        const spinAngle = radius * 0.28 + (branch / 4) * Math.PI * 2;
+        starPositions[i * 3] = Math.cos(spinAngle) * radius + (Math.random() - 0.5) * 2.5;
+        starPositions[i * 3 + 1] = (Math.random() - 0.5) * (2.8 - radius * 0.06);
+        starPositions[i * 3 + 2] = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * 2.5;
+      } else {
+        starPositions[i * 3] = (Math.random() - 0.5) * 75;
+        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 55;
+        starPositions[i * 3 + 2] = (Math.random() - 0.5) * 75;
+      }
+      const c = palette[i % palette.length];
+      starColors[i * 3] = c.r;
+      starColors[i * 3 + 1] = c.g;
+      starColors[i * 3 + 2] = c.b;
+    }
+
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    starGeo.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.22,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.88
+    });
+    const universeGalaxy = new THREE.Points(starGeo, starMat);
+    warpScene.add(universeGalaxy);
+
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      scrollVelocity = Math.min(Math.abs(currentY - lastScrollY) * 0.15, 12.0);
+      lastScrollY = currentY;
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (currentY / docHeight) * 100 : 0;
+      const bar = document.getElementById("machProgressBar");
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (heroStage.clientWidth > 0 && heroStage.clientHeight > 0) {
+        heroCam.aspect = heroStage.clientWidth / heroStage.clientHeight;
+        heroCam.updateProjectionMatrix();
+        heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
+      }
+      if (footerBox.clientWidth > 0 && footerBox.clientHeight > 0) {
+        footerCam.aspect = footerBox.clientWidth / footerBox.clientHeight;
+        footerCam.updateProjectionMatrix();
+        footerRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
+      }
+      warpCam.aspect = window.innerWidth / window.innerHeight;
+      warpCam.updateProjectionMatrix();
+      warpRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const hudVelocity = document.getElementById("hudVelocity");
+    const machBadge = document.getElementById("machBadge");
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (document.hidden) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      sonicBoost = Math.max(0, sonicBoost - dt * 0.65);
+      scrollVelocity = Math.max(0, scrollVelocity - dt * 4.5);
+
+      const baseModeSpeed = flightMode === "REAL-TIME" ? 0.04 : 1.0;
+      const speedFactor = baseModeSpeed + sonicBoost * 5.0 + scrollVelocity * 0.2;
+
+      logoSun.rotation.y += 0.02;
+      logoPlanet.position.set(Math.cos(t * 2.2) * 0.88, 0, Math.sin(t * 2.2) * 0.88);
+      logoRenderer.render(logoScene, logoCam);
+
+      sunMesh.rotation.y += 0.012;
+      const pulseScale = 1 + Math.sin(t * 3.5) * 0.06 + sonicBoost * 0.35;
+      sunCorona.scale.setScalar(pulseScale);
+      sunOuterGlow.scale.setScalar(pulseScale * 1.08);
+      asteroidBelt.rotation.y += 0.004 * speedFactor;
+
+      const stageW = heroStage.clientWidth;
+      const stageH = heroStage.clientHeight;
+      const tempVec = new THREE.Vector3();
+
+      if (sunLabelEl && stageW > 0 && stageH > 0) {
+        sunMesh.getWorldPosition(tempVec);
+        tempVec.project(heroCam);
+        sunLabelEl.style.left = `${(tempVec.x * 0.5 + 0.5) * stageW}px`;
+        sunLabelEl.style.top = `${(-tempVec.y * 0.5 + 0.5) * stageH - 18}px`;
+      }
+
+      planetObjects.forEach((pObj) => {
+        if (flightMode === "REAL-TIME") {
+          const daysSinceJ2000 = (Date.now() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
+          pObj.angle = ((daysSinceJ2000 / pObj.periodDays) * Math.PI * 2) % (Math.PI * 2);
+        } else {
+          pObj.angle += 0.011 * pObj.speed * speedFactor;
+        }
+        pObj.group.position.set(
+          Math.cos(pObj.angle) * pObj.dist,
+          0,
+          Math.sin(pObj.angle) * pObj.dist
+        );
+        pObj.mesh.rotation.y += 0.025;
+        if (pObj.moon) {
+          pObj.moon.position.set(Math.cos(t * 5) * 0.30, 0.03, Math.sin(t * 5) * 0.30);
+        }
+
+        if (pObj.labelEl && stageW > 0 && stageH > 0) {
+          pObj.mesh.getWorldPosition(tempVec);
+          tempVec.project(heroCam);
+          const lx = (tempVec.x * 0.5 + 0.5) * stageW;
+          const ly = (-tempVec.y * 0.5 + 0.5) * stageH;
+          pObj.labelEl.style.left = `${lx}px`;
+          pObj.labelEl.style.top = `${ly}px`;
+          pObj.labelEl.style.opacity = tempVec.z < 1 ? "0.95" : "0";
+        }
+      });
+
+      if (!dragging) {
+        if (flightMode === "TOP-VIEW") {
+          solarSystemGroup.rotation.x += (1.18 - solarSystemGroup.rotation.x) * 0.06;
+        } else {
+          solarSystemGroup.rotation.x += ((0.25 + pointerNY * 0.22) - solarSystemGroup.rotation.x) * 0.06;
+        }
+        solarSystemGroup.rotation.y += 0.0025 + pointerNX * 0.004;
+      }
+
+      if (hudVelocity) {
+        hudVelocity.textContent = flightMode === "REAL-TIME"
+          ? "REAL-TIME ASTRONOMICAL ORBIT (29.78 KM/S)"
+          : `LIVE ORBIT: ${speedFactor.toFixed(1)}X • EARTH 29.78 KM/S`;
+      }
+      if (machBadge) machBadge.textContent = sonicBoost > 0.15 ? "SOLAR FLARE ACTIVE" : "REAL UNIVERSE TIME ZONE";
+
+      heroRenderer.render(heroScene, heroCam);
+
+      const nowUtc = new Date();
+      const utcHours = nowUtc.getUTCHours() + nowUtc.getUTCMinutes() / 60 + nowUtc.getUTCSeconds() / 3600;
+      const realEarthSunAngle = ((utcHours - 12) / 24) * Math.PI * 2;
+      earthGroup.rotation.y = realEarthSunAngle + Math.PI * 0.55 + t * 0.14 + earthUserRotOffset;
+      cloudSphere.rotation.y += 0.0018;
+      miniOrbitSun.position.set(Math.cos(t * 0.75) * 1.95, 0.35, Math.sin(t * 0.75) * 1.95);
+
+      const fW = footerBox.clientWidth;
+      const fH = footerBox.clientHeight;
+      const markerWorldPos = new THREE.Vector3();
+      const earthCenterPos = new THREE.Vector3();
+      earthGroup.getWorldPosition(earthCenterPos);
+
+      earthMarkers.forEach(({ markerMesh, pinEl }) => {
+        if (!pinEl || fW <= 0 || fH <= 0) return;
+        markerMesh.getWorldPosition(markerWorldPos);
+        const isFront = markerWorldPos.z > earthCenterPos.z - 0.12;
+        if (!isFront) {
+          pinEl.style.display = "none";
+          return;
+        }
+        pinEl.style.display = "flex";
+        markerWorldPos.project(footerCam);
+        pinEl.style.left = `${(markerWorldPos.x * 0.5 + 0.5) * fW}px`;
+        pinEl.style.top = `${(-markerWorldPos.y * 0.5 + 0.5) * fH}px`;
+      });
+
+      footerRenderer.render(footerScene, footerCam);
+
+      universeGalaxy.rotation.y += 0.0018 * speedFactor;
+      universeGalaxy.rotation.z = Math.sin(t * 0.15) * 0.12 + pointerNX * 0.08;
+      warpRenderer.render(warpScene, warpCam);
+    }
+
+    animate();
+  }
+
+  window.onload = function () {
+    loadProducts();
+    initCursorTrail();
+    initHypersonicWebGL();
+  };
+</script>
+</body>
+</html>
