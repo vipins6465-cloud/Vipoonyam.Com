@@ -196,6 +196,7 @@
       padding: 24px;
       cursor: grab;
       user-select: none;
+      touch-action: none;
     }
 
     .universe-first-screen:active { cursor: grabbing; }
@@ -374,12 +375,38 @@
       border-color: rgba(255, 183, 3, 0.45);
     }
 
-    /* Filter Tabs */
-    .tabs {
+    /* Filter & Search Bar */
+    .toolbar {
       display: flex;
       gap: 10px;
       margin-bottom: 22px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      background: rgba(11, 18, 32, 0.9);
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--cyan-plasma);
+      box-shadow: 0 0 16px rgba(0, 245, 255, 0.25);
     }
 
     .tab {
@@ -784,6 +811,7 @@
       overflow: hidden;
       position: relative;
       cursor: grab;
+      touch-action: none;
     }
 
     .footer-3d-box:active { cursor: grabbing; }
@@ -847,7 +875,6 @@
       pointer-events: none;
     }
 
-    /* Live World Clock & Day Card triggered by clicking Earth locations */
     .world-time-card {
       background: linear-gradient(135deg, rgba(0, 245, 255, 0.12), rgba(168, 85, 247, 0.14));
       border: 1.5px solid rgba(0, 245, 255, 0.45);
@@ -971,7 +998,11 @@
     }
 
     @media (max-width: 840px) {
-      .universe-first-screen { min-height: 88vh; padding: 18px 14px; }
+      header { padding: 10px 14px; }
+      .brand-title { font-size: 20px; letter-spacing: 1.4px; }
+      .universe-first-screen { min-height: 76vh; padding: 18px 14px; }
+      .planet-tag { font-size: 8.5px; padding: 2px 6px; }
+      .img-zoom-wrap { height: 190px; }
       .footer-hypersonic-banner { grid-template-columns: 1fr; text-align: center; }
       .footer-3d-box { height: 280px; }
       .footer-details { text-align: center; }
@@ -991,7 +1022,6 @@
 
 <header>
   <div class="brand">
-    <!-- Live 3D Quantum Singularity Emblem -->
     <div class="logo-3d-wrap" title="Vipoonyam Solar System Emblem">
       <canvas id="logo-3d-canvas"></canvas>
     </div>
@@ -1010,7 +1040,6 @@
   <!-- FULL-SCREEN FIRST-PAGE SOLAR SYSTEM WELCOME EXPERIENCE -->
   <section class="universe-first-screen" id="heroReactorStage">
     <canvas id="hero-reactor-canvas"></canvas>
-    <!-- Live 3D Floating Names for Sun & All 9 Planets -->
     <div id="planet-labels-layer"></div>
 
     <div class="universe-top-overlay">
@@ -1037,10 +1066,13 @@
     </div>
   </section>
 
-  <div class="tabs">
-    <button type="button" class="tab active" onclick="filterItems('all', this)">All Products</button>
-    <button type="button" class="tab" onclick="filterItems('combo', this)">Value Combos (Save More)</button>
-    <button type="button" class="tab" onclick="filterItems('single', this)">Single Listings</button>
+  <div class="toolbar">
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="filterItems('all', this)">All Products</button>
+      <button type="button" class="tab" onclick="filterItems('combo', this)">Value Combos (Save More)</button>
+      <button type="button" class="tab" onclick="filterItems('single', this)">Single Listings</button>
+    </div>
+    <input type="search" id="searchInput" class="search-box" placeholder="Search chopper, towel, color..." oninput="applyFilters()">
   </div>
 
   <div id="loading" class="loader">Loading Vipoonyam Store...</div>
@@ -1131,7 +1163,6 @@
       <h3>Vipoonyam — All-in-One Online Marketplace</h3>
       <span class="footer-dispatch-pill">Everything You Need. One Destination. &bull; Dispatch 24–48 Hrs</span>
 
-      <!-- Live World Location Time & Day Display -->
       <div class="world-time-card" id="worldTimeCard">
         <div>
           <div class="wt-loc" id="wtLocationName">&#128205; New Delhi, India (IST)</div>
@@ -1154,11 +1185,49 @@
 </footer>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq1ziC8scwUVMW_EVfEoBNyQh1DVl8nqosf92QpweAgZFbUUkGzN1Kwt5SYgyOyZSI/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy1aRXPwlcT-24aEKsabh6CjbvNRIpYZtMjMsYzw6N8Tn2noGyJcjL1dAZF2nec7JV/exec";
   const STORE_WHATSAPP = "919999125294";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
   const IS_TOUCH_DEVICE = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
+  const FALLBACK_PRODUCTS = [
+    {
+      id: "VP-001",
+      type: "single",
+      inStock: true,
+      category: "Home & Kitchen",
+      name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm, Dual-Sided)",
+      price: 199,
+      mrp: 599,
+      images: [FALLBACK_IMG],
+      desc: "Dual-sided ultra-soft microfiber cleaning towels (Pack of 4, 40 x 40 cm). Lint-free, highly absorbent, reusable & durable."
+    },
+    {
+      id: "VP-002",
+      type: "single",
+      inStock: true,
+      category: "Home & Kitchen",
+      name: "Manual Push Vegetable Chopper (600 ml, Blue)",
+      price: 199,
+      mrp: 499,
+      images: [FALLBACK_IMG],
+      desc: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Blue) with stainless steel blades."
+    },
+    {
+      id: "VP-008",
+      type: "single",
+      inStock: true,
+      category: "Home & Kitchen",
+      name: "Manual Hand-Pull Vegetable Chopper (Blue)",
+      price: 199,
+      mrp: 499,
+      images: [FALLBACK_IMG],
+      desc: "Manual hand-pull string vegetable & fruit chopper with BPA-free bowl and ergonomic pull cord."
+    }
+  ];
+
+  let allProducts = [];
+  let activeFilterType = "all";
   let currentOrder = {};
   let productGalleryMap = {};
 
@@ -1171,7 +1240,14 @@
       .replace(/'/g, "&#39;");
   }
 
-  function renderCatalog(products) {
+  function normalizeDriveUrl(url) {
+    const raw = String(url || "").trim();
+    if (!raw) return "";
+    const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    return match ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w800` : raw;
+  }
+
+  function buildCatalog(products) {
     const singles = products.filter(p => p.type === "single");
     let combos = products.filter(p => p.type === "combo");
 
@@ -1193,28 +1269,73 @@
       });
     }
 
+    return { combos, singles };
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    const filtered = q
+      ? allProducts.filter(p =>
+          String(p.name || "").toLowerCase().includes(q) ||
+          String(p.desc || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q)
+        )
+      : allProducts;
+
+    const { combos, singles } = buildCatalog(filtered);
     renderCards(combos, "combo-grid");
     renderCards(singles, "single-grid");
+
+    document.getElementById("combo-section").style.display =
+      (activeFilterType === "all" || activeFilterType === "combo") && combos.length ? "block" : (activeFilterType === "combo" ? "block" : "none");
+    document.getElementById("single-section").style.display =
+      (activeFilterType === "all" || activeFilterType === "single") ? "block" : "none";
   }
 
   async function loadProducts() {
     const loader = document.getElementById("loading");
     try {
-      const res = await fetch(SCRIPT_URL);
+      const res = await fetch(SCRIPT_URL, { cache: "no-store" });
       const data = await res.json();
-      const products = Array.isArray(data) ? data : (data.products || []);
-      if (products.length > 0) {
+      const rawProducts = Array.isArray(data) ? data : (data.products || []);
+      if (rawProducts.length > 0) {
+        allProducts = rawProducts.map((p, idx) => ({
+          id: p.id || `VP-${String(idx + 1).padStart(3, "0")}`,
+          type: p.type === "combo" ? "combo" : "single",
+          inStock: p.inStock !== false,
+          category: p.category || "Home & Kitchen",
+          name: p.name || "Vipoonyam Product",
+          price: Number(p.price) || 0,
+          mrp: Number(p.mrp) || 0,
+          images: (Array.isArray(p.images) ? p.images : String(p.images || "").split(","))
+            .map(normalizeDriveUrl)
+            .filter(Boolean),
+          desc: p.desc || ""
+        }));
         loader.style.display = "none";
-        renderCatalog(products);
+        applyFilters();
       } else {
-        loader.innerText = "No products available right now. Please check back soon.";
+        allProducts = FALLBACK_PRODUCTS;
+        loader.style.display = "none";
+        applyFilters();
       }
     } catch (err) {
-      loader.innerText = "Unable to load catalog right now. Please refresh or WhatsApp +91 9999125294.";
+      allProducts = FALLBACK_PRODUCTS;
+      loader.innerHTML = "Live sheet sync unavailable — showing instant demo catalog. <button type='button' class='tab' style='margin-left:8px;' onclick='loadProducts()'>Retry</button>";
+      applyFilters();
     }
   }
 
   function renderCards(list, targetId) {
+    productGalleryMap = Object.fromEntries(
+      Object.entries(productGalleryMap).filter(([k]) => !k.startsWith(targetId + "-"))
+    );
+
+    if (!list.length) {
+      document.getElementById(targetId).innerHTML = `<div class="loader">No matching products found.</div>`;
+      return;
+    }
+
     document.getElementById(targetId).innerHTML = list.map((p, idx) => {
       const imgs = (p.images && p.images.length) ? p.images : [FALLBACK_IMG];
       const mainImg = imgs[0];
@@ -1238,7 +1359,7 @@
                  onmousemove="desktopZoomMove(event, '${imgId}')"
                  onmouseleave="desktopZoomReset('${imgId}')"
                  onclick="openLightbox('${imgId}')">
-              <img id="${imgId}" src="${escapeHtml(mainImg)}" onerror="this.src='${FALLBACK_IMG}'" alt="${escapeHtml(p.name)}" class="prod-img" loading="lazy">
+              <img id="${imgId}" src="${escapeHtml(mainImg)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${escapeHtml(p.name)}" class="prod-img" loading="lazy">
               <span class="zoom-hint">${hintLabel}</span>
             </div>
             ${thumbHtml}
@@ -1355,10 +1476,10 @@
   }
 
   function filterItems(type, btn) {
+    activeFilterType = type;
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("combo-section").style.display = (type === "all" || type === "combo") ? "block" : "none";
-    document.getElementById("single-section").style.display = (type === "all" || type === "single") ? "block" : "none";
+    if (btn) btn.classList.add("active");
+    applyFilters();
   }
 
   function openOrder(id, name, price) {
@@ -1517,7 +1638,6 @@
     playSonicSynth();
   }
 
-  // Interactive Cosmic Stardust Cursor Trail Canvas
   function initCursorTrail() {
     if (IS_TOUCH_DEVICE) return;
     const trailCanvas = document.getElementById("cursor-trail-canvas");
@@ -1587,7 +1707,6 @@
   function initHypersonicWebGL() {
     if (typeof THREE === "undefined") return;
 
-    // 1. HEADER MINI SOLAR SYSTEM EMBLEM
     const logoCanvas = document.getElementById("logo-3d-canvas");
     const logoScene = new THREE.Scene();
     const logoCam = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
@@ -1613,7 +1732,6 @@
     );
     logoScene.add(logoSun, logoRing, logoPlanet);
 
-    // 2. HERO FULL-SCREEN 3D SOLAR SYSTEM (SUN + ALL 9 PLANETS)
     const heroStage = document.getElementById("heroReactorStage");
     const heroCanvas = document.getElementById("hero-reactor-canvas");
     const labelsLayer = document.getElementById("planet-labels-layer");
@@ -1631,7 +1749,6 @@
     solarSystemGroup.rotation.x = 0.25;
     heroScene.add(solarSystemGroup);
 
-    // Central Glowing Sun + Granulated Solar Texture
     const sunTexCanvas = document.createElement("canvas");
     sunTexCanvas.width = 512;
     sunTexCanvas.height = 256;
@@ -1824,7 +1941,6 @@
     );
     solarSystemGroup.add(asteroidBelt);
 
-    // 3. FOOTER INTERACTIVE 3D EARTH WORLD GLOBE + CLICKABLE TIME-ZONE LOCATIONS
     const footerBox = document.getElementById("earthGlobeBox");
     const footerCanvas = document.getElementById("footer-3d-canvas");
     const earthPinLayer = document.getElementById("earthPinLayer");
@@ -1832,491 +1948,4 @@
 
     const WORLD_LOCATIONS = [
       { id: "delhi",   name: "New Delhi, India",     tz: "Asia/Kolkata",        offset: "UTC+05:30", lat: 28.6,  lon: 77.2 },
-      { id: "dubai",   name: "Dubai, UAE",           tz: "Asia/Dubai",          offset: "UTC+04:00", lat: 25.2,  lon: 55.3 },
-      { id: "london",  name: "London, UK",           tz: "Europe/London",       offset: "UTC+00:00", lat: 51.5,  lon: -0.1 },
-      { id: "newyork", name: "New York, USA",        tz: "America/New_York",    offset: "UTC-05:00", lat: 40.7,  lon: -74.0 },
-      { id: "tokyo",   name: "Tokyo, Japan",         tz: "Asia/Tokyo",          offset: "UTC+09:00", lat: 35.7,  lon: 139.7 },
-      { id: "sydney",  name: "Sydney, Australia",    tz: "Australia/Sydney",    offset: "UTC+11:00", lat: -33.8, lon: 151.2 }
-    ];
-
-    let selectedWorldLoc = WORLD_LOCATIONS[0];
-
-    function updateWorldClockUI() {
-      const locEl = document.getElementById("wtLocationName");
-      const dayEl = document.getElementById("wtDayDate");
-      const timeEl = document.getElementById("wtLiveTime");
-      const metaEl = document.getElementById("wtUniverseMeta");
-      const hudVec = document.getElementById("hudVector");
-      if (!locEl || !dayEl || !timeEl) return;
-
-      const now = new Date();
-      try {
-        const timeStr = new Intl.DateTimeFormat("en-US", {
-          timeZone: selectedWorldLoc.tz,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        }).format(now);
-
-        const dayDateStr = new Intl.DateTimeFormat("en-IN", {
-          timeZone: selectedWorldLoc.tz,
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(now);
-
-        const utcStr = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "UTC",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        }).format(now);
-
-        locEl.textContent = `📍 ${selectedWorldLoc.name}`;
-        dayEl.textContent = `${dayDateStr}`;
-        timeEl.textContent = timeStr;
-        if (metaEl) {
-          metaEl.textContent = `Real Universe Time Zone (${selectedWorldLoc.offset} | UTC ${utcStr}) • Earth Orbit: 29.78 km/s`;
-        }
-        if (hudVec) {
-          hudVec.textContent = `REAL UNIVERSE TIME ZONE: ${utcStr} UTC • ${selectedWorldLoc.name.split(',')[0].toUpperCase()} ${timeStr}`;
-        }
-      } catch (e) {
-        locEl.textContent = `📍 ${selectedWorldLoc.name}`;
-        dayEl.textContent = now.toDateString();
-        timeEl.textContent = now.toLocaleTimeString();
-      }
-    }
-
-    function selectWorldLocation(loc) {
-      selectedWorldLoc = loc;
-      updateWorldClockUI();
-      document.querySelectorAll(".city-pill, .earth-pin").forEach(el => {
-        el.classList.toggle("active", el.dataset.locId === loc.id);
-        el.classList.toggle("selected", el.dataset.locId === loc.id);
-      });
-    }
-
-    if (quickCityPills) {
-      quickCityPills.innerHTML = WORLD_LOCATIONS.map(loc =>
-        `<button type="button" class="city-pill ${loc.id === selectedWorldLoc.id ? 'active' : ''}" data-loc-id="${loc.id}">${loc.name.split(',')[0]}</button>`
-      ).join("");
-      quickCityPills.querySelectorAll(".city-pill").forEach((btn, idx) => {
-        btn.addEventListener("click", () => selectWorldLocation(WORLD_LOCATIONS[idx]));
-      });
-    }
-    updateWorldClockUI();
-    setInterval(updateWorldClockUI, 1000);
-
-    const footerScene = new THREE.Scene();
-    const footerCam = new THREE.PerspectiveCamera(42, footerBox.clientWidth / footerBox.clientHeight, 0.1, 30);
-    footerCam.position.set(0, 0.25, 4.1);
-    footerCam.lookAt(0, 0, 0);
-
-    const footerRenderer = new THREE.WebGLRenderer({ canvas: footerCanvas, antialias: true, alpha: true });
-    footerRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
-    footerRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const earthTexCanvas = document.createElement("canvas");
-    earthTexCanvas.width = 1024;
-    earthTexCanvas.height = 512;
-    const eCtx = earthTexCanvas.getContext("2d");
-
-    const oceanGrad = eCtx.createLinearGradient(0, 0, 0, 512);
-    oceanGrad.addColorStop(0, "#0a2e5c");
-    oceanGrad.addColorStop(0.5, "#0d47a1");
-    oceanGrad.addColorStop(1, "#08254d");
-    eCtx.fillStyle = oceanGrad;
-    eCtx.fillRect(0, 0, 1024, 512);
-
-    for (let i = 0; i < 600; i++) {
-      eCtx.fillStyle = "rgba(56, 189, 248, 0.08)";
-      eCtx.beginPath();
-      eCtx.ellipse(Math.random() * 1024, Math.random() * 512, 18 + Math.random() * 35, 4 + Math.random() * 10, 0, 0, Math.PI * 2);
-      eCtx.fill();
-    }
-
-    function drawContinent(pts, fill, stroke) {
-      eCtx.beginPath();
-      eCtx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) eCtx.lineTo(pts[i][0], pts[i][1]);
-      eCtx.closePath();
-      eCtx.fillStyle = fill;
-      eCtx.fill();
-      eCtx.strokeStyle = stroke;
-      eCtx.lineWidth = 3;
-      eCtx.stroke();
-    }
-
-    drawContinent([[140,95],[220,85],[295,105],[315,155],[270,200],[245,235],[215,215],[185,175],[145,140]], "#22c55e", "#86efac");
-    drawContinent([[330,45],[395,40],[405,85],[350,95]], "#e2e8f0", "#ffffff");
-    drawContinent([[285,255],[345,275],[375,330],[345,415],[310,455],[295,380],[275,310]], "#16a34a", "#4ade80");
-    drawContinent([[475,95],[565,80],[595,125],[555,158],[485,155],[468,125]], "#22c55e", "#86efac");
-    drawContinent([[475,175],[565,175],[615,230],[600,320],[555,390],[520,380],[505,295],[465,245]], "#65a30d", "#bef264");
-    drawContinent([[480,185],[570,185],[585,225],[480,225]], "#eab308", "rgba(253,224,71,0.5)");
-    drawContinent([[585,85],[765,75],[885,105],[895,175],[825,220],[765,215],[732,265],[708,215],[645,205],[595,165]], "#16a34a", "#86efac");
-    drawContinent([[805,315],[890,310],[915,365],[865,395],[805,375]], "#ca8a04", "#fde047");
-
-    eCtx.fillStyle = "rgba(248, 250, 252, 0.9)";
-    eCtx.fillRect(0, 0, 1024, 24);
-    eCtx.fillRect(0, 486, 1024, 26);
-
-    eCtx.strokeStyle = "rgba(0, 245, 255, 0.24)";
-    eCtx.lineWidth = 1.2;
-    for (let x = 0; x < 1024; x += 64) { eCtx.beginPath(); eCtx.moveTo(x, 0); eCtx.lineTo(x, 512); eCtx.stroke(); }
-    for (let y = 0; y < 512; y += 64) { eCtx.beginPath(); eCtx.moveTo(0, y); eCtx.lineTo(1024, y); eCtx.stroke(); }
-
-    const earthTexture = new THREE.CanvasTexture(earthTexCanvas);
-
-    const cloudCanvas = document.createElement("canvas");
-    cloudCanvas.width = 512;
-    cloudCanvas.height = 256;
-    const cCtx = cloudCanvas.getContext("2d");
-    for (let i = 0; i < 140; i++) {
-      cCtx.fillStyle = "rgba(255, 255, 255, 0.28)";
-      cCtx.beginPath();
-      cCtx.ellipse(Math.random() * 512, 25 + Math.random() * 206, 14 + Math.random() * 28, 3 + Math.random() * 6, 0.1, 0, Math.PI * 2);
-      cCtx.fill();
-    }
-    const cloudTexture = new THREE.CanvasTexture(cloudCanvas);
-
-    const earthGroup = new THREE.Group();
-    earthGroup.rotation.z = 0.23;
-    footerScene.add(earthGroup);
-
-    const earthSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.24, 48, 48),
-      new THREE.MeshStandardMaterial({
-        map: earthTexture,
-        emissive: 0x0b2545,
-        emissiveIntensity: 0.35,
-        roughness: 0.4,
-        metalness: 0.08
-      })
-    );
-    const cloudSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.265, 36, 36),
-      new THREE.MeshBasicMaterial({ map: cloudTexture, transparent: true, opacity: 0.65 })
-    );
-    const earthAtmo = new THREE.Mesh(
-      new THREE.SphereGeometry(1.33, 36, 36),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.BackSide })
-    );
-    const miniOrbitSun = new THREE.Mesh(
-      new THREE.SphereGeometry(0.18, 20, 20),
-      new THREE.MeshBasicMaterial({ color: 0xffb703 })
-    );
-    const dirSunLight = new THREE.DirectionalLight(0xffffff, 1.45);
-    dirSunLight.position.set(3, 2, 4);
-    earthGroup.add(earthSphere, cloudSphere, earthAtmo);
-    footerScene.add(miniOrbitSun, dirSunLight, new THREE.AmbientLight(0x93c5fd, 0.85));
-
-    let earthDragging = false;
-    let earthPrevX = 0;
-    let earthPrevY = 0;
-    let earthUserRotOffset = 0;
-
-    footerBox.addEventListener("mousedown", (e) => {
-      if (e.target.classList.contains("earth-pin")) return;
-      earthDragging = true;
-      earthPrevX = e.clientX;
-      earthPrevY = e.clientY;
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!earthDragging) return;
-      earthUserRotOffset += (e.clientX - earthPrevX) * 0.014;
-      earthGroup.rotation.x = Math.max(-0.8, Math.min(0.8, earthGroup.rotation.x + (e.clientY - earthPrevY) * 0.01));
-      earthPrevX = e.clientX;
-      earthPrevY = e.clientY;
-    });
-    window.addEventListener("mouseup", () => { earthDragging = false; });
-
-    function latLonToVec3(lat, lon, radius) {
-      const phi = (90 - lat) * (Math.PI / 180);
-      const theta = (lon + 180) * (Math.PI / 180);
-      return new THREE.Vector3(
-        -radius * Math.sin(phi) * Math.cos(theta),
-        radius * Math.cos(phi),
-        radius * Math.sin(phi) * Math.sin(theta)
-      );
-    }
-
-    const earthMarkers = WORLD_LOCATIONS.map(loc => {
-      const pos = latLonToVec3(loc.lat, loc.lon, 1.27);
-      const markerMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.065, 14, 14),
-        new THREE.MeshBasicMaterial({ color: 0xffb703 })
-      );
-      markerMesh.position.copy(pos);
-      earthGroup.add(markerMesh);
-
-      const pinEl = document.createElement("button");
-      pinEl.type = "button";
-      pinEl.className = `earth-pin ${loc.id === selectedWorldLoc.id ? "selected" : ""}`;
-      pinEl.dataset.locId = loc.id;
-      pinEl.textContent = loc.name.split(",")[0];
-      pinEl.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectWorldLocation(loc);
-      });
-      if (earthPinLayer) earthPinLayer.appendChild(pinEl);
-
-      return { loc, markerMesh, pinEl };
-    });
-
-    footerBox.addEventListener("click", (e) => {
-      const rect = footerBox.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-      let nearest = null;
-      let bestDist = Infinity;
-      earthMarkers.forEach(m => {
-        if (m.pinEl.style.display === "none") return;
-        const px = parseFloat(m.pinEl.style.left);
-        const py = parseFloat(m.pinEl.style.top);
-        const d = Math.hypot(px - clickX, py - clickY);
-        if (d < bestDist) { bestDist = d; nearest = m.loc; }
-      });
-      if (nearest) selectWorldLocation(nearest);
-    });
-
-    let dragging = false;
-    let prevX = 0;
-    let prevY = 0;
-    let pointerNX = 0;
-    let pointerNY = 0;
-
-    heroStage.addEventListener("mousedown", (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
-    heroStage.addEventListener("touchstart", (e) => {
-      if (e.touches[0]) { dragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
-    }, { passive: true });
-
-    window.addEventListener("mousemove", (e) => {
-      pointerNX = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerNY = (e.clientY / window.innerHeight) * 2 - 1;
-      if (!dragging) return;
-      solarSystemGroup.rotation.y += (e.clientX - prevX) * 0.012;
-      solarSystemGroup.rotation.x += (e.clientY - prevY) * 0.010;
-      prevX = e.clientX;
-      prevY = e.clientY;
-    });
-
-    window.addEventListener("touchmove", (e) => {
-      if (!dragging || !e.touches[0]) return;
-      solarSystemGroup.rotation.y += (e.touches[0].clientX - prevX) * 0.015;
-      solarSystemGroup.rotation.x += (e.touches[0].clientY - prevY) * 0.012;
-      prevX = e.touches[0].clientX;
-      prevY = e.touches[0].clientY;
-    }, { passive: true });
-    window.addEventListener("mouseup", () => { dragging = false; });
-    window.addEventListener("touchend", () => { dragging = false; });
-
-    const warpCanvas = document.getElementById("hypersonic-warp-canvas");
-    const warpScene = new THREE.Scene();
-    const warpCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
-    warpCam.position.set(0, 6, 22);
-    warpCam.lookAt(0, 0, 0);
-
-    const warpRenderer = new THREE.WebGLRenderer({ canvas: warpCanvas, antialias: false, alpha: true });
-    warpRenderer.setSize(window.innerWidth, window.innerHeight);
-    warpRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-
-    const starCount = 950;
-    const starPositions = new Float32Array(starCount * 3);
-    const starColors = new Float32Array(starCount * 3);
-    const palette = [
-      new THREE.Color(0xffffff),
-      new THREE.Color(0x00f5ff),
-      new THREE.Color(0xc084fc),
-      new THREE.Color(0xffd166)
-    ];
-
-    for (let i = 0; i < starCount; i++) {
-      if (i < 550) {
-        const branch = i % 4;
-        const radius = 2 + Math.random() * 26;
-        const spinAngle = radius * 0.28 + (branch / 4) * Math.PI * 2;
-        starPositions[i * 3] = Math.cos(spinAngle) * radius + (Math.random() - 0.5) * 2.5;
-        starPositions[i * 3 + 1] = (Math.random() - 0.5) * (2.8 - radius * 0.06);
-        starPositions[i * 3 + 2] = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * 2.5;
-      } else {
-        starPositions[i * 3] = (Math.random() - 0.5) * 75;
-        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 55;
-        starPositions[i * 3 + 2] = (Math.random() - 0.5) * 75;
-      }
-      const c = palette[i % palette.length];
-      starColors[i * 3] = c.r;
-      starColors[i * 3 + 1] = c.g;
-      starColors[i * 3 + 2] = c.b;
-    }
-
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
-    starGeo.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
-    const starMat = new THREE.PointsMaterial({
-      size: 0.22,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.88
-    });
-    const universeGalaxy = new THREE.Points(starGeo, starMat);
-    warpScene.add(universeGalaxy);
-
-    window.addEventListener("scroll", () => {
-      const currentY = window.scrollY;
-      scrollVelocity = Math.min(Math.abs(currentY - lastScrollY) * 0.15, 12.0);
-      lastScrollY = currentY;
-
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (currentY / docHeight) * 100 : 0;
-      const bar = document.getElementById("machProgressBar");
-      if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      if (heroStage.clientWidth > 0 && heroStage.clientHeight > 0) {
-        heroCam.aspect = heroStage.clientWidth / heroStage.clientHeight;
-        heroCam.updateProjectionMatrix();
-        heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
-      }
-      if (footerBox.clientWidth > 0 && footerBox.clientHeight > 0) {
-        footerCam.aspect = footerBox.clientWidth / footerBox.clientHeight;
-        footerCam.updateProjectionMatrix();
-        footerRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
-      }
-      warpCam.aspect = window.innerWidth / window.innerHeight;
-      warpCam.updateProjectionMatrix();
-      warpRenderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    const hudVelocity = document.getElementById("hudVelocity");
-    const machBadge = document.getElementById("machBadge");
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      if (document.hidden) return;
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.getElapsedTime();
-
-      sonicBoost = Math.max(0, sonicBoost - dt * 0.65);
-      scrollVelocity = Math.max(0, scrollVelocity - dt * 4.5);
-
-      const baseModeSpeed = flightMode === "REAL-TIME" ? 0.04 : 1.0;
-      const speedFactor = baseModeSpeed + sonicBoost * 5.0 + scrollVelocity * 0.2;
-
-      logoSun.rotation.y += 0.02;
-      logoPlanet.position.set(Math.cos(t * 2.2) * 0.88, 0, Math.sin(t * 2.2) * 0.88);
-      logoRenderer.render(logoScene, logoCam);
-
-      sunMesh.rotation.y += 0.012;
-      const pulseScale = 1 + Math.sin(t * 3.5) * 0.06 + sonicBoost * 0.35;
-      sunCorona.scale.setScalar(pulseScale);
-      sunOuterGlow.scale.setScalar(pulseScale * 1.08);
-      asteroidBelt.rotation.y += 0.004 * speedFactor;
-
-      const stageW = heroStage.clientWidth;
-      const stageH = heroStage.clientHeight;
-      const tempVec = new THREE.Vector3();
-
-      if (sunLabelEl && stageW > 0 && stageH > 0) {
-        sunMesh.getWorldPosition(tempVec);
-        tempVec.project(heroCam);
-        sunLabelEl.style.left = `${(tempVec.x * 0.5 + 0.5) * stageW}px`;
-        sunLabelEl.style.top = `${(-tempVec.y * 0.5 + 0.5) * stageH - 18}px`;
-      }
-
-      planetObjects.forEach((pObj) => {
-        if (flightMode === "REAL-TIME") {
-          const daysSinceJ2000 = (Date.now() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
-          pObj.angle = ((daysSinceJ2000 / pObj.periodDays) * Math.PI * 2) % (Math.PI * 2);
-        } else {
-          pObj.angle += 0.011 * pObj.speed * speedFactor;
-        }
-        pObj.group.position.set(
-          Math.cos(pObj.angle) * pObj.dist,
-          0,
-          Math.sin(pObj.angle) * pObj.dist
-        );
-        pObj.mesh.rotation.y += 0.025;
-        if (pObj.moon) {
-          pObj.moon.position.set(Math.cos(t * 5) * 0.30, 0.03, Math.sin(t * 5) * 0.30);
-        }
-
-        if (pObj.labelEl && stageW > 0 && stageH > 0) {
-          pObj.mesh.getWorldPosition(tempVec);
-          tempVec.project(heroCam);
-          const lx = (tempVec.x * 0.5 + 0.5) * stageW;
-          const ly = (-tempVec.y * 0.5 + 0.5) * stageH;
-          pObj.labelEl.style.left = `${lx}px`;
-          pObj.labelEl.style.top = `${ly}px`;
-          pObj.labelEl.style.opacity = tempVec.z < 1 ? "0.95" : "0";
-        }
-      });
-
-      if (!dragging) {
-        if (flightMode === "TOP-VIEW") {
-          solarSystemGroup.rotation.x += (1.18 - solarSystemGroup.rotation.x) * 0.06;
-        } else {
-          solarSystemGroup.rotation.x += ((0.25 + pointerNY * 0.22) - solarSystemGroup.rotation.x) * 0.06;
-        }
-        solarSystemGroup.rotation.y += 0.0025 + pointerNX * 0.004;
-      }
-
-      if (hudVelocity) {
-        hudVelocity.textContent = flightMode === "REAL-TIME"
-          ? "REAL-TIME ASTRONOMICAL ORBIT (29.78 KM/S)"
-          : `LIVE ORBIT: ${speedFactor.toFixed(1)}X • EARTH 29.78 KM/S`;
-      }
-      if (machBadge) machBadge.textContent = sonicBoost > 0.15 ? "SOLAR FLARE ACTIVE" : "REAL UNIVERSE TIME ZONE";
-
-      heroRenderer.render(heroScene, heroCam);
-
-      const nowUtc = new Date();
-      const utcHours = nowUtc.getUTCHours() + nowUtc.getUTCMinutes() / 60 + nowUtc.getUTCSeconds() / 3600;
-      const realEarthSunAngle = ((utcHours - 12) / 24) * Math.PI * 2;
-      earthGroup.rotation.y = realEarthSunAngle + Math.PI * 0.55 + t * 0.14 + earthUserRotOffset;
-      cloudSphere.rotation.y += 0.0018;
-      miniOrbitSun.position.set(Math.cos(t * 0.75) * 1.95, 0.35, Math.sin(t * 0.75) * 1.95);
-
-      const fW = footerBox.clientWidth;
-      const fH = footerBox.clientHeight;
-      const markerWorldPos = new THREE.Vector3();
-      const earthCenterPos = new THREE.Vector3();
-      earthGroup.getWorldPosition(earthCenterPos);
-
-      earthMarkers.forEach(({ markerMesh, pinEl }) => {
-        if (!pinEl || fW <= 0 || fH <= 0) return;
-        markerMesh.getWorldPosition(markerWorldPos);
-        const isFront = markerWorldPos.z > earthCenterPos.z - 0.12;
-        if (!isFront) {
-          pinEl.style.display = "none";
-          return;
-        }
-        pinEl.style.display = "flex";
-        markerWorldPos.project(footerCam);
-        pinEl.style.left = `${(markerWorldPos.x * 0.5 + 0.5) * fW}px`;
-        pinEl.style.top = `${(-markerWorldPos.y * 0.5 + 0.5) * fH}px`;
-      });
-
-      footerRenderer.render(footerScene, footerCam);
-
-      universeGalaxy.rotation.y += 0.0018 * speedFactor;
-      universeGalaxy.rotation.z = Math.sin(t * 0.15) * 0.12 + pointerNX * 0.08;
-      warpRenderer.render(warpScene, warpCam);
-    }
-
-    animate();
-  }
-
-  window.onload = function () {
-    loadProducts();
-    initCursorTrail();
-    initHypersonicWebGL();
-  };
-</script>
-</body>
-</html>
+      { id: "dubai",   name: "Dubai, UAE",           tz: "Asia/Dubai",          offset: "UTC+
