@@ -88,7 +88,6 @@
       margin-top: 3px;
     }
 
-    /* Amazon-style header search bar */
     .header-search {
       flex: 1;
       min-width: 240px;
@@ -164,7 +163,6 @@
       padding: 0 5px;
     }
 
-    /* Amazon-style sub-navigation strip */
     .amazon-subnav {
       background: #0d152b;
       border-bottom: 1px solid rgba(0, 245, 255, 0.2);
@@ -201,7 +199,6 @@
       padding: 0 16px;
     }
 
-    /* Amazon-style Category Visual Grid */
     .amz-cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
@@ -374,9 +371,11 @@
 
     .card-remove-btn:hover { background: var(--danger); color: #fff; }
 
+    /* Amazon-style Magnifier Zoom Box */
     .img-zoom-wrap {
+      position: relative;
       width: 100%;
-      height: 190px;
+      height: 195px;
       border-radius: 13px;
       margin-bottom: 10px;
       background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e6eef8 100%);
@@ -386,8 +385,46 @@
       overflow: hidden;
     }
 
-    .prod-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-    .prod-emoji { font-size: 72px; line-height: 1; }
+    .prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.14s ease-out;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .img-zoom-wrap.zooming .prod-img {
+      transform: scale(1.9);
+      padding: 0;
+    }
+
+    .prod-emoji {
+      font-size: 72px;
+      line-height: 1;
+      transition: transform 0.14s ease-out;
+      transform-origin: 50% 50%;
+    }
+
+    .img-zoom-wrap.zooming .prod-emoji {
+      transform: scale(1.55);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 10, 22, 0.84);
+      color: var(--cyan-plasma);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 
     .badge {
@@ -531,7 +568,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 12, 0.88);
+      background: rgba(2, 4, 12, 0.92);
       backdrop-filter: blur(10px);
       align-items: center;
       justify-content: center;
@@ -556,9 +593,31 @@
     .status-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
 
     .lightbox { flex-direction: column; justify-content: space-between; }
-    .lb-top { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
-    .lb-stage img { max-width: 90%; max-height: 75vh; object-fit: contain; }
+    .lb-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lb-actions { display: flex; gap: 8px; align-items: center; }
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      overflow: auto;
+      touch-action: pinch-zoom pan-x pan-y;
+    }
+    .lb-stage img {
+      max-width: 92%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      transition: transform 0.16s ease;
+      cursor: zoom-in;
+    }
+    .lb-stage img.zoomed {
+      transform: scale(2.3);
+      cursor: zoom-out;
+    }
     .lb-emoji { font-size: 140px; }
 
     .toast {
@@ -651,7 +710,7 @@
     <div>
       <span class="hero-pill">FREE SHIPPING ABOVE ₹349 • 7-DAY RETURN</span>
       <h1>Everything You Need at Vipoonyam</h1>
-      <p>Shop home &amp; kitchen essentials, value combos, electronics, fashion, and lifestyle picks with fast dispatch across India.</p>
+      <p>Shop home &amp; kitchen essentials, value combos, electronics, fashion, and lifestyle picks with Amazon-style zoom &amp; fast dispatch.</p>
       <div class="hero-actions">
         <button type="button" class="btn" style="width:auto;" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">SHOP VALUE COMBOS ↓</button>
         <button type="button" class="btn btn-secondary" style="width:auto;" onclick="setCategory('All')">VIEW ALL PRODUCTS</button>
@@ -659,7 +718,6 @@
     </div>
   </section>
 
-  <!-- Amazon-style Visual Category Grid -->
   <h2 class="section-title" style="margin-top:8px;">Shop by Category</h2>
   <div class="amz-cat-grid" id="amzCatGrid"></div>
 
@@ -777,11 +835,14 @@
   </aside>
 </div>
 
-<!-- Lightbox -->
+<!-- Lightbox with Zoom -->
 <div class="lightbox" id="imageLightbox">
   <div class="lb-top">
     <span id="lbTitle" style="font-family:'Orbitron',sans-serif;font-size:13px;"></span>
-    <button type="button" class="btn close-btn" style="width:auto;padding:8px 14px;" onclick="closeLightbox()">✕ Close</button>
+    <div class="lb-actions">
+      <button type="button" class="btn btn-secondary" style="width:auto;padding:7px 12px;" id="lbZoomBtn" onclick="toggleLightboxZoom()">Zoom 2.3x</button>
+      <button type="button" class="btn close-btn" style="width:auto;padding:7px 12px;margin:0;" onclick="closeLightbox()">✕ Close</button>
+    </div>
   </div>
   <div class="lb-stage" id="lbStage"></div>
 </div>
@@ -866,4 +927,443 @@
   const DEFAULT_PRODUCTS = [
     { id: "VP-001", type: "single", category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm)", price: 199, mrp: 599, desc: "Dual-sided ultra-soft lint-free towels.", images: [FALLBACK_IMG] },
     { id: "VP-002", type: "single", category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, desc: "Push-handle chopper with stainless blades.", images: [FALLBACK_IMG] },
-    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349
+    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping.", images: [FALLBACK_IMG] }
+  ];
+
+  const CATEGORY_META = [
+    { name: "All", icon: "🛍️" },
+    { name: "Home & Kitchen", icon: "🏠" },
+    { name: "Home & Kitchen Combo", icon: "🎁" },
+    { name: "Electronics", icon: "🎧" },
+    { name: "Fashion", icon: "👕" },
+    { name: "Beauty", icon: "✨" },
+    { name: "Toys", icon: "🧸" }
+  ];
+
+  let products = loadCachedProducts();
+  let activeCategory = "All";
+  let activeType = "all";
+  let currentOrder = { id: null, name: "", unitPrice: 0, qty: 1, isCart: false };
+  let lbZoomed = false;
+
+  function loadCachedProducts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || "null");
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch {}
+    return DEFAULT_PRODUCTS.slice();
+  }
+
+  function saveCachedProducts() { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  // Amazon-style cursor magnifier handlers
+  function handleCardZoomMove(e, wrap) {
+    const rect = wrap.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    const target = wrap.querySelector(".prod-img, .prod-emoji");
+    if (target) target.style.transformOrigin = `${x}% ${y}%`;
+    wrap.classList.add("zooming");
+  }
+
+  function handleCardZoomLeave(wrap) {
+    wrap.classList.remove("zooming");
+    const target = wrap.querySelector(".prod-img, .prod-emoji");
+    if (target) target.style.transformOrigin = "50% 50%";
+  }
+
+  function toggleLightboxZoom() {
+    const img = document.querySelector("#lbStage img");
+    const btn = document.getElementById("lbZoomBtn");
+    if (!img) return;
+    lbZoomed = !lbZoomed;
+    img.classList.toggle("zoomed", lbZoomed);
+    btn.textContent = lbZoomed ? "Reset Zoom" : "Zoom 2.3x";
+  }
+
+  async function syncFromBackend(showMsg = false) {
+    try {
+      const res = await fetch(SCRIPT_URL, { cache: "no-store" });
+      const data = await res.json();
+      if (data && data.status === "success" && Array.isArray(data.products)) {
+        products = data.products.map(p => ({
+          ...p,
+          images: Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])
+        }));
+        saveCachedProducts();
+        renderCatalog();
+        renderManageList();
+        if (showMsg) showToast("Store updated!");
+      }
+    } catch {
+      if (showMsg) showToast("Showing saved listings");
+    }
+  }
+
+  function handleAddListing(e) {
+    e.preventDefault();
+    const name = document.getElementById("newName").value.trim();
+    const category = document.getElementById("newCategory").value;
+    const type = document.getElementById("newType").value;
+    const price = Number(document.getElementById("newPrice").value);
+    const mrpVal = Number(document.getElementById("newMrp").value);
+    const emoji = document.getElementById("newEmoji").value.trim() || "🛍️";
+    const image = document.getElementById("newImage").value.trim();
+    const desc = document.getElementById("newDesc").value.trim() || "Added to Vipoonyam store.";
+    if (!name || price <= 0) return;
+
+    const item = {
+      id: "VP-" + Date.now(),
+      type,
+      category,
+      name,
+      price,
+      mrp: mrpVal > price ? mrpVal : Math.round(price * 1.4),
+      desc,
+      images: image ? [image] : [],
+      emoji: image ? "" : emoji
+    };
+
+    products.unshift(item);
+    saveCachedProducts();
+    document.getElementById("addListingForm").reset();
+    renderCatalog();
+    renderManageList();
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ action: "addProduct", name: item.name, category: item.category, price: item.price, mrp: item.mrp, image: image, desc: item.desc })
+    });
+
+    showToast("Listing added!");
+  }
+
+  function removeListing(id) {
+    const target = products.find(p => String(p.id) === String(id));
+    if (!target) return;
+    products = products.filter(p => String(p.id) !== String(id));
+    saveCachedProducts();
+    const cart = getCart();
+    if (cart[id]) { delete cart[id]; saveCart(cart); }
+    renderCatalog();
+    renderManageList();
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ action: "deleteProduct", name: target.name })
+    });
+    showToast("Listing removed!");
+  }
+
+  function renderManageList() {
+    document.getElementById("manageCount").textContent = products.length;
+    const box = document.getElementById("manageList");
+    if (!products.length) {
+      box.innerHTML = '<p style="color:var(--ink-muted);font-size:13px;">No listings found.</p>';
+      return;
+    }
+    box.innerHTML = products.map(p => `
+      <div class="cart-item" style="grid-template-columns:1fr auto;">
+        <div>
+          <div style="font-size:13px;font-weight:800;">${escapeHtml(p.name)}</div>
+          <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(p.category)} • ₹${p.price}</div>
+        </div>
+        <button type="button" class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:10px;" onclick="removeListing('${escapeHtml(p.id)}')">Remove</button>
+      </div>
+    `).join("");
+  }
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY_CART) || "{}"); }
+    catch { return {}; }
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    document.getElementById("cartCount").textContent = Object.values(getCart()).reduce((a, b) => a + Number(b || 0), 0);
+  }
+
+  function addToCart(id) {
+    const cart = getCart();
+    cart[id] = (Number(cart[id]) || 0) + 1;
+    saveCart(cart);
+    showToast("Added to cart!");
+  }
+
+  function changeQty(id, delta) {
+    const cart = getCart();
+    const next = (Number(cart[id]) || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    saveCart(cart);
+    renderCartDrawer();
+  }
+
+  function renderCartDrawer() {
+    const cart = getCart();
+    const entries = Object.entries(cart).filter(([, q]) => Number(q) > 0);
+    const itemsEl = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+
+    if (!entries.length) {
+      itemsEl.innerHTML = '<p style="text-align:center;color:var(--ink-muted);padding:32px 0;">Your cart is empty.</p>';
+      totalEl.innerHTML = "";
+      return;
+    }
+
+    let subtotal = 0;
+    const lines = [];
+    itemsEl.innerHTML = entries.map(([id, qty]) => {
+      const p = products.find(item => String(item.id) === String(id));
+      if (!p) return "";
+      subtotal += p.price * qty;
+      lines.push(`${qty}x ${p.name}`);
+      const imgSrc = (p.images && p.images[0]) || p.image || "";
+      const thumb = imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="">` : (p.emoji || "🛍️");
+      return `
+        <div class="cart-item">
+          <div class="cart-thumb">${thumb}</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;">${escapeHtml(p.name)}</div>
+            <div style="font-size:11px;color:var(--ink-muted);">₹${p.price} each</div>
+            <div class="qty-row">
+              <button type="button" onclick="changeQty('${escapeHtml(p.id)}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="changeQty('${escapeHtml(p.id)}', 1)">+</button>
+              <button type="button" class="remove-btn" onclick="changeQty('${escapeHtml(p.id)}', -${qty})">Remove</button>
+            </div>
+          </div>
+          <strong>₹${p.price * qty}</strong>
+        </div>
+      `;
+    }).join("");
+
+    const ship = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const grandTotal = subtotal + ship;
+    const waText = encodeURIComponent(`Hi Vipoonyam, I want to order:\n${lines.join("\n")}\nTotal: ₹${grandTotal}`);
+
+    totalEl.innerHTML = `
+      <div class="total-line"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div class="total-line" style="font-size:13px;color:var(--ink-silver);"><span>Shipping</span><span>${ship === 0 ? "FREE" : "₹" + ship}</span></div>
+      <div class="total-line"><span>Total</span><span>₹${grandTotal}</span></div>
+      <button type="button" class="btn" onclick="openCartCheckout(${subtotal}, '${escapeHtml(lines.join(", "))}')">PROCEED TO ORDER FORM</button>
+      <a class="btn btn-wa" href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" target="_blank" rel="noopener">ORDER CART ON WHATSAPP</a>
+    `;
+  }
+
+  function openCartCheckout(subtotal, summary) {
+    document.getElementById("cartOverlay").classList.remove("open");
+    currentOrder = { id: "CART", name: summary || "Cart Order", unitPrice: subtotal, qty: 1, isCart: true };
+    document.getElementById("custQty").value = "1";
+    document.getElementById("custQty").disabled = true;
+    document.getElementById("selectedItemText").textContent = `Cart Order — ${currentOrder.name}`;
+    updateOrderModalTotal();
+    document.getElementById("statusMsg").style.display = "none";
+    document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function openDirectOrder(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    currentOrder = { id: p.id, name: p.name, unitPrice: p.price, qty: 1, isCart: false };
+    document.getElementById("custQty").disabled = false;
+    document.getElementById("custQty").value = "1";
+    document.getElementById("selectedItemText").textContent = `${p.name} — ₹${p.price} each`;
+    updateOrderModalTotal();
+    document.getElementById("statusMsg").style.display = "none";
+    document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function updateOrderModalTotal() {
+    const qty = currentOrder.isCart ? 1 : Math.max(1, Number(document.getElementById("custQty").value) || 1);
+    currentOrder.qty = qty;
+    const subtotal = currentOrder.unitPrice * qty;
+    const ship = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
+    document.getElementById("shippingText").textContent = ship === 0 ? "FREE" : `₹${ship}`;
+    document.getElementById("totalPriceText").textContent = `₹${subtotal + ship}`;
+  }
+
+  function closeModal() { document.getElementById("orderModal").style.display = "none"; }
+
+  async function submitOrder(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("statusMsg");
+    btn.disabled = true;
+
+    const payload = {
+      action: "order",
+      Quantity: currentOrder.qty,
+      Product_Name: currentOrder.name,
+      Unit_Price: currentOrder.unitPrice,
+      Payment_Mode: document.getElementById("custPayMode").value,
+      Customer_Name: document.getElementById("custName").value.trim(),
+      Mobile_Number: document.getElementById("custPhone").value.trim(),
+      Customer_Email: document.getElementById("custEmail").value.trim(),
+      Delivery_Address: document.getElementById("custAddress").value.trim()
+    };
+
+    try {
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      status.className = "status-msg status-ok";
+      status.textContent = "Order confirmed! Receipt email & WhatsApp confirmation will follow shortly.";
+      status.style.display = "block";
+      if (currentOrder.isCart) saveCart({});
+      document.getElementById("orderForm").reset();
+    } catch {
+      status.className = "status-msg status-err";
+      status.textContent = "Submission failed. Please order via WhatsApp.";
+      status.style.display = "block";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function openLightbox(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    lbZoomed = false;
+    document.getElementById("lbZoomBtn").textContent = "Zoom 2.3x";
+    const imgSrc = (p.images && p.images[0]) || p.image || "";
+    document.getElementById("lbTitle").textContent = p.name;
+    document.getElementById("lbStage").innerHTML = imgSrc
+      ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onclick="toggleLightboxZoom()">`
+      : `<div class="lb-emoji">${p.emoji || "🛍️"}</div>`;
+    document.getElementById("imageLightbox").style.display = "flex";
+  }
+
+  function closeLightbox() {
+    lbZoomed = false;
+    document.getElementById("imageLightbox").style.display = "none";
+  }
+
+  function renderCategories() {
+    document.getElementById("headerCatSelect").innerHTML = CATEGORY_META.map(c =>
+      `<option value="${escapeHtml(c.name)}" ${activeCategory === c.name ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+    ).join("");
+
+    document.getElementById("amazonSubnav").innerHTML = CATEGORY_META.map(c =>
+      `<button type="button" class="subnav-link ${activeCategory === c.name ? "active" : ""}" onclick="setCategory('${escapeHtml(c.name)}')">${c.icon} ${escapeHtml(c.name)}</button>`
+    ).join("");
+
+    document.getElementById("amzCatGrid").innerHTML = CATEGORY_META.map(c =>
+      `<button type="button" class="amz-cat-card ${activeCategory === c.name ? "active" : ""}" onclick="setCategory('${escapeHtml(c.name)}')">
+        <span class="amz-cat-icon">${c.icon}</span>
+        <span class="amz-cat-label">${escapeHtml(c.name)}</span>
+      </button>`
+    ).join("");
+  }
+
+  function setCategory(cat) { activeCategory = cat; renderCategories(); renderCatalog(); }
+  function setTypeFilter(type, btn) {
+    activeType = type;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderCatalog();
+  }
+
+  function cardHtml(p) {
+    const off = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+    const imgSrc = (p.images && p.images[0]) || p.image || "";
+    const media = imgSrc
+      ? `<img class="prod-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'">`
+      : `<span class="prod-emoji">${p.emoji || "🛍️"}</span>`;
+    return `
+      <article class="card">
+        <button type="button" class="card-remove-btn" title="Remove listing" onclick="removeListing('${escapeHtml(p.id)}')">🗑</button>
+        <div>
+          <div class="img-zoom-wrap"
+               onmousemove="handleCardZoomMove(event, this)"
+               onmouseleave="handleCardZoomLeave(this)"
+               onclick="openLightbox('${escapeHtml(p.id)}')">
+            ${media}
+            <span class="zoom-hint">🔍 Hover / Click Zoom</span>
+          </div>
+          <div class="badge-row">
+            <span class="badge ${p.type === "combo" ? "badge-combo" : "badge-single"}">${String(p.type || "single").toUpperCase()}</span>
+            <span class="badge badge-cat">${escapeHtml(p.category || "General")}</span>
+          </div>
+          <h3>${escapeHtml(p.name)}</h3>
+          <p class="desc">${escapeHtml(p.desc || "")}</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="price">₹${p.price}</span>
+            ${off > 0 ? `<span class="mrp">₹${p.mrp}</span><span class="off">${off}% OFF</span>` : ""}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary" onclick="addToCart('${escapeHtml(p.id)}')">+ CART</button>
+            <button type="button" class="btn" onclick="openDirectOrder('${escapeHtml(p.id)}')">BUY NOW</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCatalog() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const list = products.filter(p => {
+      const catOk = activeCategory === "All" || p.category === activeCategory;
+      const typeOk = activeType === "all" || p.type === activeType;
+      const qOk = !q || (p.name + " " + p.category + " " + p.desc).toLowerCase().includes(q);
+      return catOk && typeOk && qOk;
+    });
+    document.getElementById("combo-grid").innerHTML = list.filter(p => p.type === "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No combos found.</p>';
+    document.getElementById("single-grid").innerHTML = list.filter(p => p.type !== "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No single items found.</p>';
+  }
+
+  function showPolicy(type) {
+    const map = {
+      shipping: ["Shipping Policy", "Orders dispatch within 24–48 hours. Free shipping above ₹349, else ₹49."],
+      returns: ["7-Day Return & Refund", "Unused items in original packaging are eligible within 7 days of delivery."],
+      contact: ["Contact Info", "Vipoonyam | Email: Vipoonyam@Gmail.Com | WhatsApp: +91 9999125294."]
+    };
+    const [title, body] = map[type] || map.contact;
+    document.getElementById("policyTitle").textContent = title;
+    document.getElementById("policyBody").textContent = body;
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  document.getElementById("openCartBtn").addEventListener("click", () => {
+    renderCartDrawer();
+    document.getElementById("cartOverlay").classList.add("open");
+  });
+  document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
+  document.getElementById("cartOverlay").addEventListener("click", e => {
+    if (e.target === document.getElementById("cartOverlay")) document.getElementById("cartOverlay").classList.remove("open");
+  });
+
+  document.getElementById("openManageBtn").addEventListener("click", () => {
+    renderManageList();
+    document.getElementById("manageOverlay").classList.add("open");
+  });
+  document.getElementById("closeManageBtn").addEventListener("click", () => document.getElementById("manageOverlay").classList.remove("open"));
+  document.getElementById("manageOverlay").addEventListener("click", e => {
+    if (e.target === document.getElementById("manageOverlay")) document.getElementById("manageOverlay").classList.remove("open");
+  });
+
+  renderCategories();
+  renderCatalog();
+  renderManageList();
+  updateCartBadge();
+  syncFromBackend();
+</script>
+</body>
+</html>
