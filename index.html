@@ -1,531 +1,123 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIPOONYAM | All-in-One Online Marketplace</title>
-  <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials and value combos at Vipoonyam. Fast dispatch across India & 7-day easy returns.">
-  <link rel="canonical" href="https://vipins6465-cloud.github.io/Vipoonyam.Com/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "Vipoonyam",
-    "url": "https://vipins6465-cloud.github.io/Vipoonyam.Com/",
-    "telephone": "+91-9999125294",
-    "email": "vipins6465@gmail.com"
+const SPREADSHEET_ID = "1j2ZtEqYKYo0zivAMsqMSoTi7tjxggI8JCmR6LSbbhQQ";
+const PRODUCTS_SHEET = "Vipoonyam Products";
+const ORDERS_SHEET = "Orders";
+const STORE_EMAIL = "vipins6465@gmail.com";
+const FREE_SHIPPING_THRESHOLD = 349;
+const SHIPPING_FEE = 49;
+
+function toDirectImageUrl(url) {
+  const m = String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : String(url || "").trim();
+}
+
+function parsePrice(val) {
+  return Number(String(val || "0").replace(/[^0-9.]/g, "")) || 0;
+}
+
+function doGet() {
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const sheet = ss.getSheetByName(PRODUCTS_SHEET);
+    const rows = sheet.getDataRange().getValues();
+    const products = [];
+
+    for (let i = 1; i < rows.length; i++) {
+      const [date, name, category, price, mrp, imageCell, desc] = rows[i];
+      if (!name) continue;
+
+      const images = String(imageCell || "")
+        .split(",")
+        .map(s => toDirectImageUrl(s.trim()))
+        .filter(Boolean);
+
+      products.push({
+        id: "VP-" + String(i).padStart(3, "0"),
+        type: String(category || "").toLowerCase().includes("combo") ? "combo" : "single",
+        inStock: true,
+        category: String(category || "Home & Kitchen"),
+        name: String(name),
+        price: parsePrice(price),
+        mrp: parsePrice(mrp),
+        images: images,
+        desc: String(desc || "")
+      });
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success", products: products }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
-  </script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    :root {
-      --bg-void: #020308;
-      --bg-card: rgba(9, 13, 28, 0.86);
-      --ink-white: #f8fafc;
-      --ink-silver: #d4def0;
-      --ink-muted: #8fa3c7;
-      --cyan-plasma: #00f5ff;
-      --blue-ion: #38bdf8;
-      --quantum-violet: #a855f7;
-      --emerald-lock: #00ffa3;
-      --whatsapp-green: #25D366;
+}
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents || "{}");
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const prodSheet = ss.getSheetByName(PRODUCTS_SHEET);
+    const ordSheet = ss.getSheetByName(ORDERS_SHEET);
+
+    const qty = Math.max(1, Number(data.Quantity) || 1);
+    const productName = String(data.Product_Name || "").trim();
+    const sheetUnitPrice = findProductPrice(prodSheet, productName);
+    const fallbackUnitPrice = parsePrice(data.Unit_Price);
+    const unitPrice = sheetUnitPrice > 0 ? sheetUnitPrice : fallbackUnitPrice;
+
+    const subtotal = unitPrice * qty;
+    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
+    const total = subtotal + shipping;
+    const payMode = String(data.Payment_Mode || "COD");
+
+    const now = new Date();
+    const dateStr = Utilities.formatDate(now, "Asia/Kolkata", "dd/MM/yyyy");
+    const timeStr = Utilities.formatDate(now, "Asia/Kolkata", "h:mm a");
+    const orderId = "VP" + Utilities.formatDate(now, "Asia/Kolkata", "yyMMddHHmmss");
+    const itemsSummary = `${qty}x ${productName} (₹${unitPrice} each, Ship: ₹${shipping}, ${payMode})`;
+
+    ordSheet.appendRow([
+      dateStr,
+      timeStr,
+      orderId,
+      data.Customer_Name || "",
+      data.Mobile_Number || "",
+      data.Delivery_Address || "",
+      data.Customer_Email || "",
+      itemsSummary,
+      total
+    ]);
+
+    try {
+      const subject = `Order Confirmed #${orderId} - Vipoonyam`;
+      const body = `Namaste ${data.Customer_Name},\n\nAapka order confirm ho gaya hai!\nOrder ID: #${orderId}\nItem: ${itemsSummary}\nTotal: ₹${total}\nPayment: ${payMode}\nAddress: ${data.Delivery_Address}\n\nSupport: +91 9999125294`;
+      if (data.Customer_Email) MailApp.sendEmail(data.Customer_Email, subject, body);
+      MailApp.sendEmail(STORE_EMAIL, `New Order #${orderId}`, `${body}\nPhone: ${data.Mobile_Number}`);
+    } catch (mailErr) {}
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: "success",
+        orderId: orderId,
+        productName: productName,
+        total: total,
+        whatsappAutoSent: false
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function findProductPrice(sheet, name) {
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][1] || "").trim().toLowerCase() === name.toLowerCase()) {
+      return parsePrice(rows[i][3]);
     }
-    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 75% 18%, #160c36 0%, #060918 48%, #010205 100%);
-      color: var(--ink-white);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-    #hypersonic-warp-canvas, #cursor-trail-canvas {
-      position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none;
-    }
-    #hypersonic-warp-canvas { z-index: 0; }
-    #cursor-trail-canvas { z-index: 45; }
-    .mach-progress-bar {
-      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
-      background: linear-gradient(90deg, var(--quantum-violet), var(--cyan-plasma), #ff5500);
-      z-index: 100; transition: width 0.08s linear;
-    }
-    header {
-      background: rgba(4, 7, 18, 0.88); backdrop-filter: blur(16px);
-      padding: 10px 24px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 60;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.42);
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .logo-3d-wrap {
-      width: 56px; height: 56px; border-radius: 15px;
-      background: radial-gradient(circle at 30% 30%, #24104d, #03050e);
-      border: 1.5px solid var(--cyan-plasma); overflow: hidden; flex-shrink: 0;
-    }
-    #logo-3d-canvas { width: 100%; height: 100%; display: block; }
-    .brand-title {
-      font-family: "Orbitron", sans-serif; font-size: 24px; font-weight: 900; letter-spacing: 2.2px;
-      background: linear-gradient(90deg, #fff 0%, #00f5ff 45%, #c084fc 80%, #ff7733 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.05;
-    }
-    .brand-sub { font-family: "Orbitron", sans-serif; font-size: 9.5px; font-weight: 700; color: var(--cyan-plasma); letter-spacing: 1.9px; text-transform: uppercase; margin-top: 3px; }
-    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .trust-bar { font-size: 12px; font-weight: 600; color: var(--ink-silver); background: rgba(255,255,255,0.06); padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(168,85,247,0.3); }
-    .mach-telemetry { font-family: "Orbitron", sans-serif; font-size: 11px; font-weight: 900; color: #02040a; background: linear-gradient(90deg, var(--cyan-plasma), #c084fc); padding: 7px 15px; border-radius: 999px; }
-    .container { position: relative; z-index: 2; max-width: 1220px; margin: 0 auto 24px; padding: 0 16px; }
-    .universe-first-screen {
-      position: relative; min-height: calc(100vh - 78px); border-radius: 28px; margin: 14px 0 32px;
-      background: radial-gradient(circle at 50% 48%, rgba(22,16,56,0.72) 0%, rgba(3,6,16,0.92) 100%);
-      border: 1.5px solid rgba(0,245,255,0.38); overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
-      cursor: grab; user-select: none; touch-action: none;
-    }
-    .universe-first-screen:active { cursor: grabbing; }
-    #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
-    #planet-labels-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .planet-tag {
-      position: absolute; transform: translate(-50%, -140%); font-family: "Orbitron", sans-serif;
-      font-size: 10px; font-weight: 800; color: #fff; background: rgba(4,9,22,0.8);
-      border: 1px solid rgba(0,245,255,0.45); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .planet-tag.sun-tag { color: #ffd166; border-color: #ffb703; background: rgba(35,18,2,0.85); font-size: 11px; }
-    .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; padding-top: 4px; }
-    .universe-welcome-title {
-      font-family: "Orbitron", sans-serif; font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-weight: 900;
-      margin: 0 auto 12px; background: linear-gradient(90deg, #fff 0%, #00f5ff 35%, #ffd166 70%, #c084fc 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .flight-controls, .hero-actions, .hud-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
-    .mode-btn {
-      font-family: "Orbitron", sans-serif; padding: 8px 14px; border-radius: 10px;
-      border: 1px solid rgba(0,245,255,0.4); background: rgba(4,10,24,0.84); color: var(--ink-silver);
-      font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .mode-btn.active, .mode-btn:hover { background: linear-gradient(90deg, rgba(0,245,255,0.25), rgba(168,85,247,0.3)); color: #fff; border-color: var(--cyan-plasma); }
-    .btn-igniter {
-      font-family: "Orbitron", sans-serif; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
-      color: #02040a; border: none; padding: 13px 24px; border-radius: 12px; font-weight: 900; font-size: 12.5px; cursor: pointer;
-    }
-    .btn-afterburner {
-      font-family: "Orbitron", sans-serif; background: rgba(15,10,28,0.88); color: #ffd166;
-      border: 1.5px solid #ffb703; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .hud-tag { font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 700; color: var(--cyan-plasma); background: rgba(3,8,18,0.84); border: 1px solid rgba(0,245,255,0.35); padding: 5px 12px; border-radius: 999px; }
-    .hud-tag.flare { color: #ffd166; border-color: rgba(255,183,3,0.45); }
-    .toolbar { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-box { flex: 1; min-width: 220px; max-width: 340px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(0,240,255,0.3); background: rgba(11,18,32,0.92); color: #fff; font-size: 13.5px; outline: none; }
-    .tab { padding: 10px 20px; border: 1px solid rgba(0,240,255,0.25); background: rgba(11,18,32,0.85); color: var(--ink-silver); border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13.5px; }
-    .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
-    .section-title { font-family: "Orbitron", sans-serif; margin: 30px 0 18px; font-size: 20px; color: #fff; border-left: 4px solid var(--cyan-plasma); padding-left: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--bg-card); backdrop-filter: blur(14px); border-radius: 22px; padding: 16px;
-      border: 1px solid rgba(168,85,247,0.32); display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .img-zoom-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; border-radius: 14px; margin-bottom: 10px; background: #fff; border: 1px solid rgba(0,240,255,0.3); cursor: zoom-in; }
-    .prod-img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(4,10,22,0.88); color: var(--cyan-plasma); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
-    .thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge { font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
-    .badge-combo { background: rgba(255,85,0,0.16); color: #ff9966; border: 1px solid rgba(255,85,0,0.45); }
-    .badge-single { background: rgba(0,240,255,0.12); color: var(--cyan-plasma); border: 1px solid rgba(0,240,255,0.35); }
-    .badge-cat { background: rgba(168,85,247,0.16); color: #e9d5ff; border: 1px solid rgba(168,85,247,0.4); }
-    .badge-oos { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
-    .card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
-    .desc { font-size: 13px; color: var(--ink-silver); margin: 0 0 14px; line-height: 1.5; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-    .price { font-family: "Orbitron", sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
-    .mrp { font-size: 13px; color: var(--ink-muted); text-decoration: line-through; }
-    .off { font-size: 11.5px; font-weight: 800; color: var(--emerald-lock); background: rgba(0,255,163,0.12); padding: 2px 8px; border-radius: 5px; }
-    .btn { font-family: "Orbitron", sans-serif; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 12.5px; cursor: pointer; width: 100%; }
-    .btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
-    .btn-wa { display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: #03150a; text-decoration: none; margin-top: 10px; font-weight: 900; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(2,4,12,0.84); align-items: center; justify-content: center; padding: 16px; z-index: 120; }
-    .modal-box { background: #0a1024; color: var(--ink-white); padding: 24px; border-radius: 20px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border: 1.5px solid var(--cyan-plasma); }
-    .modal-box label { font-size: 12.5px; font-weight: 700; color: var(--ink-silver); display: block; margin-top: 8px; }
-    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 10px 12px; margin: 4px 0 8px; background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(0,245,255,0.35); border-radius: 10px; font-size: 14px; }
-    .total-box { background: rgba(0,245,255,0.12); border: 1px solid rgba(0,245,255,0.35); padding: 10px 14px; border-radius: 10px; font-weight: 800; display: flex; justify-content: space-between; margin: 12px 0; }
-    .close-btn { background: rgba(255,255,255,0.12); color: #fff; margin-top: 8px; }
-    .status-msg { font-size: 13px; margin-top: 10px; padding: 12px; border-radius: 10px; display: none; }
-    .status-ok { background: rgba(0,255,163,0.14); color: #6ee7b7; border: 1px solid #10b981; }
-    .status-err { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid #ef4444; }
-    .loader { text-align: center; padding: 40px 20px; color: var(--ink-silver); font-weight: 700; }
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(2,4,12,0.95); z-index: 200; flex-direction: column; justify-content: space-between; padding: 14px; }
-    .lb-top { display: flex; justify-content: space-between; align-items: center; color: #f8fafc; font-size: 13px; gap: 10px; }
-    .lb-actions { display: flex; gap: 8px; }
-    .lb-btn { background: rgba(0,245,255,0.16); color: #fff; border: 1px solid rgba(0,245,255,0.4); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; }
-    .lb-stage img { max-width: 100%; max-height: 75vh; object-fit: contain; cursor: zoom-in; }
-    .lb-stage img.zoomed { transform: scale(2.3); cursor: zoom-out; max-width: none; max-height: none; }
-    .lb-thumbs { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding-top: 8px; }
-    .lb-thumbs img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: 0.75; }
-    .lb-thumbs img.active { border: 2px solid var(--cyan-plasma); opacity: 1; }
-    footer { position: relative; z-index: 2; background: linear-gradient(180deg, rgba(6,12,26,0.96) 0%, #02040a 100%); margin-top: 60px; border-top: 2px solid var(--cyan-plasma); }
-    .footer-hypersonic-banner { max-width: 1220px; margin: 0 auto; padding: 36px 20px; display: grid; grid-template-columns: 350px 1fr; align-items: center; gap: 30px; }
-    .footer-3d-box { width: 100%; height: 330px; border-radius: 24px; background: radial-gradient(circle at 50% 45%, #071936, #01030a); border: 1.5px solid var(--cyan-plasma); overflow: hidden; position: relative; cursor: grab; touch-action: none; }
-    #footer-3d-canvas { width: 100%; height: 100%; display: block; }
-    .earth-pin-layer { position: absolute; inset: 0; pointer-events: none; }
-    .earth-pin { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; background: rgba(3,10,24,0.88); color: #fff; border: 1.5px solid #00f5ff; border-radius: 999px; padding: 3px 8px; font-family: "Orbitron", sans-serif; font-size: 9px; font-weight: 800; }
-    .earth-pin.selected { background: #ffb703; color: #030711; border-color: #fff; }
-    .footer-3d-tag { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-family: "Orbitron", sans-serif; background: rgba(3,9,22,0.88); border: 1px solid var(--cyan-plasma); color: var(--cyan-plasma); font-size: 9.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
-    .world-time-card { background: linear-gradient(135deg, rgba(0,245,255,0.12), rgba(168,85,247,0.14)); border: 1.5px solid rgba(0,245,255,0.45); border-radius: 16px; padding: 14px 18px; margin: 12px 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .wt-loc { font-family: "Orbitron", sans-serif; font-size: 13px; font-weight: 800; color: #ffd166; }
-    .wt-clock { font-family: "Orbitron", sans-serif; font-size: 20px; font-weight: 900; color: #00f5ff; }
-    .wt-day { font-size: 13px; font-weight: 700; }
-    .quick-city-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .city-pill { font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(0,245,255,0.35); background: rgba(255,255,255,0.05); color: var(--ink-silver); cursor: pointer; }
-    .city-pill.active { background: var(--cyan-plasma); color: #030711; }
-    .footer-details h3 { font-family: "Orbitron", sans-serif; font-size: 21px; margin: 0 0 10px; }
-    .footer-dispatch-pill { display: inline-block; background: rgba(0,240,255,0.12); border: 1px solid var(--cyan-plasma); color: var(--cyan-plasma); font-size: 12.5px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px; }
-    .footer-details a { color: var(--cyan-plasma); font-weight: 600; }
-    .policy-links { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .policy-links a { color: #fff; background: rgba(255,255,255,0.06); padding: 7px 14px; border-radius: 10px; text-decoration: none; cursor: pointer; font-size: 12.5px; font-weight: 600; border: 1px solid rgba(0,240,255,0.25); }
-    @media (max-width: 840px) {
-      .footer-hypersonic-banner { grid-template-columns: 1fr; text-align: center; }
-      .footer-3d-box { height: 280px; }
-      .world-time-card, .quick-city-pills, .policy-links { justify-content: center; }
-    }
-  </style>
-</head>
-<body>
-  <div class="mach-progress-bar" id="machProgressBar"></div>
-  <canvas id="hypersonic-warp-canvas"></canvas>
-  <canvas id="cursor-trail-canvas"></canvas>
-
-  <header>
-    <div class="brand">
-      <div class="logo-3d-wrap"><canvas id="logo-3d-canvas"></canvas></div>
-      <div>
-        <div class="brand-title">VIPOONYAM</div>
-        <div class="brand-sub">All-in-One Online Marketplace</div>
-      </div>
-    </div>
-    <div class="header-right">
-      <div class="trust-bar">Free Shipping Above ₹349 &bull; GST Compliant &bull; 7-Day Return</div>
-      <div class="mach-telemetry">9 PLANETS ORBITING</div>
-    </div>
-  </header>
-
-  <div class="container">
-    <section class="universe-first-screen" id="heroReactorStage">
-      <canvas id="hero-reactor-canvas"></canvas>
-      <div id="planet-labels-layer"></div>
-      <div class="universe-top-overlay">
-        <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe</h1>
-      </div>
-      <div class="universe-bottom-overlay">
-        <div class="flight-controls">
-          <button type="button" class="mode-btn active" onclick="setFlightMode('LIVE-ORBIT', this)">LIVE ORBIT (SCENIC)</button>
-          <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL UNIVERSE 1X</button>
-          <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">GALAXY TOP VIEW</button>
-        </div>
-        <div class="hero-actions">
-          <button type="button" class="btn-igniter" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">EXPLORE STORE &amp; COMBOS &#8595;</button>
-          <button type="button" class="btn-afterburner" onclick="fireSonicBoom()">&#9728; SOLAR FLARE PULSE</button>
-        </div>
-        <div class="hud-strip">
-          <span class="hud-tag">REAL UNIVERSE TIME ZONE &bull; LIVE</span>
-          <span class="hud-tag flare">EARTH: 29.78 KM/S &bull; 1,670 KM/H SPIN</span>
-          <span class="hud-tag">DRAG SOLAR SYSTEM TO ROTATE 360°</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="toolbar">
-      <div class="tabs">
-        <button type="button" class="tab active" onclick="filterItems('all', this)">All Products</button>
-        <button type="button" class="tab" onclick="filterItems('combo', this)">Value Combos (Save More)</button>
-        <button type="button" class="tab" onclick="filterItems('single', this)">Single Listings</button>
-      </div>
-      <input type="search" id="searchInput" class="search-box" placeholder="Search chopper, towel, color..." oninput="applyFilters()">
-    </div>
-
-    <div id="loading" class="loader">Loading Vipoonyam Store...</div>
-    <div id="combo-section"><h2 class="section-title">Value Combo Deals</h2><div class="grid" id="combo-grid"></div></div>
-    <div id="single-section"><h2 class="section-title">Single Listings</h2><div class="grid" id="single-grid"></div></div>
-  </div>
-
-  <div class="lightbox" id="imageLightbox">
-    <div class="lb-top">
-      <span id="lbHint">Click Image to Toggle Zoom</span>
-      <div class="lb-actions">
-        <button type="button" class="lb-btn" id="lbZoomToggle" onclick="toggleLightboxZoom()">Zoom 2.3x</button>
-        <button type="button" class="lb-btn" onclick="closeLightbox()">✕ Close</button>
-      </div>
-    </div>
-    <div class="lb-stage"><img id="lbImg" alt="Product Zoom" onclick="toggleLightboxZoom()"></div>
-    <div class="lb-thumbs" id="lbThumbs"></div>
-  </div>
-
-  <div class="modal" id="orderModal">
-    <div class="modal-box">
-      <h3 style="margin:0 0 4px;">Confirm Your Order</h3>
-      <p id="selectedItemText" style="font-size:13.5px;font-weight:700;color:var(--cyan-plasma);margin:0 0 8px;"></p>
-      <form id="orderForm" onsubmit="submitOrder(event)">
-        <label for="custQty">Quantity</label>
-        <select id="custQty" onchange="updateTotal()">
-          <option value="1">1 Unit</option><option value="2">2 Units</option><option value="3">3 Units</option><option value="4">4 Units</option><option value="5">5 Units</option>
-        </select>
-        <label for="custName">Full Name</label>
-        <input type="text" id="custName" required>
-        <label for="custPhone">10-Digit Mobile Number (WhatsApp)</label>
-        <input type="tel" id="custPhone" pattern="[0-9]{10}" required>
-        <label for="custEmail">Email Address</label>
-        <input type="email" id="custEmail" required>
-        <label for="custAddress">Complete Delivery Address with Pincode</label>
-        <textarea id="custAddress" rows="3" required></textarea>
-        <div class="total-box"><span>Total Payable:</span><span id="totalPriceText">₹0</span></div>
-        <button type="submit" id="submitBtn" class="btn">CONFIRM ORDER</button>
-        <button type="button" class="btn close-btn" onclick="closeModal()">CANCEL</button>
-        <div id="statusMsg" class="status-msg"></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal" id="policyModal">
-    <div class="modal-box">
-      <h3 id="policyTitle" style="margin-top:0;">Policy</h3>
-      <p id="policyBody" style="font-size:13.5px;color:var(--ink-silver);line-height:1.6;"></p>
-      <button type="button" class="btn close-btn" onclick="document.getElementById('policyModal').style.display='none'">CLOSE</button>
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-hypersonic-banner">
-      <div class="footer-3d-box" id="earthGlobeBox">
-        <canvas id="footer-3d-canvas"></canvas>
-        <div class="earth-pin-layer" id="earthPinLayer"></div>
-        <span class="footer-3d-tag">&#127757; Real Universe Time Zone &bull; Drag or Click Earth</span>
-      </div>
-      <div class="footer-details">
-        <h3>Vipoonyam — All-in-One Online Marketplace</h3>
-        <span class="footer-dispatch-pill">Everything You Need. One Destination. &bull; Dispatch 24–48 Hrs</span>
-        <div class="world-time-card">
-          <div>
-            <div class="wt-loc" id="wtLocationName">&#128205; New Delhi, India</div>
-            <div class="wt-day" id="wtDayDate">Loading...</div>
-            <div style="font-size:11.5px;color:#93c5fd;" id="wtUniverseMeta">UTC+05:30</div>
-          </div>
-          <div class="wt-clock" id="wtLiveTime">--:--:--</div>
-        </div>
-        <div class="quick-city-pills" id="quickCityPills"></div>
-        <p>Support: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | WhatsApp: <a href="https://wa.me/919999125294" target="_blank" rel="noopener">+91 9999125294</a></p>
-        <div class="policy-links">
-          <a onclick="showPolicy('shipping')">Shipping Policy</a>
-          <a onclick="showPolicy('returns')">7-Day Return &amp; Refund</a>
-          <a onclick="showPolicy('contact')">Contact &amp; Business Info</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy1aRXPwlcT-24aEKsabh6CjbvNRIpYZtMjMsYzw6N8Tn2noGyJcjL1dAZF2nec7JV/exec";
-    const STORE_WHATSAPP = "919999125294";
-    const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
-    const IS_TOUCH_DEVICE = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    const FALLBACK_PRODUCTS = [
-      { id: "VP-001", type: "single", inStock: true, category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4)", price: 199, mrp: 599, images: [FALLBACK_IMG], desc: "Dual-sided ultra-soft microfiber towels." },
-      { id: "VP-002", type: "single", inStock: true, category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, images: [FALLBACK_IMG], desc: "Fast manual push chopper with steel blades." }
-    ];
-    let allProducts = [], activeFilterType = "all", currentOrder = {}, productGalleryMap = {}, flightMode = "LIVE-ORBIT", sonicBoost = 0;
-
-    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const normUrl = u => { const m = String(u||"").trim().match(/\/d\/([a-zA-Z0-9_-]+)/) || String(u||"").trim().match(/[?&]id=([a-zA-Z0-9_-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : String(u||"").trim(); };
-
-    function buildCatalog(list) {
-      const singles = list.filter(p => p.type === "single");
-      const combos = list.filter(p => p.type === "combo");
-      if (!combos.length && singles.length >= 2) {
-        const [a, b] = singles;
-        combos.push({ id: "VP-COMBO-1", type: "combo", inStock: a.inStock && b.inStock, category: "Value Combo", name: `Combo: ${a.name} + ${b.name}`, price: a.price + b.price - 49, mrp: a.mrp + b.mrp, images: [a.images[0] || FALLBACK_IMG, b.images[0] || FALLBACK_IMG], desc: "Value bundle deal." });
-      }
-      return { combos, singles };
-    }
-
-    function applyFilters() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = q ? allProducts.filter(p => (p.name + p.desc + p.category).toLowerCase().includes(q)) : allProducts;
-      const { combos, singles } = buildCatalog(filtered);
-      renderCards(combos, "combo-grid");
-      renderCards(singles, "single-grid");
-      document.getElementById("combo-section").style.display = (activeFilterType === "all" || activeFilterType === "combo") && combos.length ? "block" : (activeFilterType === "combo" ? "block" : "none");
-      document.getElementById("single-section").style.display = (activeFilterType === "all" || activeFilterType === "single") ? "block" : "none";
-    }
-
-    async function loadProducts() {
-      const loader = document.getElementById("loading");
-      try {
-        const data = await (await fetch(SCRIPT_URL, { cache: "no-store" })).json();
-        const raw = Array.isArray(data) ? data : (data.products || []);
-        allProducts = raw.length ? raw.map((p, i) => ({ id: p.id || `VP-${i+1}`, type: p.type === "combo" ? "combo" : "single", inStock: p.inStock !== false, category: p.category || "Home & Kitchen", name: p.name || "Vipoonyam Product", price: Number(p.price) || 0, mrp: Number(p.mrp) || 0, images: (Array.isArray(p.images) ? p.images : String(p.images || "").split(",")).map(normUrl).filter(Boolean), desc: p.desc || "" })) : FALLBACK_PRODUCTS;
-      } catch { allProducts = FALLBACK_PRODUCTS; }
-      loader.style.display = "none";
-      applyFilters();
-    }
-
-    function renderCards(list, targetId) {
-      const el = document.getElementById(targetId);
-      if (!list.length) { el.innerHTML = `<div class="loader">No matching products found.</div>`; return; }
-      el.innerHTML = list.map((p, i) => {
-        const imgs = p.images && p.images.length ? p.images : [FALLBACK_IMG];
-        const imgId = `${targetId}-img-${i}`;
-        productGalleryMap[imgId] = imgs;
-        const disc = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-        const thumbs = imgs.length > 1 ? `<div class="thumbs">${imgs.map(src => `<img src="${esc(src)}" loading="lazy" onerror="this.style.display='none'" onclick="document.getElementById('${imgId}').src='${esc(src)}'">`).join("")}</div>` : "";
-        return `<div class="card"><div><div class="img-zoom-wrap" onclick="openLightbox('${imgId}')"><img id="${imgId}" src="${esc(imgs[0])}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${esc(p.name)}" class="prod-img"><span class="zoom-hint">Tap to Zoom</span></div>${thumbs}<div class="badge-row"><span class="badge ${p.type==='combo'?'badge-combo':'badge-single'}">${p.type==='combo'?'COMBO DEAL':'SINGLE ITEM'}</span><span class="badge badge-cat">${esc(p.category)}</span>${!p.inStock?'<span class="badge badge-oos">OUT OF STOCK</span>':''}</div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p></div><div><div class="price-row"><span class="price">₹${p.price}</span>${p.mrp>p.price?`<span class="mrp">₹${p.mrp}</span>`:''}${disc?`<span class="off">${disc}% OFF</span>`:''}</div><button type="button" class="btn" ${!p.inStock?'disabled':''} onclick="openOrder('${esc(p.id)}','${esc(p.name).replace(/'/g,"\\'")}',${p.price})">${p.inStock?'ORDER NOW':'OUT OF STOCK'}</button></div></div>`;
-      }).join("");
-    }
-
-    function filterItems(type, btn) { activeFilterType = type; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); btn.classList.add("active"); applyFilters(); }
-    function openOrder(id, name, price) { currentOrder = { id, name, price }; document.getElementById("selectedItemText").innerText = `${name} (₹${price}/unit)`; document.getElementById("custQty").value = "1"; updateTotal(); document.getElementById("statusMsg").style.display = "none"; document.getElementById("submitBtn").disabled = false; document.getElementById("orderModal").style.display = "flex"; }
-    function updateTotal() { document.getElementById("totalPriceText").innerText = `₹${(parseInt(document.getElementById("custQty").value,10)||1)*currentOrder.price}`; }
-    function closeModal() { document.getElementById("orderModal").style.display = "none"; }
-    function openLightbox(imgId) { const imgs = productGalleryMap[imgId] || [FALLBACK_IMG]; const lbImg = document.getElementById("lbImg"); lbImg.src = document.getElementById(imgId)?.src || imgs[0]; lbImg.classList.remove("zoomed"); document.getElementById("lbThumbs").innerHTML = imgs.length > 1 ? imgs.map(s => `<img src="${esc(s)}" onclick="document.getElementById('lbImg').src='${esc(s)}'">`).join("") : ""; document.getElementById("imageLightbox").style.display = "flex"; }
-    function toggleLightboxZoom() { const el = document.getElementById("lbImg"); const z = el.classList.toggle("zoomed"); document.getElementById("lbZoomToggle").innerText = z ? "Reset 1x" : "Zoom 2.3x"; }
-    function closeLightbox() { document.getElementById("imageLightbox").style.display = "none"; }
-    function showPolicy(type) { const t = document.getElementById("policyTitle"), b = document.getElementById("policyBody"); if (type==="shipping"){t.innerText="Shipping Policy";b.innerText="Dispatch in 24–48 hrs. Free shipping above ₹349.";}else if(type==="returns"){t.innerText="7-Day Return Policy";b.innerText="7-day replacement/refund with unboxing proof.";}else{t.innerText="Contact Info";b.innerText="Vipoonyam (Ganpati Traders, Delhi) • vipins6465@gmail.com • +91 9999125294";} document.getElementById("policyModal").style.display="flex"; }
-    function setFlightMode(m, btn){ flightMode = m; document.querySelectorAll(".mode-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); sonicBoost = 1; }
-    function fireSonicBoom(){ sonicBoost = 1; }
-
-    async function submitOrder(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn"), status = document.getElementById("statusMsg");
-      btn.disabled = true; btn.innerText = "CONFIRMING...";
-      const payload = { action: "order", Product_ID: currentOrder.id, Product_Name: currentOrder.name, Quantity: Number(document.getElementById("custQty").value)||1, Customer_Name: document.getElementById("custName").value.trim(), Mobile_Number: document.getElementById("custPhone").value.trim(), Customer_Email: document.getElementById("custEmail").value.trim(), Delivery_Address: document.getElementById("custAddress").value.trim() };
-      try {
-        const res = await (await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })).json();
-        if (res.status !== "success") throw new Error(res.message || "Order failed");
-        const waText = encodeURIComponent(`Hi Vipoonyam! Order #${res.orderId} confirmed. Total: ₹${res.total}`);
-        status.className = "status-msg status-ok";
-        status.innerHTML = `<strong>Order #${esc(res.orderId)} Confirmed (₹${res.total})!</strong><br><a href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa">WHATSAPP RECEIPT &#8599;</a>`;
-        status.style.display = "block"; document.getElementById("orderForm").reset();
-      } catch (err) {
-        status.className = "status-msg status-err"; status.innerText = err.message; status.style.display = "block"; btn.disabled = false; btn.innerText = "RETRY";
-      }
-    }
-
-    function initWebGL() {
-      if (typeof THREE === "undefined") return;
-      const capDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      let warpVisible = true, earthVisible = false;
-      const warpCanvas = document.getElementById("hypersonic-warp-canvas");
-      const footerBox = document.getElementById("earthGlobeBox");
-
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(es => { earthVisible = es[0].isIntersecting; }).observe(footerBox);
-      } else { earthVisible = true; }
-
-      const heroStage = document.getElementById("heroReactorStage");
-      const heroRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById("hero-reactor-canvas"), antialias: true, alpha: true });
-      heroRenderer.setPixelRatio(capDpr); heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
-      const heroScene = new THREE.Scene(), heroCam = new THREE.PerspectiveCamera(46, heroStage.clientWidth / heroStage.clientHeight, 0.1, 100);
-      heroCam.position.set(0, 5.4, 12.2); heroCam.lookAt(0, 0, 0);
-      const solarGroup = new THREE.Group(); solarGroup.rotation.x = 0.25; heroScene.add(solarGroup);
-      solarGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.84, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffae00 })));
-      heroScene.add(new THREE.AmbientLight(0xffffff, 1.2));
-
-      const specs = [
-        ["Mercury",1.32,2.35,0xb0b0b0,0.12],["Venus",1.75,1.85,0xf59e0b,0.16],["Earth",2.24,1.5,0x2563eb,0.2],
-        ["Mars",2.74,1.22,0xef4444,0.14],["Jupiter",3.48,0.85,0xd97706,0.34],["Saturn",4.3,0.65,0xfacc15,0.28],
-        ["Uranus",5.02,0.48,0x38bdf8,0.22],["Neptune",5.66,0.36,0x4f46e5,0.21],["Pluto",6.22,0.27,0xcbd5e1,0.1]
-      ];
-      const labelsLayer = document.getElementById("planet-labels-layer");
-      const planets = specs.map(([name, dist, speed, color, r]) => {
-        const ring = new THREE.Mesh(new THREE.RingGeometry(dist-0.015, dist+0.015, 64), new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.4 }));
-        ring.rotation.x = Math.PI/2; solarGroup.add(ring);
-        const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 16), new THREE.MeshBasicMaterial({ color }));
-        solarGroup.add(mesh);
-        const tag = document.createElement("div"); tag.className = "planet-tag"; tag.textContent = name; labelsLayer.appendChild(tag);
-        return { mesh, tag, dist, speed, angle: Math.random() * 6.28 };
-      });
-
-      const astPos = new Float32Array(120 * 3);
-      for (let i = 0; i < 120; i++) { const a = Math.random()*6.28, rad = 3.02 + Math.random()*0.24; astPos[i*3] = Math.cos(a)*rad; astPos[i*3+2] = Math.sin(a)*rad; }
-      const ast = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(astPos, 3)), new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.05 }));
-      solarGroup.add(ast);
-
-      const logoRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById("logo-3d-canvas"), antialias: true, alpha: true });
-      logoRenderer.setPixelRatio(capDpr); logoRenderer.setSize(56, 56);
-      const logoScene = new THREE.Scene(), logoCam = new THREE.PerspectiveCamera(45, 1, 0.1, 20); logoCam.position.set(0, 0.9, 2.5);
-      const logoSun = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 14), new THREE.MeshBasicMaterial({ color: 0xffb703 })); logoScene.add(logoSun);
-
-      const warpRenderer = new THREE.WebGLRenderer({ canvas: warpCanvas, antialias: false, alpha: true });
-      warpRenderer.setPixelRatio(1); warpRenderer.setSize(window.innerWidth, window.innerHeight);
-      const warpScene = new THREE.Scene(), warpCam = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100); warpCam.position.z = 12;
-      const starPos = new Float32Array(300 * 3); for (let i = 0; i < 300*3; i++) starPos[i] = (Math.random()-0.5)*50;
-      const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(starPos, 3)), new THREE.PointsMaterial({ color: 0xdbeafe, size: 0.14 }));
-      warpScene.add(stars);
-
-      const earthRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById("footer-3d-canvas"), antialias: true, alpha: true });
-      earthRenderer.setPixelRatio(capDpr); earthRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
-      const earthScene = new THREE.Scene(), earthCam = new THREE.PerspectiveCamera(42, footerBox.clientWidth/footerBox.clientHeight, 0.1, 40); earthCam.position.set(0, 0.25, 3.2);
-      const earthGlobe = new THREE.Mesh(new THREE.SphereGeometry(1.08, 24, 24), new THREE.MeshBasicMaterial({ color: 0x2563eb, wireframe: true }));
-      earthScene.add(earthGlobe);
-
-      const LOCS = [
-        ["delhi","New Delhi","Asia/Kolkata","UTC+05:30"],["dubai","Dubai","Asia/Dubai","UTC+04:00"],
-        ["london","London","Europe/London","UTC+00:00"],["ny","New York","America/New_York","UTC-05:00"],["tokyo","Tokyo","Asia/Tokyo","UTC+09:00"]
-      ];
-      let curLoc = LOCS[0];
-      const pills = document.getElementById("quickCityPills");
-      LOCS.forEach(l => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "city-pill" + (l[0]===curLoc[0]?" active":""); b.textContent = l[1];
-        b.onclick = () => { curLoc = l; document.querySelectorAll(".city-pill").forEach(x=>x.classList.remove("active")); b.classList.add("active"); tickClock(); };
-        pills.appendChild(b);
-      });
-      function tickClock() {
-        const now = new Date();
-        document.getElementById("wtLocationName").innerHTML = `&#128205; ${curLoc[1]}`;
-        document.getElementById("wtDayDate").textContent = new Intl.DateTimeFormat("en-US", { timeZone: curLoc[2], weekday:"short", month:"short", day:"numeric" }).format(now);
-        document.getElementById("wtUniverseMeta").textContent = `${curLoc[3]} • Earth Spin: 1,670 km/h`;
-        document.getElementById("wtLiveTime").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: curLoc[2], hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true }).format(now);
-      }
-      tickClock(); setInterval(tickClock, 1000);
-
-      let rotY = 0, rotX = 0.25, drag = false, lx = 0, ly = 0;
-      heroStage.addEventListener("pointerdown", e => { if (!e.target.closest("button")) { drag = true; lx = e.clientX; ly = e.clientY; } });
-      window.addEventListener("pointerup", () => drag = false);
-      window.addEventListener("pointermove", e => { if (drag) { rotY += (e.clientX-lx)*0.008; rotX = Math.max(-0.8, Math.min(1.35, rotX+(e.clientY-ly)*0.006)); lx = e.clientX; ly = e.clientY; } });
-
-      const clock = new THREE.Clock(), tmp = new THREE.Vector3();
-      let frame = 0;
-      (function loop() {
-        requestAnimationFrame(loop);
-        if (document.hidden) return;
-        const dt = Math.min(clock.getDelta(), 0.05);
-        sonicBoost = Math.max(0, sonicBoost - dt * 1.1);
-        rotX = flightMode === "TOP-VIEW" ? rotX + (1.38 - rotX)*0.08 : rotX;
-        if (!drag && flightMode !== "TOP-VIEW") rotY += dt * (0.08 + sonicBoost * 0.4);
-        solarGroup.rotation.set(rotX, rotY, 0);
-        const mult = flightMode === "REAL-TIME" ? 0.02 : 0.35;
-        planets.forEach(p => {
-          p.angle += dt * p.speed * mult * (1 + sonicBoost);
-          const x = Math.cos(p.angle)*p.dist, z = Math.sin(p.angle)*p.dist;
-          p.mesh.position.set(x, 0, z);
-          tmp.set(x, 0.25, z).applyMatrix4(solarGroup.matrixWorld).project(heroCam);
-          p.tag.style.left = `${(tmp.x*0.5+0.5)*heroStage.clientWidth}px`;
-          p.tag.style.top = `${(-tmp.y*0.5+0.5)*heroStage.clientHeight}px`;
-          p.tag.style.opacity = tmp.z < 1 ? "0.9" : "0";
-        });
-        heroRenderer.render(heroScene, heroCam);
-        if (++frame % 2 === 0) { logoSun.rotation.y += dt*2; logoRenderer.render(logoScene, logoCam); }
-        if (warpVisible) { stars.rotation.y += dt*0.02; warpRenderer.render(warpScene, warpCam); }
-        if (earthVisible) { earthGlobe.rotation.y += dt*0.2; earthRenderer.render(earthScene, earthCam); }
-      })();
-    }
-
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById("machProgressBar").style.width = `${h > 0 ? (window.scrollY/h)*100 : 0}%`;
-    }, { passive: true });
-    window.addEventListener("DOMContentLoaded", () => { setTimeout(initWebGL, 80); loadProducts(); });
-  </script>
-</body>
-</html>
+  }
+  return 0;
+}
