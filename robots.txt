@@ -1,3 +1,5 @@
  User-agent: *
 Allow: /
+Sitemap: https://vipins6465-cloud.github.io/Vipoonyam.Com/sitemap.xml User-agent: *
+Allow: /
 Sitemap: https://vipins6465-cloud.github.io/Vipoonyam.Com/sitemap.xml
