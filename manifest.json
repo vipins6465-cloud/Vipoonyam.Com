@@ -1,1 +1,22 @@
-
+{
+  "name": "Vipoonyam Online Marketplace",
+  "short_name": "Vipoonyam",
+  "description": "Shop trending deals, electronics, home & kitchen essentials, fruits, vegetables, and value combos at Vipoonyam.",
+  "start_url": "/Vipoonyam.Com/",
+  "scope": "/Vipoonyam.Com/",
+  "display": "standalone",
+  "background_color": "#060918",
+  "theme_color": "#060918",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
