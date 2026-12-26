@@ -171,7 +171,8 @@
       border-radius: 999px;
     }
 
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .sync-status { font-size: 12px; color: var(--emerald-lock); font-weight: 700; }
 
     .feature-row {
       display: grid;
@@ -434,7 +435,7 @@
     .qty-row button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--cyan-plasma); background: transparent; color: #fff; font-weight: 800; cursor: pointer; }
     .remove-btn { border: none !important; color: #fca5a5 !important; font-size: 11px; width: auto !important; }
     .cart-total { border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 14px; }
-    .total-line { display: flex; justify-content: space-between; font-weight: 900; margin-bottom: 10px; font-size: 16px; }
+    .total-line { display: flex; justify-content: space-between; font-weight: 900; margin-bottom: 8px; font-size: 15px; }
 
     .manage-form label, .modal-box label {
       font-size: 12px;
@@ -445,7 +446,7 @@
     }
 
     .manage-form input, .manage-form select, .manage-form textarea,
-    .modal-box input, .modal-box textarea {
+    .modal-box input, .modal-box select, .modal-box textarea {
       width: 100%;
       padding: 9px 12px;
       margin: 4px 0 6px;
@@ -456,7 +457,7 @@
       font-size: 13.5px;
     }
 
-    .manage-form select option { background: #091024; color: #fff; }
+    .manage-form select option, .modal-box select option { background: #091024; color: #fff; }
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .modal, .lightbox {
@@ -568,12 +569,13 @@
 <div class="container">
   <section class="hero-banner">
     <div>
-      <span class="hero-pill">FAST DISPATCH 24–48 HRS</span>
+      <span class="hero-pill">LIVE GOOGLE SHEET SYNC</span>
       <h1>Everything You Need at Vipoonyam</h1>
-      <p>Shop home &amp; kitchen essentials, value combos, electronics, and lifestyle picks with easy cart checkout and live listing management.</p>
+      <p>Shop home &amp; kitchen essentials, value combos, electronics, and lifestyle picks. Orders &amp; listings sync directly with your Google Sheet.</p>
       <div class="hero-actions">
         <button type="button" class="btn" style="width:auto;" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">EXPLORE COMBOS ↓</button>
-        <button type="button" class="btn btn-secondary" style="width:auto;" onclick="document.getElementById('openManageBtn').click()">+ ADD / REMOVE LISTING</button>
+        <button type="button" class="btn btn-secondary" style="width:auto;" onclick="syncFromSheet(true)">↻ SYNC SHEET</button>
+        <span class="sync-status" id="syncStatus">Loading sheet...</span>
       </div>
     </div>
   </section>
@@ -581,11 +583,11 @@
   <section class="feature-row" aria-label="Benefits">
     <div class="feature-box">
       <div class="feature-icon">🚚</div>
-      <div><strong>Fast Delivery</strong><br><small style="color:var(--ink-silver);">Quick doorstep dispatch across India</small></div>
+      <div><strong>Fast Delivery</strong><br><small style="color:var(--ink-silver);">Free above ₹349, else ₹49 shipping</small></div>
     </div>
     <div class="feature-box">
       <div class="feature-icon">💳</div>
-      <div><strong>Secure Checkout</strong><br><small style="color:var(--ink-silver);">Cart drawer, direct order &amp; WhatsApp</small></div>
+      <div><strong>Sheet + Email Orders</strong><br><small style="color:var(--ink-silver);">Saved in Orders tab + receipt email</small></div>
     </div>
     <div class="feature-box">
       <div class="feature-icon">🛎️</div>
@@ -632,6 +634,7 @@
           <label for="newCategory">Category</label>
           <select id="newCategory">
             <option value="Home & Kitchen">Home &amp; Kitchen</option>
+            <option value="Home & Kitchen Combo">Home &amp; Kitchen Combo</option>
             <option value="Electronics">Electronics</option>
             <option value="Fashion">Fashion</option>
             <option value="Beauty">Beauty</option>
@@ -664,21 +667,21 @@
           <input type="text" id="newEmoji" placeholder="🛍️" maxlength="4">
         </div>
         <div>
-          <label for="newImage">Image URL (optional)</label>
-          <input type="url" id="newImage" placeholder="https://...">
+          <label for="newImage">Drive / Image URL</label>
+          <input type="url" id="newImage" placeholder="https://drive.google.com/...">
         </div>
       </div>
 
       <label for="newDesc">Short Description</label>
       <textarea id="newDesc" rows="2" placeholder="Key features, pack size, color..."></textarea>
 
-      <button type="submit" class="btn" style="margin-top:6px;">+ ADD LISTING</button>
+      <button type="submit" class="btn" style="margin-top:6px;">+ ADD LISTING (SYNC TO SHEET)</button>
     </form>
 
     <hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <strong style="font-size:13px;">Current Listings (<span id="manageCount">0</span>)</strong>
-      <button type="button" class="btn btn-secondary" style="width:auto;padding:5px 10px;font-size:9.5px;" onclick="resetDefaultListings()">Reset Defaults</button>
+      <button type="button" class="btn btn-secondary" style="width:auto;padding:5px 10px;font-size:9.5px;" onclick="syncFromSheet(true)">Refresh Sheet</button>
     </div>
     <div id="manageList"></div>
   </aside>
@@ -705,21 +708,39 @@
   <div class="lb-stage" id="lbStage"></div>
 </div>
 
-<!-- Instant Order Modal -->
+<!-- Order Modal -->
 <div class="modal" id="orderModal">
   <div class="modal-box">
     <h3 style="margin:0 0 4px;">Confirm Your Order</h3>
     <p id="selectedItemText" style="font-size:13px;font-weight:700;color:var(--cyan-plasma);margin:0 0 8px;"></p>
     <form id="orderForm" onsubmit="submitOrder(event)">
-      <label for="custName">Full Name</label>
+      <label for="custQty">Quantity</label>
+      <select id="custQty" onchange="updateOrderModalTotal()">
+        <option value="1">1 Unit</option>
+        <option value="2">2 Units</option>
+        <option value="3">3 Units</option>
+        <option value="4">4 Units</option>
+        <option value="5">5 Units</option>
+      </select>
+
+      <label for="custPayMode">Payment Mode</label>
+      <select id="custPayMode">
+        <option value="COD">Cash on Delivery (COD)</option>
+        <option value="UPI">UPI</option>
+      </select>
+
+      <label for="custName">Full Name *</label>
       <input type="text" id="custName" required>
-      <label for="custPhone">10-Digit Mobile Number (WhatsApp)</label>
+      <label for="custPhone">10-Digit Mobile Number (WhatsApp) *</label>
       <input type="tel" id="custPhone" pattern="[0-9]{10}" required>
-      <label for="custEmail">Email Address</label>
+      <label for="custEmail">Email Address *</label>
       <input type="email" id="custEmail" required>
-      <label for="custAddress">Complete Delivery Address with Pincode</label>
+      <label for="custAddress">Complete Delivery Address with Pincode *</label>
       <textarea id="custAddress" rows="3" required></textarea>
+
+      <div class="total-line"><span>Shipping:</span><span id="shippingText">₹0</span></div>
       <div class="total-line"><span>Total Payable:</span><span id="totalPriceText">₹0</span></div>
+
       <button type="submit" id="submitBtn" class="btn">CONFIRM ORDER</button>
       <button type="button" class="btn close-btn" onclick="closeModal()">CANCEL</button>
       <div id="statusMsg" class="status-msg"></div>
@@ -758,32 +779,25 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
   const STORE_WHATSAPP = "919999125294";
-  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v1";
-  const STORAGE_KEY_CART = "vipoonyamCart_v1";
+  const FREE_SHIPPING_THRESHOLD = 349;
+  const SHIPPING_FEE = 49;
+  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v2";
+  const STORAGE_KEY_CART = "vipoonyamCart_v2";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
 
   const DEFAULT_PRODUCTS = [
-    { id: "VP-001", type: "single", category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm)", price: 199, mrp: 599, desc: "Dual-sided ultra-soft lint-free towels.", image: FALLBACK_IMG },
-    { id: "VP-002", type: "single", category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, desc: "Push-handle chopper with stainless blades.", image: FALLBACK_IMG },
-    { id: "VP-008", type: "combo", category: "Home & Kitchen", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping eligible.", image: FALLBACK_IMG },
-    { id: "VP-101", type: "single", category: "Electronics", name: "Wireless Bluetooth Headphones", price: 1299, mrp: 1999, desc: "Everyday wireless audio.", emoji: "🎧" },
-    { id: "VP-102", type: "single", category: "Electronics", name: "Smart Watch Fitness Pro", price: 1799, mrp: 2499, desc: "Activity and notification tracker.", emoji: "⌚" },
-    { id: "VP-103", type: "single", category: "Fashion", name: "Cotton Casual T-Shirt", price: 499, mrp: 799, desc: "Breathable daily wear.", emoji: "👕" },
-    { id: "VP-104", type: "single", category: "Fashion", name: "Urban Everyday Backpack", price: 899, mrp: 1299, desc: "Structured commute pack.", emoji: "🎒" },
-    { id: "VP-105", type: "single", category: "Home & Kitchen", name: "Steel Water Bottle", price: 349, mrp: 599, desc: "Reusable stainless hydration.", emoji: "🧴" },
-    { id: "VP-106", type: "single", category: "Home & Kitchen", name: "Non-Stick Cooking Pan", price: 799, mrp: 1199, desc: "Even-heat everyday skillet.", emoji: "🍳" },
-    { id: "VP-107", type: "combo", category: "Beauty", name: "Daily Care Gift Set", price: 599, mrp: 899, desc: "Curated personal care bundle.", emoji: "💄" },
-    { id: "VP-109", type: "combo", category: "Toys", name: "Kids Building Blocks Set", price: 699, mrp: 999, desc: "Creative starter bricks.", emoji: "🧸" },
-    { id: "VP-112", type: "single", category: "Electronics", name: "Desk LED Lamp", price: 649, mrp: 949, desc: "Low-glare study lighting.", emoji: "💡" }
+    { id: "VP-001", type: "single", category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm)", price: 199, mrp: 599, desc: "Dual-sided ultra-soft lint-free towels.", images: [FALLBACK_IMG] },
+    { id: "VP-002", type: "single", category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, desc: "Push-handle chopper with stainless blades.", images: [FALLBACK_IMG] },
+    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping.", images: [FALLBACK_IMG] }
   ];
 
-  const CATEGORIES = ["All", "Home & Kitchen", "Electronics", "Fashion", "Beauty", "Toys"];
-  let products = loadProducts();
+  const CATEGORIES = ["All", "Home & Kitchen", "Home & Kitchen Combo", "Electronics", "Fashion", "Beauty", "Toys"];
+  let products = loadCachedProducts();
   let activeCategory = "All";
   let activeType = "all";
-  let currentOrder = { id: null, name: "", price: 0, qty: 1 };
+  let currentOrder = { id: null, name: "", unitPrice: 0, qty: 1, isCart: false, summary: "" };
 
-  function loadProducts() {
+  function loadCachedProducts() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || "null");
       if (Array.isArray(saved) && saved.length) return saved;
@@ -791,7 +805,9 @@
     return DEFAULT_PRODUCTS.slice();
   }
 
-  function saveProducts() { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); }
+  function saveCachedProducts() {
+    localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+  }
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -802,9 +818,36 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
+  // Live GET sync from Google Apps Script doGet()
+  async function syncFromSheet(showMsg = false) {
+    const el = document.getElementById("syncStatus");
+    el.textContent = "Syncing with Google Sheet...";
+    try {
+      const res = await fetch(SCRIPT_URL, { cache: "no-store" });
+      const data = await res.json();
+      if (data && data.status === "success" && Array.isArray(data.products)) {
+        products = data.products.map(p => ({
+          ...p,
+          images: Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])
+        }));
+        saveCachedProducts();
+        renderCatalog();
+        renderManageList();
+        el.textContent = `Synced (${products.length} items)`;
+        if (showMsg) showToast("Google Sheet synced!");
+      } else {
+        el.textContent = "Showing cached listings";
+      }
+    } catch {
+      el.textContent = "Offline / cached listings";
+      if (showMsg) showToast("Using cached listings");
+    }
+  }
+
+  // Add Listing (Local + Sheet)
   function handleAddListing(e) {
     e.preventDefault();
     const name = document.getElementById("newName").value.trim();
@@ -815,57 +858,84 @@
     const emoji = document.getElementById("newEmoji").value.trim() || "🛍️";
     const image = document.getElementById("newImage").value.trim();
     const desc = document.getElementById("newDesc").value.trim() || "Added to Vipoonyam store.";
-    if (!name || !price || price <= 0) return;
+    if (!name || price <= 0) return;
 
-    const item = { id: "VP-" + Date.now(), type, category, name, price, mrp: mrpVal > price ? mrpVal : Math.round(price * 1.4), desc };
-    if (image) item.image = image;
-    else item.emoji = emoji;
+    const item = {
+      id: "VP-" + Date.now(),
+      type,
+      category,
+      name,
+      price,
+      mrp: mrpVal > price ? mrpVal : Math.round(price * 1.4),
+      desc,
+      images: image ? [image] : [],
+      emoji: image ? "" : emoji
+    };
 
     products.unshift(item);
-    saveProducts();
+    saveCachedProducts();
     document.getElementById("addListingForm").reset();
     renderCatalog();
     renderManageList();
-    showToast("Listing added to Vipoonyam!");
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({
+        action: "addProduct",
+        name: item.name,
+        category: item.category,
+        price: item.price,
+        mrp: item.mrp,
+        image: image,
+        desc: item.desc
+      })
+    });
+
+    showToast("Listing added & sent to Sheet!");
   }
 
+  // Remove Listing (Local + Sheet)
   function removeListing(id) {
-    if (!products.some(p => String(p.id) === String(id))) return;
+    const target = products.find(p => String(p.id) === String(id));
+    if (!target) return;
     products = products.filter(p => String(p.id) !== String(id));
-    saveProducts();
+    saveCachedProducts();
+
     const cart = getCart();
     if (cart[id]) { delete cart[id]; saveCart(cart); }
-    renderCatalog();
-    renderManageList();
-    showToast("Listing removed!");
-  }
 
-  function resetDefaultListings() {
-    products = DEFAULT_PRODUCTS.slice();
-    saveProducts();
     renderCatalog();
     renderManageList();
-    showToast("Default listings restored.");
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ action: "deleteProduct", name: target.name })
+    });
+
+    showToast("Listing removed!");
   }
 
   function renderManageList() {
     document.getElementById("manageCount").textContent = products.length;
     const box = document.getElementById("manageList");
     if (!products.length) {
-      box.innerHTML = '<p style="color:var(--ink-muted);font-size:13px;">No listings yet.</p>';
+      box.innerHTML = '<p style="color:var(--ink-muted);font-size:13px;">No listings found.</p>';
       return;
     }
     box.innerHTML = products.map(p => `
       <div class="cart-item" style="grid-template-columns:1fr auto;">
         <div>
           <div style="font-size:13px;font-weight:800;">${escapeHtml(p.name)}</div>
-          <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(p.category)} • ${p.type.toUpperCase()} • ₹${p.price}</div>
+          <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(p.category)} • ₹${p.price}</div>
         </div>
         <button type="button" class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:10px;" onclick="removeListing('${escapeHtml(p.id)}')">Remove</button>
       </div>
     `).join("");
   }
 
+  // Cart Logic
   function getCart() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY_CART) || "{}"); }
     catch { return {}; }
@@ -909,11 +979,14 @@
     }
 
     let subtotal = 0;
+    const lines = [];
     itemsEl.innerHTML = entries.map(([id, qty]) => {
       const p = products.find(item => String(item.id) === String(id));
       if (!p) return "";
       subtotal += p.price * qty;
-      const thumb = p.image ? `<img src="${escapeHtml(p.image)}" alt="">` : (p.emoji || "🛍️");
+      lines.push(`${qty}x ${p.name}`);
+      const imgSrc = (p.images && p.images[0]) || p.image || "";
+      const thumb = imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="">` : (p.emoji || "🛍️");
       return `
         <div class="cart-item">
           <div class="cart-thumb">${thumb}</div>
@@ -932,27 +1005,26 @@
       `;
     }).join("");
 
-    const waText = encodeURIComponent(
-      "Hi Vipoonyam, I want to order:\n" +
-      entries.map(([id, qty]) => {
-        const p = products.find(item => String(item.id) === String(id));
-        return p ? `- ${p.name} x${qty} (₹${p.price * qty})` : "";
-      }).filter(Boolean).join("\n") +
-      `\nTotal: ₹${subtotal}`
-    );
+    const ship = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const grandTotal = subtotal + ship;
+    const waText = encodeURIComponent(`Hi Vipoonyam, I want to order:\n${lines.join("\n")}\nTotal: ₹${grandTotal}`);
 
     totalEl.innerHTML = `
       <div class="total-line"><span>Subtotal</span><span>₹${subtotal}</span></div>
-      <button type="button" class="btn" onclick="openCartCheckout(${subtotal})">PROCEED TO ORDER FORM</button>
+      <div class="total-line" style="font-size:13px;color:var(--ink-silver);"><span>Shipping</span><span>${ship === 0 ? "FREE" : "₹" + ship}</span></div>
+      <div class="total-line"><span>Total</span><span>₹${grandTotal}</span></div>
+      <button type="button" class="btn" onclick="openCartCheckout(${subtotal}, '${escapeHtml(lines.join(", "))}')">PROCEED TO ORDER FORM</button>
       <a class="btn btn-wa" href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" target="_blank" rel="noopener">ORDER CART ON WHATSAPP</a>
     `;
   }
 
-  function openCartCheckout(subtotal) {
+  function openCartCheckout(subtotal, summary) {
     document.getElementById("cartOverlay").classList.remove("open");
-    currentOrder = { id: "CART", name: "Cart Order", price: subtotal, qty: 1 };
-    document.getElementById("selectedItemText").textContent = `Cart Subtotal — ₹${subtotal}`;
-    document.getElementById("totalPriceText").textContent = `₹${subtotal}`;
+    currentOrder = { id: "CART", name: summary || "Cart Order", unitPrice: subtotal, qty: 1, isCart: true };
+    document.getElementById("custQty").value = "1";
+    document.getElementById("custQty").disabled = true;
+    document.getElementById("selectedItemText").textContent = `Cart Order — ${currentOrder.name}`;
+    updateOrderModalTotal();
     document.getElementById("statusMsg").style.display = "none";
     document.getElementById("orderModal").style.display = "flex";
   }
@@ -960,11 +1032,22 @@
   function openDirectOrder(id) {
     const p = products.find(item => String(item.id) === String(id));
     if (!p) return;
-    currentOrder = { id: p.id, name: p.name, price: p.price, qty: 1 };
-    document.getElementById("selectedItemText").textContent = `${p.name} — ₹${p.price}`;
-    document.getElementById("totalPriceText").textContent = `₹${p.price}`;
+    currentOrder = { id: p.id, name: p.name, unitPrice: p.price, qty: 1, isCart: false };
+    document.getElementById("custQty").disabled = false;
+    document.getElementById("custQty").value = "1";
+    document.getElementById("selectedItemText").textContent = `${p.name} — ₹${p.price} each`;
+    updateOrderModalTotal();
     document.getElementById("statusMsg").style.display = "none";
     document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function updateOrderModalTotal() {
+    const qty = currentOrder.isCart ? 1 : Math.max(1, Number(document.getElementById("custQty").value) || 1);
+    currentOrder.qty = qty;
+    const subtotal = currentOrder.unitPrice * qty;
+    const ship = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
+    document.getElementById("shippingText").textContent = ship === 0 ? "FREE" : `₹${ship}`;
+    document.getElementById("totalPriceText").textContent = `₹${subtotal + ship}`;
   }
 
   function closeModal() { document.getElementById("orderModal").style.display = "none"; }
@@ -974,24 +1057,33 @@
     const btn = document.getElementById("submitBtn");
     const status = document.getElementById("statusMsg");
     btn.disabled = true;
+
     const payload = {
-      itemId: currentOrder.id,
-      itemName: currentOrder.name,
-      total: currentOrder.price,
-      name: document.getElementById("custName").value.trim(),
-      phone: document.getElementById("custPhone").value.trim(),
-      email: document.getElementById("custEmail").value.trim(),
-      address: document.getElementById("custAddress").value.trim()
+      action: "order",
+      Quantity: currentOrder.qty,
+      Product_Name: currentOrder.name,
+      Unit_Price: currentOrder.unitPrice,
+      Payment_Mode: document.getElementById("custPayMode").value,
+      Customer_Name: document.getElementById("custName").value.trim(),
+      Mobile_Number: document.getElementById("custPhone").value.trim(),
+      Customer_Email: document.getElementById("custEmail").value.trim(),
+      Delivery_Address: document.getElementById("custAddress").value.trim()
     };
+
     try {
-      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      });
       status.className = "status-msg status-ok";
-      status.textContent = "Order submitted! We will confirm on WhatsApp shortly.";
+      status.textContent = "Order submitted to Vipoonyam Google Sheet! Receipt email & WhatsApp confirmation will follow.";
       status.style.display = "block";
-      if (currentOrder.id === "CART") saveCart({});
+      if (currentOrder.isCart) saveCart({});
+      document.getElementById("orderForm").reset();
     } catch {
       status.className = "status-msg status-err";
-      status.textContent = "Could not submit online. Please use the WhatsApp button.";
+      status.textContent = "Submission failed. Please order via WhatsApp.";
       status.style.display = "block";
     } finally {
       btn.disabled = false;
@@ -1001,9 +1093,10 @@
   function openLightbox(id) {
     const p = products.find(item => String(item.id) === String(id));
     if (!p) return;
+    const imgSrc = (p.images && p.images[0]) || p.image || "";
     document.getElementById("lbTitle").textContent = p.name;
-    document.getElementById("lbStage").innerHTML = p.image
-      ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`
+    document.getElementById("lbStage").innerHTML = imgSrc
+      ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}">`
       : `<div class="lb-emoji">${p.emoji || "🛍️"}</div>`;
     document.getElementById("imageLightbox").style.display = "flex";
   }
@@ -1026,8 +1119,9 @@
 
   function cardHtml(p) {
     const off = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-    const media = p.image
-      ? `<img class="prod-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`
+    const imgSrc = (p.images && p.images[0]) || p.image || "";
+    const media = imgSrc
+      ? `<img class="prod-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'">`
       : `<span class="prod-emoji">${p.emoji || "🛍️"}</span>`;
     return `
       <article class="card">
@@ -1035,11 +1129,11 @@
         <div>
           <div class="img-zoom-wrap" onclick="openLightbox('${escapeHtml(p.id)}')">${media}</div>
           <div class="badge-row">
-            <span class="badge ${p.type === "combo" ? "badge-combo" : "badge-single"}">${p.type.toUpperCase()}</span>
-            <span class="badge badge-cat">${escapeHtml(p.category)}</span>
+            <span class="badge ${p.type === "combo" ? "badge-combo" : "badge-single"}">${String(p.type || "single").toUpperCase()}</span>
+            <span class="badge badge-cat">${escapeHtml(p.category || "General")}</span>
           </div>
           <h3>${escapeHtml(p.name)}</h3>
-          <p class="desc">${escapeHtml(p.desc)}</p>
+          <p class="desc">${escapeHtml(p.desc || "")}</p>
         </div>
         <div>
           <div class="price-row">
@@ -1069,7 +1163,7 @@
 
   function showPolicy(type) {
     const map = {
-      shipping: ["Shipping Policy", "Orders dispatch within 24–48 hours. Free shipping above ₹349."],
+      shipping: ["Shipping Policy", "Orders dispatch within 24–48 hours. Free shipping above ₹349, else ₹49."],
       returns: ["7-Day Return & Refund", "Unused items in original packaging are eligible within 7 days of delivery."],
       contact: ["Contact Info", "Vipoonyam | Email: Vipoonyam@Gmail.Com | WhatsApp: +91 9999125294."]
     };
@@ -1099,7 +1193,9 @@
 
   renderCategoryStrip();
   renderCatalog();
+  renderManageList();
   updateCartBadge();
+  syncFromSheet();
 </script>
 </body>
 </html>
