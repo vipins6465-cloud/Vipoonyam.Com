@@ -363,7 +363,12 @@
       padding-left: 14px;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; perspective: 1300px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 380px));
+      gap: 22px;
+      perspective: 1300px;
+    }
 
     .card {
       position: relative;
@@ -379,6 +384,8 @@
       transform-style: preserve-3d;
       transition: transform 0.14s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
       overflow: hidden;
+      max-width: 440px;
+      width: 100%;
     }
 
     .card::before {
@@ -412,6 +419,7 @@
     .img-zoom-wrap {
       position: relative;
       width: 100%;
+      max-width: 100%;
       height: 220px;
       overflow: hidden;
       border-radius: 14px;
@@ -421,7 +429,15 @@
       cursor: zoom-in;
     }
 
-    .prod-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.15s ease-out; transform-origin: center center; display: block; }
+    .prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.15s ease-out;
+      transform-origin: center center;
+      display: block;
+    }
 
     .zoom-hint {
       position: absolute;
@@ -712,6 +728,8 @@
       .universe-first-screen { min-height: 76vh; padding: 18px 14px; }
       .planet-tag { font-size: 8.5px; padding: 2px 6px; }
       .img-zoom-wrap { height: 190px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { max-width: 100%; }
       .footer-hypersonic-banner { grid-template-columns: 1fr; text-align: center; }
       .footer-3d-box { height: 280px; }
       .footer-details { text-align: center; }
@@ -874,7 +892,7 @@
 
       <div class="quick-city-pills" id="quickCityPills"></div>
 
-      <p>Support &amp; Orders: <a href="mailto:vipins6465@gmail.com">vipins6465@gmail.com</a> | Call / WhatsApp: <a href="https://wa.me/919999125294" target="_blank" rel="noopener">+91 9999125294</a></p>
+      <p>Support &amp; Orders: <a href="mailto:Vipoonyam@Gmail.Com">Vipoonyam@Gmail.Com</a> | Call / WhatsApp: <a href="https://wa.me/919999125294" target="_blank" rel="noopener">+91 9999125294</a></p>
       <div class="policy-links">
         <a onclick="showPolicy('shipping')">Shipping Policy</a>
         <a onclick="showPolicy('returns')">7-Day Return &amp; Refund</a>
@@ -885,8 +903,9 @@
 </footer>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy1aRXPwlcT-24aEKsabh6CjbvNRIpYZtMjMsYzw6N8Tn2noGyJcjL1dAZF2nec7JV/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
   const STORE_WHATSAPP = "919999125294";
+  const STORE_EMAIL = "Vipoonyam@Gmail.Com";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
   const IS_TOUCH_DEVICE = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
@@ -931,688 +950,4 @@
   let currentOrder = {};
   let productGalleryMap = {};
 
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function escapeJsAttr(str) {
-    return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-  }
-
-  function normalizeDriveUrl(url) {
-    const raw = String(url || "").trim();
-    if (!raw) return "";
-    const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    return match ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w800` : raw;
-  }
-
-  function buildCatalog(products) {
-    const singles = products.filter(p => p.type === "single");
-    let combos = products.filter(p => p.type === "combo");
-
-    if (combos.length === 0 && singles.length >= 2) {
-      const s0 = singles.find(p => p.inStock !== false) || singles[0];
-      const s1 = singles.find(p => p !== s0 && p.inStock !== false) || singles[1];
-      const combinedPrice = s0.price + s1.price;
-      const comboPrice = combinedPrice > 398 ? combinedPrice - 49 : combinedPrice;
-      combos.push({
-        id: "VP-COMBO-1",
-        type: "combo",
-        inStock: (s0.inStock !== false) && (s1.inStock !== false),
-        category: "Value Combo",
-        name: `Super Value Combo: ${s0.name} + ${s1.name}`,
-        price: comboPrice,
-        mrp: s0.mrp + s1.mrp,
-        images: [...(s0.images || []).slice(0, 1), ...(s1.images || []).slice(0, 1)],
-        desc: "Complete value bundle — get both bestselling products together with fast dispatch."
-      });
-    }
-    return { combos, singles };
-  }
-
-  function applyFilters() {
-    const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-    const filtered = q
-      ? allProducts.filter(p =>
-          String(p.name || "").toLowerCase().includes(q) ||
-          String(p.desc || "").toLowerCase().includes(q) ||
-          String(p.category || "").toLowerCase().includes(q)
-        )
-      : allProducts;
-
-    const { combos, singles } = buildCatalog(filtered);
-    renderCards(combos, "combo-grid");
-    renderCards(singles, "single-grid");
-
-    document.getElementById("combo-section").style.display =
-      (activeFilterType === "all" || activeFilterType === "combo") && combos.length ? "block" : (activeFilterType === "combo" ? "block" : "none");
-    document.getElementById("single-section").style.display =
-      (activeFilterType === "all" || activeFilterType === "single") ? "block" : "none";
-  }
-
-  async function loadProducts() {
-    const loader = document.getElementById("loading");
-    try {
-      const res = await fetch(SCRIPT_URL, { cache: "no-store" });
-      const data = await res.json();
-      const rawProducts = Array.isArray(data) ? data : (data.products || []);
-      if (rawProducts.length > 0) {
-        allProducts = rawProducts.map((p, idx) => ({
-          id: p.id || `VP-${String(idx + 1).padStart(3, "0")}`,
-          type: p.type === "combo" ? "combo" : "single",
-          inStock: p.inStock !== false,
-          category: p.category || "Home & Kitchen",
-          name: p.name || "Vipoonyam Product",
-          price: Number(p.price) || 0,
-          mrp: Number(p.mrp) || 0,
-          images: (Array.isArray(p.images) ? p.images : String(p.images || "").split(","))
-            .map(normalizeDriveUrl)
-            .filter(Boolean),
-          desc: p.desc || ""
-        }));
-      } else {
-        allProducts = FALLBACK_PRODUCTS;
-      }
-      loader.style.display = "none";
-      applyFilters();
-    } catch (err) {
-      allProducts = FALLBACK_PRODUCTS;
-      loader.innerHTML = "Live sheet sync unavailable — showing instant demo catalog. <button type='button' class='tab' style='margin-left:8px;' onclick='loadProducts()'>Retry</button>";
-      applyFilters();
-    }
-  }
-
-  function renderCards(list, targetId) {
-    productGalleryMap = Object.fromEntries(
-      Object.entries(productGalleryMap).filter(([k]) => !k.startsWith(targetId + "-"))
-    );
-
-    if (!list.length) {
-      document.getElementById(targetId).innerHTML = `<div class="loader">No matching products found.</div>`;
-      return;
-    }
-
-    document.getElementById(targetId).innerHTML = list.map((p, idx) => {
-      const imgs = (p.images && p.images.length) ? p.images : [FALLBACK_IMG];
-      const mainImg = imgs[0];
-      const imgId = `${targetId}-img-${idx}`;
-      productGalleryMap[imgId] = imgs;
-      const inStock = p.inStock !== false;
-      const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-
-      const thumbHtml = (imgs.length > 1)
-        ? `<div class="thumbs">${imgs.map(src => `<img src="${escapeHtml(src)}" onerror="this.style.display='none'" onclick="switchCardImage('${imgId}', '${escapeJsAttr(src)}')" loading="lazy">`).join("")}</div>`
-        : "";
-      const hintLabel = IS_TOUCH_DEVICE ? "Tap to Zoom" : "Hover to Zoom";
-
-      return `
-        <div class="card" onmousemove="tiltCardGyro(event, this)" onmouseleave="resetCardGyro(this)">
-          <div>
-            <div class="img-zoom-wrap" onmousemove="desktopZoomMove(event, '${imgId}')" onmouseleave="desktopZoomReset('${imgId}')" onclick="openLightbox('${imgId}')">
-              <img id="${imgId}" src="${escapeHtml(mainImg)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${escapeHtml(p.name)}" class="prod-img" loading="lazy">
-              <span class="zoom-hint">${hintLabel}</span>
-            </div>
-            ${thumbHtml}
-            <div class="badge-row">
-              <span class="badge ${p.type === 'combo' ? 'badge-combo' : 'badge-single'}">${p.type === 'combo' ? 'COMBO DEAL' : 'SINGLE ITEM'}</span>
-              ${p.category ? `<span class="badge badge-cat">${escapeHtml(p.category)}</span>` : ""}
-              ${!inStock ? `<span class="badge badge-oos">OUT OF STOCK</span>` : ""}
-            </div>
-            <h3>${escapeHtml(p.name)}</h3>
-            <p class="desc">${escapeHtml(p.desc)}</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price">₹${p.price}</span>
-              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
-              ${discount > 0 ? `<span class="off">${discount}% OFF</span>` : ""}
-            </div>
-            <button type="button" class="btn" ${!inStock ? "disabled" : ""} onclick="openOrder('${escapeJsAttr(p.id)}', '${escapeJsAttr(p.name)}', ${Number(p.price)})">
-              ${inStock ? "ORDER NOW" : "OUT OF STOCK"}
-            </button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function tiltCardGyro(e, cardEl) {
-    if (IS_TOUCH_DEVICE) return;
-    const rect = cardEl.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    cardEl.style.setProperty("--mx", `${x}px`);
-    cardEl.style.setProperty("--my", `${y}px`);
-    const rx = ((y / rect.height) - 0.5) * -11;
-    const ry = ((x / rect.width) - 0.5) * 11;
-    cardEl.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
-  }
-
-  function resetCardGyro(cardEl) { cardEl.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)"; }
-
-  function switchCardImage(imgId, src) {
-    const imgEl = document.getElementById(imgId);
-    if (imgEl) { imgEl.src = src; desktopZoomReset(imgId); }
-  }
-
-  function desktopZoomMove(e, imgId) {
-    if (IS_TOUCH_DEVICE) return;
-    const wrap = e.currentTarget;
-    const img = document.getElementById(imgId);
-    if (!img) return;
-    const rect = wrap.getBoundingClientRect();
-    img.style.transformOrigin = `${((e.clientX - rect.left) / rect.width) * 100}% ${((e.clientY - rect.top) / rect.height) * 100}%`;
-    img.style.transform = "scale(2.2)";
-  }
-
-  function desktopZoomReset(imgId) {
-    const img = document.getElementById(imgId);
-    if (!img) return;
-    img.style.transformOrigin = "center center";
-    img.style.transform = "scale(1)";
-  }
-
-  function openLightbox(imgId) {
-    const currentImg = document.getElementById(imgId);
-    const activeSrc = currentImg ? currentImg.src : FALLBACK_IMG;
-    const gallery = productGalleryMap[imgId] || [activeSrc];
-    const lbImg = document.getElementById("lbImg");
-    lbImg.src = activeSrc;
-    lbImg.classList.remove("zoomed");
-    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
-    document.getElementById("lbHint").innerText = IS_TOUCH_DEVICE ? "Pinch or Tap Image to Zoom" : "Click Image to Toggle Zoom";
-
-    const thumbsContainer = document.getElementById("lbThumbs");
-    thumbsContainer.innerHTML = gallery.length > 1
-      ? gallery.map(src => `<img src="${escapeHtml(src)}" class="${src === activeSrc ? 'active' : ''}" onerror="this.style.display='none'" onclick="selectLightboxThumb(this, '${escapeJsAttr(src)}')">`).join("")
-      : "";
-    document.getElementById("imageLightbox").style.display = "flex";
-  }
-
-  function selectLightboxThumb(thumbEl, src) {
-    const lbImg = document.getElementById("lbImg");
-    lbImg.src = src;
-    lbImg.classList.remove("zoomed");
-    document.getElementById("lbZoomToggle").innerText = "Zoom 2.3x";
-    document.querySelectorAll("#lbThumbs img").forEach(el => el.classList.remove("active"));
-    thumbEl.classList.add("active");
-  }
-
-  function toggleLightboxZoom() {
-    const lbImg = document.getElementById("lbImg");
-    const isZoomed = lbImg.classList.toggle("zoomed");
-    document.getElementById("lbZoomToggle").innerText = isZoomed ? "Reset 1x" : "Zoom 2.3x";
-  }
-
-  function closeLightbox() {
-    document.getElementById("imageLightbox").style.display = "none";
-    document.getElementById("lbImg").classList.remove("zoomed");
-  }
-
-  function filterItems(type, btn) {
-    activeFilterType = type;
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    applyFilters();
-  }
-
-  function openOrder(id, name, price) {
-    currentOrder = { id, name, price };
-    document.getElementById("selectedItemText").innerText = `${name} (₹${price} / unit)`;
-    document.getElementById("custQty").value = "1";
-    updateTotal();
-    document.getElementById("statusMsg").style.display = "none";
-    document.getElementById("submitBtn").disabled = false;
-    document.getElementById("submitBtn").innerText = "CONFIRM ORDER";
-    document.getElementById("orderModal").style.display = "flex";
-  }
-
-  function updateTotal() {
-    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
-    const subtotal = qty * currentOrder.price;
-    const shipping = subtotal >= 349 || subtotal === 0 ? 0 : 49;
-    document.getElementById("totalPriceText").innerText = `₹${subtotal + shipping}${shipping === 0 ? " (Free Ship)" : " (+₹49 Ship)"}`;
-  }
-
-  function closeModal() { document.getElementById("orderModal").style.display = "none"; }
-
-  async function submitOrder(e) {
-    e.preventDefault();
-    const btn = document.getElementById("submitBtn");
-    const status = document.getElementById("statusMsg");
-    btn.disabled = true;
-    btn.innerText = "CONFIRMING ORDER...";
-
-    const qty = parseInt(document.getElementById("custQty").value, 10) || 1;
-    const custName = document.getElementById("custName").value.trim();
-    const custPhone = document.getElementById("custPhone").value.trim();
-    const custEmail = document.getElementById("custEmail").value.trim();
-    const custAddress = document.getElementById("custAddress").value.trim();
-
-    const payload = {
-      action: "order",
-      Product_ID: currentOrder.id,
-      Product_Name: currentOrder.name,
-      Unit_Price: currentOrder.price,
-      Quantity: qty,
-      Customer_Name: custName,
-      Mobile_Number: custPhone,
-      Customer_Email: custEmail,
-      Delivery_Address: custAddress
-    };
-
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const result = await res.json();
-      if (result.status !== "success") throw new Error(result.message || "Order error");
-
-      const waText = encodeURIComponent(
-        `Hi Vipoonyam! Mera order confirm ho gaya hai:\n` +
-        `Order ID: #${result.orderId}\n` +
-        `Item: ${qty}x ${result.productName || currentOrder.name}\n` +
-        `Total: ₹${result.total}\n` +
-        `Name: ${custName}\n` +
-        `Address: ${custAddress}`
-      );
-      const waLink = `https://wa.me/${STORE_WHATSAPP}?text=${waText}`;
-      const waStatusNote = result.whatsappAutoSent
-        ? "Auto WhatsApp & Email confirmation bhej diya gaya hai!"
-        : "Email confirmation bhej diya gaya hai!";
-
-      status.className = "status-msg status-ok";
-      status.innerHTML =
-        `<strong>Order #${escapeHtml(result.orderId)} Confirmed (Total: ₹${result.total})!</strong><br>` +
-        `${waStatusNote}<br>` +
-        `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-wa">GET INSTANT WHATSAPP RECEIPT &#8599;</a>`;
-      status.style.display = "block";
-      document.getElementById("orderForm").reset();
-      btn.innerText = "ORDER CONFIRMED";
-      fireSonicBoom();
-    } catch (err) {
-      status.className = "status-msg status-err";
-      status.innerText = "Error: " + err.message + " — Please call/WhatsApp +91 9999125294.";
-      status.style.display = "block";
-      btn.disabled = false;
-      btn.innerText = "RETRY ORDER";
-    }
-  }
-
-  function showPolicy(type) {
-    const title = document.getElementById("policyTitle");
-    const body = document.getElementById("policyBody");
-    if (type === "shipping") {
-      title.innerText = "Shipping & Delivery Policy";
-      body.innerText = "All orders are dispatched within 24–48 business hours. Standard delivery takes 3–5 working days across India. Free shipping applies on orders of ₹349 and above.";
-    } else if (type === "returns") {
-      title.innerText = "7-Day Easy Return & Replacement Policy";
-      body.innerText = "If you receive a damaged, defective, or incorrect product, contact us within 7 days of delivery at vipins6465@gmail.com or +91 9999125294 with an unboxing photo/video for a free replacement or full refund.";
-    } else {
-      title.innerText = "Contact & Business Details";
-      body.innerText = "Vipoonyam (Operated by Ganpati Traders, Delhi). For order queries, bulk orders, or support, reach us at vipins6465@gmail.com or call/WhatsApp +91 9999125294 (Mon–Sat, 10 AM – 7 PM).";
-    }
-    document.getElementById("policyModal").style.display = "flex";
-  }
-
-  let flightMode = "LIVE-ORBIT";
-  let sonicBoost = 0;
-  let scrollVelocity = 0;
-  let lastScrollY = window.scrollY;
-
-  function setFlightMode(mode, btn) {
-    flightMode = mode;
-    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    fireSonicBoom();
-  }
-
-  function playSonicSynth() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc1.type = "sine";
-      osc1.frequency.setValueAtTime(140, now);
-      osc1.frequency.exponentialRampToValueAtTime(38, now + 0.65);
-      osc2.type = "triangle";
-      osc2.frequency.setValueAtTime(220, now);
-      osc2.frequency.exponentialRampToValueAtTime(980, now + 0.25);
-      osc2.frequency.exponentialRampToValueAtTime(330, now + 0.65);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
-      osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
-      osc1.start(now); osc2.start(now); osc1.stop(now + 0.7); osc2.stop(now + 0.7);
-    } catch (e) {}
-  }
-
-  function fireSonicBoom() { sonicBoost = 1.0; playSonicSynth(); }
-
-  function initCursorTrail() {
-    if (IS_TOUCH_DEVICE) return;
-    const trailCanvas = document.getElementById("cursor-trail-canvas");
-    const ctx = trailCanvas.getContext("2d");
-    let points = [];
-    let ripples = [];
-    const resizeTrail = () => { trailCanvas.width = window.innerWidth; trailCanvas.height = window.innerHeight; };
-    resizeTrail();
-    window.addEventListener("resize", resizeTrail);
-    window.addEventListener("mousemove", e => { points.push({ x: e.clientX, y: e.clientY, life: 1.0 }); if (points.length > 32) points.shift(); });
-    window.addEventListener("click", e => { ripples.push({ x: e.clientX, y: e.clientY, r: 8, life: 1.0 }); });
-
-    function drawTrail() {
-      requestAnimationFrame(drawTrail);
-      if (document.hidden) return;
-      ctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
-      ripples = ripples.filter(rp => {
-        rp.r += 7.5; rp.life -= 0.032;
-        if (rp.life <= 0) return false;
-        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 190, 60, ${rp.life * 0.75})`; ctx.lineWidth = 2.5 * rp.life; ctx.stroke();
-        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r * 0.68, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(0, 245, 255, ${rp.life * 0.6})`; ctx.lineWidth = 1.5 * rp.life; ctx.stroke();
-        return true;
-      });
-      points = points.filter((p, i) => {
-        p.life -= 0.038;
-        if (p.life <= 0 || i === 0) return p.life > 0;
-        const prev = points[i - 1];
-        ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y);
-        ctx.strokeStyle = `rgba(0, 245, 255, ${p.life * 0.55})`; ctx.lineWidth = 3 * p.life; ctx.lineCap = "round"; ctx.stroke();
-        return true;
-      });
-    }
-    drawTrail();
-  }
-
-  function initHypersonicWebGL() {
-    if (typeof THREE === "undefined") return;
-
-    const logoCanvas = document.getElementById("logo-3d-canvas");
-    const logoScene = new THREE.Scene();
-    const logoCam = new THREE.PerspectiveCamera(45, 1, 0.1, 20);
-    logoCam.position.set(0, 0.9, 2.5);
-    logoCam.lookAt(0, 0, 0);
-    const logoRenderer = new THREE.WebGLRenderer({ canvas: logoCanvas, antialias: true, alpha: true });
-    logoRenderer.setSize(56, 56);
-    logoRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    const logoSun = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 20), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
-    const logoRing = new THREE.Mesh(new THREE.RingGeometry(0.84, 0.91, 36), new THREE.MeshBasicMaterial({ color: 0x00f5ff, side: THREE.DoubleSide, transparent: true, opacity: 0.75 }));
-    logoRing.rotation.x = Math.PI / 2;
-    const logoPlanet = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-    logoScene.add(logoSun, logoRing, logoPlanet);
-
-    const heroStage = document.getElementById("heroReactorStage");
-    const heroCanvas = document.getElementById("hero-reactor-canvas");
-    const labelsLayer = document.getElementById("planet-labels-layer");
-    const heroScene = new THREE.Scene();
-    const heroCam = new THREE.PerspectiveCamera(46, heroStage.clientWidth / Math.max(heroStage.clientHeight, 1), 0.1, 100);
-    heroCam.position.set(0, 5.4, 12.2);
-    heroCam.lookAt(0, 0, 0);
-    const heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, antialias: true, alpha: true });
-    heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
-    heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const solarSystemGroup = new THREE.Group();
-    solarSystemGroup.rotation.x = 0.25;
-    heroScene.add(solarSystemGroup);
-
-    const sunTexCanvas = document.createElement("canvas");
-    sunTexCanvas.width = 512; sunTexCanvas.height = 256;
-    const sCtx = sunTexCanvas.getContext("2d");
-    const sGrad = sCtx.createRadialGradient(256, 128, 10, 256, 128, 256);
-    sGrad.addColorStop(0, "#fff7cc"); sGrad.addColorStop(0.5, "#ffae00"); sGrad.addColorStop(1, "#e65100");
-    sCtx.fillStyle = sGrad; sCtx.fillRect(0, 0, 512, 256);
-    for (let i = 0; i < 450; i++) {
-      sCtx.fillStyle = i % 2 === 0 ? "rgba(255,255,220,0.22)" : "rgba(180,40,0,0.2)";
-      sCtx.beginPath(); sCtx.arc(Math.random() * 512, Math.random() * 256, 2 + Math.random() * 8, 0, Math.PI * 2); sCtx.fill();
-    }
-
-    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(0.84, 36, 36), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sunTexCanvas) }));
-    const sunCorona = new THREE.Mesh(new THREE.SphereGeometry(1.08, 24, 24), new THREE.MeshBasicMaterial({ color: 0xff6b00, transparent: true, opacity: 0.34 }));
-    const sunOuterGlow = new THREE.Mesh(new THREE.SphereGeometry(1.38, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.14 }));
-    solarSystemGroup.add(sunMesh, sunCorona, sunOuterGlow);
-
-    const sunLabelEl = document.createElement("div");
-    sunLabelEl.className = "planet-tag sun-tag";
-    sunLabelEl.textContent = "☀ SUN (सूर्य)";
-    if (labelsLayer) labelsLayer.appendChild(sunLabelEl);
-
-    const sunLight = new THREE.PointLight(0xfff3d1, 2.8, 35);
-    heroScene.add(sunLight, new THREE.AmbientLight(0x475569, 0.8));
-
-    function createPlanetTexture(pName, baseHex) {
-      const c = document.createElement("canvas"); c.width = 256; c.height = 128;
-      const g = c.getContext("2d");
-      g.fillStyle = "#" + baseHex.toString(16).padStart(6, "0"); g.fillRect(0, 0, 256, 128);
-      if (pName === "Earth") {
-        g.fillStyle = "#1d4ed8"; g.fillRect(0, 0, 256, 128);
-        g.fillStyle = "#16a34a";
-        [[170, 42, 26, 16], [180, 56, 8, 12], [136, 40, 14, 10], [138, 66, 13, 20], [66, 44, 20, 16], [82, 78, 12, 18], [210, 86, 13, 9]].forEach(([x, y, rx, ry]) => {
-          g.beginPath(); g.ellipse(x, y, rx, ry, 0.15, 0, Math.PI * 2); g.fill();
-        });
-        g.fillStyle = "rgba(255,255,255,0.72)"; g.fillRect(0, 0, 256, 10); g.fillRect(0, 118, 256, 10);
-      } else if (pName === "Jupiter" || pName === "Saturn") {
-        const bands = pName === "Jupiter" ? ["#d97706", "#fef3c7", "#b45309", "#fde68a", "#92400e", "#fed7aa"] : ["#fde047", "#eab308", "#fef9c3", "#ca8a04", "#fef08a"];
-        for (let y = 0; y < 128; y += 12) { g.fillStyle = bands[(y / 12) % bands.length]; g.fillRect(0, y, 256, 12); }
-      }
-      return new THREE.CanvasTexture(c);
-    }
-
-    const planetSpecs = [
-      { name: "Mercury", label: "Mercury (बुध)",      periodDays: 88,     radius: 0.12, dist: 1.32, speed: 2.35, color: 0xb0b0b0, tilt: 0.03 },
-      { name: "Venus",   label: "Venus (शुक्र)",      periodDays: 225,    radius: 0.16, dist: 1.75, speed: 1.85, color: 0xf59e0b, tilt: 0.05 },
-      { name: "Earth",   label: "Earth (पृथ्वी)",     periodDays: 365.25, radius: 0.20, dist: 2.24, speed: 1.50, color: 0x2563eb, tilt: 0.41, hasMoon: true },
-      { name: "Mars",    label: "Mars (मंगल)",        periodDays: 687,    radius: 0.14, dist: 2.74, speed: 1.22, color: 0xef4444, tilt: 0.44 },
-      { name: "Jupiter", label: "Jupiter (बृहस्पति)", periodDays: 4333,   radius: 0.36, dist: 3.48, speed: 0.85, color: 0xd97706, tilt: 0.05 },
-      { name: "Saturn",  label: "Saturn (शनि)",       periodDays: 10759,  radius: 0.30, dist: 4.30, speed: 0.65, color: 0xfacc15, tilt: 0.46, hasRings: true },
-      { name: "Uranus",  label: "Uranus (अरुण)",      periodDays: 30687,  radius: 0.23, dist: 5.02, speed: 0.48, color: 0x38bdf8, tilt: 1.40, hasThinRing: true },
-      { name: "Neptune", label: "Neptune (वरुण)",     periodDays: 60190,  radius: 0.22, dist: 5.66, speed: 0.36, color: 0x4f46e5, tilt: 0.49 },
-      { name: "Pluto",   label: "Pluto (प्लूटो)",      periodDays: 90560,  radius: 0.10, dist: 6.22, speed: 0.27, color: 0xcbd5e1, tilt: 0.30 }
-    ];
-
-    const daysSinceJ2000 = (Date.now() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
-    const planetObjects = planetSpecs.map(p => {
-      const orbitRing = new THREE.Mesh(
-        new THREE.RingGeometry(p.dist - 0.015, p.dist + 0.015, 96),
-        new THREE.MeshBasicMaterial({ color: p.name === "Earth" ? 0x38bdf8 : (p.name === "Saturn" ? 0xfde047 : 0x64748b), side: THREE.DoubleSide, transparent: true, opacity: 0.44 })
-      );
-      orbitRing.rotation.x = Math.PI / 2;
-      solarSystemGroup.add(orbitRing);
-
-      const planetGroup = new THREE.Group();
-      const planetMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(p.radius, 28, 28),
-        new THREE.MeshStandardMaterial({ map: createPlanetTexture(p.name, p.color), emissive: p.color, emissiveIntensity: 0.18, roughness: 0.42, metalness: 0.1 })
-      );
-      planetMesh.rotation.z = p.tilt;
-      planetGroup.add(planetMesh);
-
-      let moonMesh = null;
-      if (p.hasMoon) { moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf8fafc })); planetGroup.add(moonMesh); }
-      if (p.hasRings) {
-        const satRing = new THREE.Mesh(new THREE.RingGeometry(p.radius * 1.35, p.radius * 2.25, 48), new THREE.MeshBasicMaterial({ color: 0xfde68a, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
-        satRing.rotation.x = Math.PI / 2.4; planetGroup.add(satRing);
-      }
-      if (p.hasThinRing) {
-        const uRing = new THREE.Mesh(new THREE.RingGeometry(p.radius * 1.35, p.radius * 1.65, 36), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide, transparent: true, opacity: 0.52 }));
-        uRing.rotation.y = Math.PI / 3; planetGroup.add(uRing);
-      }
-
-      const labelEl = document.createElement("div");
-      labelEl.className = "planet-tag";
-      labelEl.textContent = p.label;
-      if (labelsLayer) labelsLayer.appendChild(labelEl);
-
-      solarSystemGroup.add(planetGroup);
-      return { group: planetGroup, mesh: planetMesh, moon: moonMesh, labelEl, dist: p.dist, speed: p.speed, periodDays: p.periodDays, angle: ((daysSinceJ2000 / p.periodDays) * Math.PI * 2) % (Math.PI * 2) };
-    });
-
-    let isDraggingHero = false, prevX = 0, prevY = 0;
-    heroStage.addEventListener("pointerdown", e => { isDraggingHero = true; prevX = e.clientX; prevY = e.clientY; });
-    window.addEventListener("pointerup", () => { isDraggingHero = false; });
-    window.addEventListener("pointermove", e => {
-      if (!isDraggingHero) return;
-      solarSystemGroup.rotation.y += (e.clientX - prevX) * 0.008;
-      solarSystemGroup.rotation.x = Math.max(-0.9, Math.min(1.2, solarSystemGroup.rotation.x + (e.clientY - prevY) * 0.006));
-      prevX = e.clientX; prevY = e.clientY;
-    });
-
-    const footerBox = document.getElementById("earthGlobeBox");
-    const footerCanvas = document.getElementById("footer-3d-canvas");
-    const earthPinLayer = document.getElementById("earthPinLayer");
-    const quickCityPills = document.getElementById("quickCityPills");
-
-    const WORLD_LOCATIONS = [
-      { id: "delhi",    name: "New Delhi, India", tz: "Asia/Kolkata",     offset: "UTC+05:30", lat: 28.6,  lon: 77.2 },
-      { id: "dubai",    name: "Dubai, UAE",       tz: "Asia/Dubai",       offset: "UTC+04:00", lat: 25.2,  lon: 55.3 },
-      { id: "london",   name: "London, UK",       tz: "Europe/London",    offset: "UTC+00:00", lat: 51.5,  lon: -0.1 },
-      { id: "newyork",  name: "New York, USA",    tz: "America/New_York", offset: "UTC-05:00", lat: 40.7,  lon: -74.0 },
-      { id: "tokyo",    name: "Tokyo, Japan",     tz: "Asia/Tokyo",       offset: "UTC+09:00", lat: 35.7,  lon: 139.7 },
-      { id: "sydney",   name: "Sydney, AU",       tz: "Australia/Sydney", offset: "UTC+11:00", lat: -33.9, lon: 151.2 }
-    ];
-
-    let activeLoc = WORLD_LOCATIONS[0];
-    const earthScene = new THREE.Scene();
-    const earthCam = new THREE.PerspectiveCamera(42, footerBox.clientWidth / Math.max(footerBox.clientHeight, 1), 0.1, 30);
-    earthCam.position.set(0, 0.3, 3.3);
-    const earthRenderer = new THREE.WebGLRenderer({ canvas: footerCanvas, antialias: true, alpha: true });
-    earthRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
-    earthRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const earthMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(1.05, 36, 36),
-      new THREE.MeshStandardMaterial({ map: createPlanetTexture("Earth", 0x2563eb), roughness: 0.55, metalness: 0.08 })
-    );
-    earthScene.add(earthMesh, new THREE.DirectionalLight(0xffffff, 1.4), new THREE.AmbientLight(0x94a3b8, 0.7));
-
-    function selectLocation(loc) {
-      activeLoc = loc;
-      document.querySelectorAll(".city-pill").forEach(p => p.classList.toggle("active", p.dataset.id === loc.id));
-      document.querySelectorAll(".earth-pin").forEach(p => p.classList.toggle("selected", p.dataset.id === loc.id));
-      document.getElementById("wtLocationName").textContent = `📍 ${loc.name}`;
-      document.getElementById("wtUniverseMeta").textContent = `Real Universe Time Zone (${loc.offset}) • Earth Spin: 1,670 km/h`;
-      updateWorldClock();
-    }
-
-    function updateWorldClock() {
-      const now = new Date();
-      try {
-        document.getElementById("wtLiveTime").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: activeLoc.tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
-        document.getElementById("wtDayDate").textContent = new Intl.DateTimeFormat("en-US", { timeZone: activeLoc.tz, weekday: "long", year: "numeric", month: "short", day: "numeric" }).format(now);
-      } catch (e) {}
-    }
-
-    WORLD_LOCATIONS.forEach((loc, idx) => {
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "city-pill" + (idx === 0 ? " active" : "");
-      pill.dataset.id = loc.id;
-      pill.textContent = loc.name.split(",")[0];
-      pill.onclick = () => selectLocation(loc);
-      quickCityPills.appendChild(pill);
-
-      const pin = document.createElement("button");
-      pin.type = "button";
-      pin.className = "earth-pin" + (idx === 0 ? " selected" : "");
-      pin.dataset.id = loc.id;
-      pin.textContent = loc.name.split(",")[0];
-      pin.style.left = `${18 + (idx % 3) * 32}%`;
-      pin.style.top = `${28 + Math.floor(idx / 3) * 38}%`;
-      pin.onclick = () => selectLocation(loc);
-      earthPinLayer.appendChild(pin);
-    });
-    updateWorldClock();
-    setInterval(updateWorldClock, 1000);
-
-    let isDraggingEarth = false, ePrevX = 0;
-    footerBox.addEventListener("pointerdown", e => { isDraggingEarth = true; ePrevX = e.clientX; });
-    window.addEventListener("pointerup", () => { isDraggingEarth = false; });
-    window.addEventListener("pointermove", e => { if (!isDraggingEarth) return; earthMesh.rotation.y += (e.clientX - ePrevX) * 0.012; ePrevX = e.clientX; });
-
-    window.addEventListener("resize", () => {
-      const w = heroStage.clientWidth, h = Math.max(heroStage.clientHeight, 1);
-      heroCam.aspect = w / h; heroCam.updateProjectionMatrix(); heroRenderer.setSize(w, h);
-      const fw = footerBox.clientWidth, fh = Math.max(footerBox.clientHeight, 1);
-      earthCam.aspect = fw / fh; earthCam.updateProjectionMatrix(); earthRenderer.setSize(fw, fh);
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      if (document.hidden) return;
-      const dt = Math.min(clock.getDelta(), 0.05);
-      sonicBoost = Math.max(0, sonicBoost - dt * 1.4);
-
-      logoSun.rotation.y += dt * 1.2;
-      logoPlanet.position.set(Math.cos(clock.elapsedTime * 2) * 0.88, 0, Math.sin(clock.elapsedTime * 2) * 0.88);
-      logoRenderer.render(logoScene, logoCam);
-
-      const speedMult = flightMode === "REAL-TIME" ? 0.08 : (1 + sonicBoost * 3.5);
-      if (flightMode === "TOP-VIEW") {
-        heroCam.position.lerp(new THREE.Vector3(0, 13.8, 0.2), 0.08);
-      } else {
-        heroCam.position.lerp(new THREE.Vector3(0, 5.4, 12.2), 0.08);
-      }
-      heroCam.lookAt(0, 0, 0);
-
-      sunMesh.rotation.y += dt * 0.4;
-      sunCorona.scale.setScalar(1 + sonicBoost * 0.25 + Math.sin(clock.elapsedTime * 3) * 0.03);
-
-      const stageW = heroStage.clientWidth, stageH = heroStage.clientHeight;
-      if (sunLabelEl) {
-        const v = new THREE.Vector3(0, 0.9, 0).project(heroCam);
-        sunLabelEl.style.left = `${(v.x * 0.5 + 0.5) * stageW}px`;
-        sunLabelEl.style.top = `${(-v.y * 0.5 + 0.5) * stageH}px`;
-      }
-
-      planetObjects.forEach(p => {
-        p.angle += dt * p.speed * 0.35 * speedMult;
-        const x = Math.cos(p.angle) * p.dist;
-        const z = Math.sin(p.angle) * p.dist;
-        p.group.position.set(x, 0, z);
-        p.mesh.rotation.y += dt * 1.4;
-        if (p.moon) {
-          p.moon.position.set(Math.cos(clock.elapsedTime * 3) * 0.36, 0.05, Math.sin(clock.elapsedTime * 3) * 0.36);
-        }
-        const proj = new THREE.Vector3(x, 0.22, z).applyMatrix4(solarSystemGroup.matrixWorld).project(heroCam);
-        p.labelEl.style.left = `${(proj.x * 0.5 + 0.5) * stageW}px`;
-        p.labelEl.style.top = `${(-proj.y * 0.5 + 0.5) * stageH}px`;
-        p.labelEl.style.opacity = proj.z < 1 ? "0.92" : "0";
-      });
-
-      if (!isDraggingHero && flightMode !== "TOP-VIEW") solarSystemGroup.rotation.y += dt * 0.05;
-      heroRenderer.render(heroScene, heroCam);
-
-      if (!isDraggingEarth) earthMesh.rotation.y += dt * 0.14;
-      earthRenderer.render(earthScene, earthCam);
-    }
-    animate();
-  }
-
-  window.addEventListener("scroll", () => {
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-    document.getElementById("machProgressBar").style.width = `${pct}%`;
-    scrollVelocity = Math.abs(window.scrollY - lastScrollY);
-    lastScrollY = window.scrollY;
-    if (scrollVelocity > 120) sonicBoost = Math.max(sonicBoost, 0.45);
-  }, { passive: true });
-
-  initCursorTrail();
-  initHypersonicWebGL();
-  loadProducts();
-</script>
-</body>
-</html>
+  function escapeHtml(
