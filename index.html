@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vipoonyam | All-in-One Online Marketplace</title>
   <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials, fruits, vegetables, and value combos at Vipoonyam.">
+  <meta name="theme-color" content="#060918">
+  <link id="pwa-manifest-link" rel="manifest" href="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -147,21 +149,9 @@
       text-decoration: none;
     }
 
-    .header-btn.manage-btn {
-      border-color: var(--quantum-violet);
-      background: rgba(168, 85, 247, 0.2);
-    }
-
-    .header-btn.biz-btn {
-      border-color: var(--emerald-lock);
-      background: rgba(0, 255, 163, 0.14);
-    }
-
-    .header-btn.app-btn {
-      border-color: #facc15;
-      background: rgba(250, 204, 21, 0.16);
-      color: #fef08a;
-    }
+    .header-btn.manage-btn { border-color: var(--quantum-violet); background: rgba(168, 85, 247, 0.2); }
+    .header-btn.biz-btn { border-color: var(--emerald-lock); background: rgba(0, 255, 163, 0.14); }
+    .header-btn.app-btn { border-color: #facc15; background: rgba(250, 204, 21, 0.16); color: #fef08a; }
 
     .cart-count {
       display: inline-grid;
@@ -198,18 +188,13 @@
       transition: all 0.15s ease;
     }
 
-    .subnav-link:hover,
-    .subnav-link.active {
+    .subnav-link:hover, .subnav-link.active {
       color: #fff;
       border-color: var(--cyan-plasma);
       background: rgba(0, 245, 255, 0.12);
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto 28px;
-      padding: 0 16px;
-    }
+    .container { max-width: 1220px; margin: 0 auto 28px; padding: 0 16px; }
 
     .amz-cat-grid {
       display: grid;
@@ -231,8 +216,7 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .amz-cat-card:hover,
-    .amz-cat-card.active {
+    .amz-cat-card:hover, .amz-cat-card.active {
       transform: translateY(-2px);
       border-color: var(--cyan-plasma);
       background: rgba(0, 245, 255, 0.1);
@@ -248,13 +232,7 @@
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(0, 245, 255, 0.2));
     }
 
-    .amz-cat-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      text-align: center;
-      line-height: 1.25;
-    }
+    .amz-cat-label { font-size: 12px; font-weight: 800; color: #fff; text-align: center; line-height: 1.25; }
 
     .hero-banner {
       margin: 18px 0 16px;
@@ -269,13 +247,7 @@
       gap: 16px;
     }
 
-    .hero-banner h1 {
-      font-family: "Orbitron", sans-serif;
-      margin: 8px 0 8px;
-      font-size: clamp(1.5rem, 3.4vw, 2.4rem);
-      line-height: 1.15;
-    }
-
+    .hero-banner h1 { font-family: "Orbitron", sans-serif; margin: 8px 0 8px; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.15; }
     .hero-banner p { margin: 0 0 14px; color: var(--ink-silver); max-width: 560px; line-height: 1.55; font-size: 14px; }
 
     .hero-pill {
@@ -305,12 +277,7 @@
       font-size: 13px;
     }
 
-    .feature-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 
     .feature-box {
       display: flex;
@@ -322,61 +289,17 @@
       padding: 13px 16px;
     }
 
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: rgba(168, 85, 247, 0.22);
-      font-size: 19px;
-    }
+    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: rgba(168, 85, 247, 0.22); font-size: 19px; }
 
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
+    .tab { padding: 9px 18px; border: 1px solid rgba(0, 240, 255, 0.25); background: rgba(11, 18, 32, 0.85); color: var(--ink-silver); border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12.5px; }
+    .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
 
-    .tab {
-      padding: 9px 18px;
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      background: rgba(11, 18, 32, 0.85);
-      color: var(--ink-silver);
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12.5px;
-    }
-
-    .tab.active {
-      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion));
-      color: #030711;
-      border-color: transparent;
-      font-weight: 800;
-    }
-
-    .section-title {
-      font-family: "Orbitron", sans-serif;
-      margin: 26px 0 14px;
-      font-size: 18px;
-      color: #fff;
-      border-left: 4px solid var(--cyan-plasma);
-      padding-left: 14px;
-    }
-
-    .section-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 26px 0 14px;
-    }
-
+    .section-title { font-family: "Orbitron", sans-serif; margin: 26px 0 14px; font-size: 18px; color: #fff; border-left: 4px solid var(--cyan-plasma); padding-left: 14px; }
+    .section-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 26px 0 14px; }
     .section-head-row .section-title { margin: 0; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
 
     .card {
       position: relative;
@@ -420,7 +343,6 @@
       display: grid;
       place-items: center;
     }
-
     .card-remove-btn:hover { background: var(--danger); color: #fff; }
 
     .img-zoom-wrap {
@@ -436,16 +358,7 @@
       overflow: hidden;
     }
 
-    .prod-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 10px;
-      transition: transform 0.14s ease-out;
-      transform-origin: 50% 50%;
-      will-change: transform;
-    }
-
+    .prod-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.14s ease-out; transform-origin: 50% 50%; will-change: transform; }
     .img-zoom-wrap.zooming .prod-img { transform: scale(1.9); padding: 0; }
     .prod-emoji { font-size: 72px; line-height: 1; transition: transform 0.14s ease-out; transform-origin: 50% 50%; }
     .img-zoom-wrap.zooming .prod-emoji { transform: scale(1.55); }
@@ -465,15 +378,7 @@
     }
 
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-
-    .badge {
-      font-family: "Orbitron", sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
+    .badge { font-family: "Orbitron", sans-serif; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
     .badge-combo { background: rgba(255, 85, 0, 0.16); color: #ff9966; border: 1px solid rgba(255, 85, 0, 0.45); }
     .badge-single { background: rgba(0, 240, 255, 0.12); color: var(--cyan-plasma); border: 1px solid rgba(0, 240, 255, 0.35); }
     .badge-cat { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4); }
@@ -485,22 +390,9 @@
     .price { font-family: "Orbitron", sans-serif; font-size: 18.5px; font-weight: 800; color: #fff; }
     .mrp { font-size: 12.5px; color: var(--ink-muted); text-decoration: line-through; }
     .off { font-size: 11px; font-weight: 800; color: var(--emerald-lock); background: rgba(0, 255, 163, 0.12); padding: 2px 7px; border-radius: 5px; }
-
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .btn {
-      font-family: "Orbitron", sans-serif;
-      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion));
-      color: #030711;
-      border: none;
-      padding: 11px 12px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 11px;
-      cursor: pointer;
-      width: 100%;
-    }
-
+    .btn { font-family: "Orbitron", sans-serif; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border: none; padding: 11px 12px; border-radius: 11px; font-weight: 800; font-size: 11px; cursor: pointer; width: 100%; }
     .btn-secondary { background: rgba(168, 85, 247, 0.22); color: #fff; border: 1px solid rgba(168, 85, 247, 0.55); }
     .btn-emerald { background: linear-gradient(90deg, var(--emerald-lock), #38bdf8); color: #030711; }
     .btn-gold { background: linear-gradient(90deg, #facc15, #ff8800); color: #030711; }
@@ -519,7 +411,6 @@
     .cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cart-head h3 { margin: 0; font-family: "Orbitron", sans-serif; font-size: 16px; }
     .cart-items { flex: 1; overflow-y: auto; }
-
     .cart-item { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .cart-thumb { width: 52px; height: 52px; border-radius: 10px; background: #fff; color: #091024; display: grid; place-items: center; font-size: 24px; overflow: hidden; }
     .cart-thumb img { width: 100%; height: 100%; object-fit: contain; }
@@ -679,7 +570,7 @@
   <div class="modal-box">
     <h3 style="margin-top:0;">Download Vipoonyam App</h3>
     <p style="font-size:13.5px;color:var(--ink-silver);line-height:1.6;">
-      Install Vipoonyam directly on your phone or desktop for faster shopping, cart access, and offline browsing.
+      Install Vipoonyam directly on your phone or desktop for faster shopping and quick home-screen access.
     </p>
     <button type="button" class="btn btn-gold" id="installPwaBtn" onclick="triggerPwaInstall()">INSTALL VIPOONYAM APP</button>
     <div id="appManualGuide" style="margin-top:12px;font-size:12.5px;color:var(--ink-silver);line-height:1.6;">
@@ -913,11 +804,29 @@
 </footer>
 
 <script>
+  // Dynamic Web App Manifest for PWA install support
+  (function initPwaManifest() {
+    try {
+      const iconSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23060918'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='110' fill='%2300f5ff'>V</text></svg>";
+      const manifest = {
+        name: "Vipoonyam Online Marketplace",
+        short_name: "Vipoonyam",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#060918",
+        theme_color: "#060918",
+        icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest-link").setAttribute("href", URL.createObjectURL(blob));
+    } catch {}
+  })();
+
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
   const STORE_WHATSAPP = "919999125294";
   const FREE_SHIPPING_THRESHOLD = 349;
   const SHIPPING_FEE = 49;
-  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v4";
+  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v5";
   const STORAGE_KEY_CART = "vipoonyamCart_v4";
   const STORAGE_KEY_BUSINESSES = "vipoonyamBusinesses_v1";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
@@ -1003,7 +912,6 @@
 
   function handleSearchInput() {
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    // Agar user search box mein kuch type kare aur current category mein 0 match ho, to All categories mein search karein
     if (q && activeCategory !== "All") {
       const catMatch = products.some(p =>
         String(p.category || "").toLowerCase() === activeCategory.toLowerCase() &&
