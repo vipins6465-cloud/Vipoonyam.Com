@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vipoonyam | All-in-One Online Marketplace</title>
-  <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials and value combos at Vipoonyam.">
+  <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials, fruits, vegetables, and value combos at Vipoonyam.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@
     .header-search {
       flex: 1;
       min-width: 240px;
-      max-width: 520px;
+      max-width: 500px;
       display: flex;
       border-radius: 10px;
       overflow: hidden;
@@ -129,20 +129,20 @@
       font-size: 15px;
     }
 
-    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .header-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: rgba(9, 14, 32, 0.95);
       color: #ffffff;
       border: 1.5px solid var(--cyan-plasma);
       border-radius: 11px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-family: "Orbitron", sans-serif;
       font-weight: 800;
-      font-size: 10.5px;
+      font-size: 10px;
       cursor: pointer;
     }
 
@@ -151,11 +151,16 @@
       background: rgba(168, 85, 247, 0.2);
     }
 
+    .header-btn.biz-btn {
+      border-color: var(--emerald-lock);
+      background: rgba(0, 255, 163, 0.14);
+    }
+
     .cart-count {
       display: inline-grid;
       place-items: center;
-      min-width: 21px;
-      height: 21px;
+      min-width: 20px;
+      height: 20px;
       border-radius: 999px;
       background: var(--solar-flare);
       color: #fff;
@@ -201,7 +206,7 @@
 
     .amz-cat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
       gap: 12px;
       margin: 20px 0;
     }
@@ -335,6 +340,17 @@
       padding-left: 14px;
     }
 
+    .section-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+
+    .section-head-row .section-title { margin: 0; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -351,6 +367,21 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
+    .biz-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(0, 255, 163, 0.08), rgba(9, 13, 28, 0.92));
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(0, 255, 163, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .biz-card h3 { margin: 0; font-size: 16px; color: #fff; padding-right: 30px; }
+    .biz-meta { font-size: 12.5px; color: var(--ink-silver); line-height: 1.55; }
 
     .card-remove-btn {
       position: absolute;
@@ -371,7 +402,6 @@
 
     .card-remove-btn:hover { background: var(--danger); color: #fff; }
 
-    /* Amazon-style Magnifier Zoom Box */
     .img-zoom-wrap {
       position: relative;
       width: 100%;
@@ -438,6 +468,7 @@
     .badge-combo { background: rgba(255, 85, 0, 0.16); color: #ff9966; border: 1px solid rgba(255, 85, 0, 0.45); }
     .badge-single { background: rgba(0, 240, 255, 0.12); color: var(--cyan-plasma); border: 1px solid rgba(0, 240, 255, 0.35); }
     .badge-cat { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .badge-biz { background: rgba(0, 255, 163, 0.14); color: var(--emerald-lock); border: 1px solid rgba(0, 255, 163, 0.4); }
 
     .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.38; color: #fff; }
     .desc { font-size: 12.5px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.48; }
@@ -465,6 +496,11 @@
       background: rgba(168, 85, 247, 0.22);
       color: #fff;
       border: 1px solid rgba(168, 85, 247, 0.55);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(90deg, var(--emerald-lock), #38bdf8);
+      color: #030711;
     }
 
     .btn-danger {
@@ -693,11 +729,12 @@
     <select id="headerCatSelect" aria-label="Category" onchange="setCategory(this.value)">
       <option value="All">All</option>
     </select>
-    <input type="search" id="searchInput" placeholder="Search Vipoonyam (chopper, towel, watch...)" oninput="renderCatalog()">
+    <input type="search" id="searchInput" placeholder="Search Vipoonyam (fruits, vegetables, chopper...)" oninput="renderCatalog()">
     <button type="button" onclick="renderCatalog()" aria-label="Search">🔍</button>
   </div>
 
   <div class="header-right">
+    <button type="button" class="header-btn biz-btn" id="openBizBtn">🏢 Business</button>
     <button type="button" class="header-btn manage-btn" id="openManageBtn">⚙ Manage</button>
     <button type="button" class="header-btn" id="openCartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
@@ -710,9 +747,10 @@
     <div>
       <span class="hero-pill">FREE SHIPPING ABOVE ₹349 • 7-DAY RETURN</span>
       <h1>Everything You Need at Vipoonyam</h1>
-      <p>Shop home &amp; kitchen essentials, value combos, electronics, fashion, and lifestyle picks with Amazon-style zoom &amp; fast dispatch.</p>
+      <p>Shop home &amp; kitchen essentials, fresh fruits, vegetables, value combos, electronics, fashion, and local businesses with Amazon-style zoom &amp; fast dispatch.</p>
       <div class="hero-actions">
         <button type="button" class="btn" style="width:auto;" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">SHOP VALUE COMBOS ↓</button>
+        <button type="button" class="btn btn-emerald" style="width:auto;" onclick="openBusinessPanel()">+ REGISTER BUSINESS</button>
         <button type="button" class="btn btn-secondary" style="width:auto;" onclick="setCategory('All')">VIEW ALL PRODUCTS</button>
       </div>
     </div>
@@ -751,6 +789,72 @@
     <h2 class="section-title">Single Listings</h2>
     <div class="grid" id="single-grid"></div>
   </div>
+
+  <!-- Registered Businesses Section -->
+  <div id="business-section">
+    <div class="section-head-row">
+      <h2 class="section-title">Registered Businesses</h2>
+      <button type="button" class="btn btn-emerald" style="width:auto;padding:9px 14px;" onclick="openBusinessPanel()">+ Add / Remove Business</button>
+    </div>
+    <div class="grid" id="business-grid"></div>
+  </div>
+</div>
+
+<!-- New Business Registration & Listing Manager Drawer -->
+<div class="overlay" id="bizOverlay">
+  <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="bizTitle">
+    <div class="cart-head">
+      <h3 id="bizTitle">Business Registration</h3>
+      <button type="button" class="btn close-btn" style="width:auto;padding:6px 12px;" id="closeBizBtn">✕</button>
+    </div>
+
+    <form class="manage-form" id="addBizForm" onsubmit="handleAddBusiness(event)">
+      <label for="bizName">Business Name *</label>
+      <input type="text" id="bizName" placeholder="e.g. Fresh Farm Fruits & Veggies" required>
+
+      <div class="form-2col">
+        <div>
+          <label for="bizOwner">Owner Name *</label>
+          <input type="text" id="bizOwner" placeholder="Your full name" required>
+        </div>
+        <div>
+          <label for="bizCategory">Business Category</label>
+          <select id="bizCategory">
+            <option value="Fruits">Fruits</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Home & Kitchen">Home &amp; Kitchen</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Toys">Toys</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-2col">
+        <div>
+          <label for="bizPhone">Phone / WhatsApp *</label>
+          <input type="tel" id="bizPhone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+        </div>
+        <div>
+          <label for="bizCity">City / Area *</label>
+          <input type="text" id="bizCity" placeholder="e.g. New Delhi" required>
+        </div>
+      </div>
+
+      <label for="bizDesc">Business Description</label>
+      <textarea id="bizDesc" rows="2" placeholder="What products or services do you offer?"></textarea>
+
+      <button type="submit" class="btn btn-emerald" style="margin-top:6px;">+ REGISTER BUSINESS</button>
+    </form>
+
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13px;">Registered Businesses (<span id="bizCount">0</span>)</strong>
+    </div>
+    <div id="bizManageList"></div>
+  </aside>
 </div>
 
 <!-- Manage Listings Drawer (+ Add / Remove) -->
@@ -763,12 +867,14 @@
 
     <form class="manage-form" id="addListingForm" onsubmit="handleAddListing(event)">
       <label for="newName">Product Name *</label>
-      <input type="text" id="newName" placeholder="e.g. Steel Electric Kettle 1.5L" required>
+      <input type="text" id="newName" placeholder="e.g. Fresh Shimla Apple (1 kg)" required>
 
       <div class="form-2col">
         <div>
           <label for="newCategory">Category</label>
           <select id="newCategory">
+            <option value="Fruits">Fruits</option>
+            <option value="Vegetables">Vegetables</option>
             <option value="Home & Kitchen">Home &amp; Kitchen</option>
             <option value="Home & Kitchen Combo">Home &amp; Kitchen Combo</option>
             <option value="Electronics">Electronics</option>
@@ -789,18 +895,18 @@
       <div class="form-2col">
         <div>
           <label for="newPrice">Selling Price (₹) *</label>
-          <input type="number" id="newPrice" min="1" placeholder="299" required>
+          <input type="number" id="newPrice" min="1" placeholder="149" required>
         </div>
         <div>
           <label for="newMrp">MRP (₹)</label>
-          <input type="number" id="newMrp" min="1" placeholder="599">
+          <input type="number" id="newMrp" min="1" placeholder="220">
         </div>
       </div>
 
       <div class="form-2col">
         <div>
           <label for="newEmoji">Emoji Icon</label>
-          <input type="text" id="newEmoji" placeholder="🛍️" maxlength="4">
+          <input type="text" id="newEmoji" placeholder="🍎" maxlength="4">
         </div>
         <div>
           <label for="newImage">Image URL (optional)</label>
@@ -809,7 +915,7 @@
       </div>
 
       <label for="newDesc">Short Description</label>
-      <textarea id="newDesc" rows="2" placeholder="Key features, pack size, color..."></textarea>
+      <textarea id="newDesc" rows="2" placeholder="Freshness, weight, pack size..."></textarea>
 
       <button type="submit" class="btn" style="margin-top:6px;">+ ADD LISTING</button>
     </form>
@@ -920,18 +1026,24 @@
   const STORE_WHATSAPP = "919999125294";
   const FREE_SHIPPING_THRESHOLD = 349;
   const SHIPPING_FEE = 49;
-  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v3";
-  const STORAGE_KEY_CART = "vipoonyamCart_v3";
+  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v4";
+  const STORAGE_KEY_CART = "vipoonyamCart_v4";
+  const STORAGE_KEY_BUSINESSES = "vipoonyamBusinesses_v1";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
 
   const DEFAULT_PRODUCTS = [
     { id: "VP-001", type: "single", category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm)", price: 199, mrp: 599, desc: "Dual-sided ultra-soft lint-free towels.", images: [FALLBACK_IMG] },
     { id: "VP-002", type: "single", category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, desc: "Push-handle chopper with stainless blades.", images: [FALLBACK_IMG] },
-    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping.", images: [FALLBACK_IMG] }
+    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping.", images: [FALLBACK_IMG] },
+    { id: "VP-201", type: "single", category: "Fruits", name: "Fresh Shimla Apples (1 kg)", price: 169, mrp: 220, desc: "Crisp, farm-fresh handpicked apples.", emoji: "🍎", images: [] },
+    { id: "VP-202", type: "single", category: "Vegetables", name: "Fresh Farm Tomatoes (1 kg)", price: 49, mrp: 75, desc: "Naturally ripened juicy red tomatoes.", emoji: "🍅", images: [] },
+    { id: "VP-203", type: "combo", category: "Vegetables", name: "Daily Veggie Combo (Potato + Onion + Tomato 3 kg)", price: 149, mrp: 220, desc: "Essential kitchen vegetable pack.", emoji: "🥦", images: [] }
   ];
 
   const CATEGORY_META = [
     { name: "All", icon: "🛍️" },
+    { name: "Fruits", icon: "🍎" },
+    { name: "Vegetables", icon: "🥦" },
     { name: "Home & Kitchen", icon: "🏠" },
     { name: "Home & Kitchen Combo", icon: "🎁" },
     { name: "Electronics", icon: "🎧" },
@@ -941,6 +1053,7 @@
   ];
 
   let products = loadCachedProducts();
+  let businesses = loadBusinesses();
   let activeCategory = "All";
   let activeType = "all";
   let currentOrder = { id: null, name: "", unitPrice: 0, qty: 1, isCart: false };
@@ -956,6 +1069,16 @@
 
   function saveCachedProducts() { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); }
 
+  function loadBusinesses() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_BUSINESSES) || "null");
+      if (Array.isArray(saved)) return saved;
+    } catch {}
+    return [];
+  }
+
+  function saveBusinesses() { localStorage.setItem(STORAGE_KEY_BUSINESSES, JSON.stringify(businesses)); }
+
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
@@ -966,6 +1089,76 @@
     t.classList.add("show");
     clearTimeout(window._toastTimer);
     window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  // Business Registration Handlers
+  function openBusinessPanel() {
+    renderBusinesses();
+    document.getElementById("bizOverlay").classList.add("open");
+  }
+
+  function handleAddBusiness(e) {
+    e.preventDefault();
+    const biz = {
+      id: "BIZ-" + Date.now(),
+      name: document.getElementById("bizName").value.trim(),
+      owner: document.getElementById("bizOwner").value.trim(),
+      category: document.getElementById("bizCategory").value,
+      phone: document.getElementById("bizPhone").value.trim(),
+      city: document.getElementById("bizCity").value.trim(),
+      desc: document.getElementById("bizDesc").value.trim() || "Verified seller on Vipoonyam."
+    };
+    if (!biz.name || !biz.owner || !biz.phone) return;
+    businesses.unshift(biz);
+    saveBusinesses();
+    document.getElementById("addBizForm").reset();
+    renderBusinesses();
+    showToast("Business registered!");
+  }
+
+  function removeBusiness(id) {
+    businesses = businesses.filter(b => b.id !== id);
+    saveBusinesses();
+    renderBusinesses();
+    showToast("Business removed!");
+  }
+
+  function renderBusinesses() {
+    document.getElementById("bizCount").textContent = businesses.length;
+    const grid = document.getElementById("business-grid");
+    const manageList = document.getElementById("bizManageList");
+
+    if (!businesses.length) {
+      grid.innerHTML = '<p style="color:var(--ink-muted);">No businesses registered yet. Click "+ Add / Remove Business" to register yours.</p>';
+      manageList.innerHTML = '<p style="color:var(--ink-muted);font-size:13px;">No businesses added yet.</p>';
+      return;
+    }
+
+    grid.innerHTML = businesses.map(b => `
+      <article class="biz-card">
+        <button type="button" class="card-remove-btn" title="Remove business" onclick="removeBusiness('${escapeHtml(b.id)}')">🗑</button>
+        <div>
+          <span class="badge badge-biz">${escapeHtml(b.category)}</span>
+          <h3 style="margin-top:8px;">${escapeHtml(b.name)}</h3>
+          <div class="biz-meta">
+            <div><strong>Owner:</strong> ${escapeHtml(b.owner)}</div>
+            <div><strong>City:</strong> ${escapeHtml(b.city)}</div>
+            <div>${escapeHtml(b.desc)}</div>
+          </div>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/91${escapeHtml(b.phone)}?text=${encodeURIComponent("Hi " + b.name + ", I found your business on Vipoonyam.")}" target="_blank" rel="noopener">WHATSAPP SELLER</a>
+      </article>
+    `).join("");
+
+    manageList.innerHTML = businesses.map(b => `
+      <div class="cart-item" style="grid-template-columns:1fr auto;">
+        <div>
+          <div style="font-size:13px;font-weight:800;">${escapeHtml(b.name)}</div>
+          <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.city)} • ${escapeHtml(b.phone)}</div>
+        </div>
+        <button type="button" class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:10px;" onclick="removeBusiness('${escapeHtml(b.id)}')">Remove</button>
+      </div>
+    `).join("");
   }
 
   // Amazon-style cursor magnifier handlers
@@ -997,7 +1190,7 @@
     try {
       const res = await fetch(SCRIPT_URL, { cache: "no-store" });
       const data = await res.json();
-      if (data && data.status === "success" && Array.isArray(data.products)) {
+      if (data && data.status === "success" && Array.isArray(data.products) && data.products.length > 0) {
         products = data.products.map(p => ({
           ...p,
           images: Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])
@@ -1005,7 +1198,7 @@
         saveCachedProducts();
         renderCatalog();
         renderManageList();
-        if (showMsg) showToast("Store updated!");
+        if (showMsg) showToast(`Store updated (${products.length} items)!`);
       }
     } catch {
       if (showMsg) showToast("Showing saved listings");
@@ -1359,9 +1552,16 @@
     if (e.target === document.getElementById("manageOverlay")) document.getElementById("manageOverlay").classList.remove("open");
   });
 
+  document.getElementById("openBizBtn").addEventListener("click", openBusinessPanel);
+  document.getElementById("closeBizBtn").addEventListener("click", () => document.getElementById("bizOverlay").classList.remove("open"));
+  document.getElementById("bizOverlay").addEventListener("click", e => {
+    if (e.target === document.getElementById("bizOverlay")) document.getElementById("bizOverlay").classList.remove("open");
+  });
+
   renderCategories();
   renderCatalog();
   renderManageList();
+  renderBusinesses();
   updateCartBadge();
   syncFromBackend();
 </script>
