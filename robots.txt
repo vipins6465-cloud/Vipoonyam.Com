@@ -5,8 +5,3 @@
     <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
-</urlset>
-Plaintext
-User-agent: *
-Allow: /
-Sitemap: https://vipins6465-cloud.github.io/Vipoonyam.Com/sitemap.xml
