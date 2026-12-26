@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIPOONYAM | All-in-One Online Marketplace</title>
   <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials and value combos at Vipoonyam. Fast dispatch across India & 7-day easy returns.">
+  <link rel="canonical" href="https://vipins6465-cloud.github.io/Vipoonyam.Com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1837,15 +1838,15 @@
     }
 
     const planetSpecs = [
-      { name: "Mercury", label: "Mercury (बुध)",      kms: 47.36, periodDays: 88,    radius: 0.12, dist: 1.32, speed: 2.35, color: 0xb0b0b0, tilt: 0.03 },
-      { name: "Venus",   label: "Venus (शुक्र)",      kms: 35.02, periodDays: 225,   radius: 0.16, dist: 1.75, speed: 1.85, color: 0xf59e0b, tilt: 0.05 },
-      { name: "Earth",   label: "Earth (पृथ्वी)",     kms: 29.78, periodDays: 365.25,radius: 0.20, dist: 2.24, speed: 1.50, color: 0x2563eb, tilt: 0.41, hasMoon: true },
-      { name: "Mars",    label: "Mars (मंगल)",        kms: 24.07, periodDays: 687,   radius: 0.14, dist: 2.74, speed: 1.22, color: 0xef4444, tilt: 0.44 },
-      { name: "Jupiter", label: "Jupiter (बृहस्पति)", kms: 13.07, periodDays: 4333,  radius: 0.36, dist: 3.48, speed: 0.85, color: 0xd97706, tilt: 0.05 },
-      { name: "Saturn",  label: "Saturn (शनि)",       kms: 9.68,  periodDays: 10759, radius: 0.30, dist: 4.30, speed: 0.65, color: 0xfacc15, tilt: 0.46, hasRings: true },
-      { name: "Uranus",  label: "Uranus (अरुण)",      kms: 6.80,  periodDays: 30687, radius: 0.23, dist: 5.02, speed: 0.48, color: 0x38bdf8, tilt: 1.40, hasThinRing: true },
-      { name: "Neptune", label: "Neptune (वरुण)",     kms: 5.43,  periodDays: 60190, radius: 0.22, dist: 5.66, speed: 0.36, color: 0x4f46e5, tilt: 0.49 },
-      { name: "Pluto",   label: "Pluto (प्लूटो)",      kms: 4.74,  periodDays: 90560, radius: 0.10, dist: 6.22, speed: 0.27, color: 0xcbd5e1, tilt: 0.30 }
+      { name: "Mercury", label: "Mercury (बुध)",      kms: 47.36, periodDays: 88,     radius: 0.12, dist: 1.32, speed: 2.35, color: 0xb0b0b0, tilt: 0.03 },
+      { name: "Venus",   label: "Venus (शुक्र)",      kms: 35.02, periodDays: 225,    radius: 0.16, dist: 1.75, speed: 1.85, color: 0xf59e0b, tilt: 0.05 },
+      { name: "Earth",   label: "Earth (पृथ्वी)",     kms: 29.78, periodDays: 365.25, radius: 0.20, dist: 2.24, speed: 1.50, color: 0x2563eb, tilt: 0.41, hasMoon: true },
+      { name: "Mars",    label: "Mars (मंगल)",        kms: 24.07, periodDays: 687,    radius: 0.14, dist: 2.74, speed: 1.22, color: 0xef4444, tilt: 0.44 },
+      { name: "Jupiter", label: "Jupiter (बृहस्पति)", kms: 13.07, periodDays: 4333,   radius: 0.36, dist: 3.48, speed: 0.85, color: 0xd97706, tilt: 0.05 },
+      { name: "Saturn",  label: "Saturn (शनि)",       kms: 9.68,  periodDays: 10759,  radius: 0.30, dist: 4.30, speed: 0.65, color: 0xfacc15, tilt: 0.46, hasRings: true },
+      { name: "Uranus",  label: "Uranus (अरुण)",      kms: 6.80,  periodDays: 30687,  radius: 0.23, dist: 5.02, speed: 0.48, color: 0x38bdf8, tilt: 1.40, hasThinRing: true },
+      { name: "Neptune", label: "Neptune (वरुण)",     kms: 5.43,  periodDays: 60190,  radius: 0.22, dist: 5.66, speed: 0.36, color: 0x4f46e5, tilt: 0.49 },
+      { name: "Pluto",   label: "Pluto (प्लूटो)",      kms: 4.74,  periodDays: 90560,  radius: 0.10, dist: 6.22, speed: 0.27, color: 0xcbd5e1, tilt: 0.30 }
     ];
 
     const planetObjects = [];
@@ -1948,4 +1949,277 @@
 
     const WORLD_LOCATIONS = [
       { id: "delhi",   name: "New Delhi, India",     tz: "Asia/Kolkata",        offset: "UTC+05:30", lat: 28.6,  lon: 77.2 },
-      { id: "dubai",   name: "Dubai, UAE",           tz: "Asia/Dubai",          offset: "UTC+
+      { id: "dubai",   name: "Dubai, UAE",           tz: "Asia/Dubai",          offset: "UTC+04:00", lat: 25.2,  lon: 55.3 },
+      { id: "london",  name: "London, UK",           tz: "Europe/London",       offset: "UTC+00:00", lat: 51.5,  lon: -0.1 },
+      { id: "ny",      name: "New York, USA",        tz: "America/New_York",    offset: "UTC-05:00", lat: 40.7,  lon: -74.0 },
+      { id: "tokyo",   name: "Tokyo, Japan",         tz: "Asia/Tokyo",          offset: "UTC+09:00", lat: 35.7,  lon: 139.7 },
+      { id: "sydney",  name: "Sydney, Australia",    tz: "Australia/Sydney",    offset: "UTC+11:00", lat: -33.9, lon: 151.2 }
+    ];
+
+    let selectedLoc = WORLD_LOCATIONS[0];
+    const earthScene = new THREE.Scene();
+    const earthCam = new THREE.PerspectiveCamera(42, footerBox.clientWidth / footerBox.clientHeight, 0.1, 40);
+    earthCam.position.set(0, 0.25, 3.2);
+    earthCam.lookAt(0, 0, 0);
+
+    const earthRenderer = new THREE.WebGLRenderer({ canvas: footerCanvas, antialias: true, alpha: true });
+    earthRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
+    earthRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const earthTex = createPlanetTexture("Earth", 0x2563eb);
+    const earthGlobe = new THREE.Mesh(
+      new THREE.SphereGeometry(1.08, 40, 40),
+      new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.45, metalness: 0.08 })
+    );
+    const earthAtmo = new THREE.Mesh(
+      new THREE.SphereGeometry(1.14, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, wireframe: false })
+    );
+    earthScene.add(earthGlobe, earthAtmo);
+    earthScene.add(new THREE.DirectionalLight(0xffffff, 1.8).position.set(4, 2, 4));
+    earthScene.add(new THREE.AmbientLight(0x94a3b8, 0.9));
+
+    const pinElements = [];
+    WORLD_LOCATIONS.forEach((loc) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "earth-pin" + (loc.id === selectedLoc.id ? " selected" : "");
+      btn.textContent = loc.name.split(",")[0];
+      btn.onclick = () => selectWorldLocation(loc.id);
+      earthPinLayer.appendChild(btn);
+      pinElements.push({ loc, el: btn });
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "city-pill" + (loc.id === selectedLoc.id ? " active" : "");
+      pill.textContent = loc.name.split(",")[0];
+      pill.dataset.locId = loc.id;
+      pill.onclick = () => selectWorldLocation(loc.id);
+      quickCityPills.appendChild(pill);
+    });
+
+    function selectWorldLocation(locId) {
+      const found = WORLD_LOCATIONS.find(l => l.id === locId);
+      if (!found) return;
+      selectedLoc = found;
+      document.querySelectorAll(".city-pill").forEach(p => p.classList.toggle("active", p.dataset.locId === locId));
+      pinElements.forEach(item => item.el.classList.toggle("selected", item.loc.id === locId));
+      updateWorldClock();
+    }
+
+    function updateWorldClock() {
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat("en-GB", {
+          timeZone: selectedLoc.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+        const dateStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: selectedLoc.tz,
+          weekday: "long",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        }).format(now);
+        document.getElementById("wtLocationName").innerHTML = `&#128205; ${selectedLoc.name}`;
+        document.getElementById("wtDayDate").textContent = dateStr;
+        document.getElementById("wtUniverseMeta").textContent = `Real Universe Time Zone (${selectedLoc.offset}) • Earth Spin: 1,670 km/h`;
+        document.getElementById("wtLiveTime").textContent = timeStr;
+      } catch (e) {}
+    }
+    updateWorldClock();
+    setInterval(updateWorldClock, 1000);
+
+    let isDraggingHero = false;
+    let heroLastX = 0, heroLastY = 0;
+    let heroRotY = 0, heroRotX = 0.25;
+
+    heroStage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      isDraggingHero = true;
+      heroLastX = e.clientX;
+      heroLastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { isDraggingHero = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDraggingHero) return;
+      const dx = e.clientX - heroLastX;
+      const dy = e.clientY - heroLastY;
+      heroLastX = e.clientX;
+      heroLastY = e.clientY;
+      heroRotY += dx * 0.008;
+      heroRotX = Math.max(-0.8, Math.min(1.35, heroRotX + dy * 0.006));
+    });
+
+    let isDraggingEarth = false;
+    let earthLastX = 0;
+    footerBox.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      isDraggingEarth = true;
+      earthLastX = e.clientX;
+    });
+    window.addEventListener("pointerup", () => { isDraggingEarth = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDraggingEarth) return;
+      const dx = e.clientX - earthLastX;
+      earthLastX = e.clientX;
+      earthGlobe.rotation.y += dx * 0.012;
+    });
+
+    const warpCanvas = document.getElementById("hypersonic-warp-canvas");
+    const warpScene = new THREE.Scene();
+    const warpCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    warpCam.position.z = 12;
+    const warpRenderer = new THREE.WebGLRenderer({ canvas: warpCanvas, antialias: false, alpha: true });
+    warpRenderer.setSize(window.innerWidth, window.innerHeight);
+    warpRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+    const starCount = 650;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 60;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 40;
+      starPos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xdbeafe, size: 0.14, transparent: true, opacity: 0.72 }));
+    warpScene.add(starField);
+
+    window.addEventListener("resize", () => {
+      heroCam.aspect = heroStage.clientWidth / heroStage.clientHeight;
+      heroCam.updateProjectionMatrix();
+      heroRenderer.setSize(heroStage.clientWidth, heroStage.clientHeight);
+
+      earthCam.aspect = footerBox.clientWidth / footerBox.clientHeight;
+      earthCam.updateProjectionMatrix();
+      earthRenderer.setSize(footerBox.clientWidth, footerBox.clientHeight);
+
+      warpCam.aspect = window.innerWidth / window.innerHeight;
+      warpCam.updateProjectionMatrix();
+      warpRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    const tmpVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (document.hidden) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      sonicBoost = Math.max(0, sonicBoost - dt * 1.1);
+
+      logoSun.rotation.y += dt * 1.2;
+      logoPlanet.position.set(Math.cos(clock.elapsedTime * 2) * 0.87, 0, Math.sin(clock.elapsedTime * 2) * 0.87);
+      logoRenderer.render(logoScene, logoCam);
+
+      if (flightMode === "TOP-VIEW") {
+        heroRotX += (1.38 - heroRotX) * 0.08;
+      } else if (!isDraggingHero) {
+        heroRotY += dt * (0.08 + sonicBoost * 0.5);
+      }
+      solarSystemGroup.rotation.y = heroRotY;
+      solarSystemGroup.rotation.x = heroRotX;
+
+      sunMesh.rotation.y += dt * 0.35;
+      const flareScale = 1 + Math.sin(clock.elapsedTime * 5) * 0.04 + sonicBoost * 0.24;
+      sunCorona.scale.setScalar(flareScale);
+      asteroidBelt.rotation.y += dt * 0.05;
+
+      const speedMult = flightMode === "REAL-TIME" ? 0.015 : (flightMode === "TOP-VIEW" ? 0.22 : 0.35);
+      planetObjects.forEach((p) => {
+        p.angle += dt * p.speed * speedMult * (1 + sonicBoost * 1.5);
+        const x = Math.cos(p.angle) * p.dist;
+        const z = Math.sin(p.angle) * p.dist;
+        p.group.position.set(x, 0, z);
+        p.mesh.rotation.y += dt * 0.8;
+        if (p.moon) {
+          const ma = clock.elapsedTime * 3.2;
+          p.moon.position.set(Math.cos(ma) * 0.36, 0, Math.sin(ma) * 0.36);
+        }
+
+        if (p.labelEl) {
+          tmpVec.set(x, p.group.children[0].geometry.parameters.radius + 0.14, z);
+          tmpVec.applyMatrix4(solarSystemGroup.matrixWorld);
+          tmpVec.project(heroCam);
+          const px = (tmpVec.x * 0.5 + 0.5) * heroStage.clientWidth;
+          const py = (-tmpVec.y * 0.5 + 0.5) * heroStage.clientHeight;
+          const visible = tmpVec.z < 1 && px > 0 && px < heroStage.clientWidth && py > 0 && py < heroStage.clientHeight;
+          p.labelEl.style.left = `${px}px`;
+          p.labelEl.style.top = `${py}px`;
+          p.labelEl.style.opacity = visible ? "0.92" : "0";
+        }
+      });
+
+      if (sunLabelEl) {
+        tmpVec.set(0, 1.05, 0);
+        tmpVec.applyMatrix4(solarSystemGroup.matrixWorld);
+        tmpVec.project(heroCam);
+        const sx = (tmpVec.x * 0.5 + 0.5) * heroStage.clientWidth;
+        const sy = (-tmpVec.y * 0.5 + 0.5) * heroStage.clientHeight;
+        sunLabelEl.style.left = `${sx}px`;
+        sunLabelEl.style.top = `${sy}px`;
+      }
+
+      heroRenderer.render(heroScene, heroCam);
+
+      if (!isDraggingEarth) earthGlobe.rotation.y += dt * 0.18;
+      earthAtmo.rotation.y = earthGlobe.rotation.y * 1.05;
+      earthRenderer.render(earthScene, earthCam);
+
+      pinElements.forEach((item) => {
+        const latRad = item.loc.lat * Math.PI / 180;
+        const lonRad = (item.loc.lon * Math.PI / 180) + earthGlobe.rotation.y;
+        const r = 1.12;
+        tmpVec.set(
+          r * Math.cos(latRad) * Math.sin(lonRad),
+          r * Math.sin(latRad),
+          r * Math.cos(latRad) * Math.cos(lonRad)
+        );
+        const isFront = tmpVec.z > 0.15;
+        tmpVec.project(earthCam);
+        const x = (tmpVec.x * 0.5 + 0.5) * footerBox.clientWidth;
+        const y = (-tmpVec.y * 0.5 + 0.5) * footerBox.clientHeight;
+        item.el.style.left = `${x}px`;
+        item.el.style.top = `${y}px`;
+        item.el.style.opacity = isFront ? "1" : "0";
+        item.el.style.pointerEvents = isFront ? "auto" : "none";
+      });
+
+      starField.rotation.y += dt * (0.02 + scrollVelocity * 0.0005);
+      scrollVelocity *= 0.9;
+      warpRenderer.render(warpScene, warpCam);
+    }
+
+    animate();
+  }
+
+  window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    const bar = document.getElementById("machProgressBar");
+    if (bar) bar.style.width = `${pct}%`;
+
+    scrollVelocity += Math.abs(window.scrollY - lastScrollY);
+    lastScrollY = window.scrollY;
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      closeModal();
+      document.getElementById("policyModal").style.display = "none";
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    initCursorTrail();
+    initHypersonicWebGL();
+    loadProducts();
+  });
+</script>
+</body>
+</html>
