@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-card: rgba(9, 13, 28, 0.9);
@@ -59,20 +58,13 @@
     .container { position: relative; z-index: 2; max-width: 1240px; margin: 12px auto 48px; padding: 0 12px; }
 
     .universe-first-screen {
-      position: relative; height: clamp(440px, 76vh, 700px); border-radius: 22px;
+      position: relative; height: clamp(460px, 76vh, 700px); border-radius: 22px;
       margin-bottom: 16px; overflow: hidden; display: flex; flex-direction: column;
       justify-content: space-between; padding: 16px 12px; cursor: grab; user-select: none; touch-action: pan-y;
-      background: radial-gradient(circle at 50% 50%, rgba(20, 14, 52, 0.35) 0%, rgba(2, 5, 14, 0.85) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(20, 14, 52, 0.35) 0%, rgba(2, 5, 14, 0.88) 100%);
       border: 1.5px solid rgba(0, 245, 255, 0.38);
     }
     #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
-    #planet-labels-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .planet-tag {
-      position: absolute; transform: translate(-50%, -135%);
-      font-family: "Orbitron", sans-serif; font-size: clamp(7.5px, 1.9vw, 10px); font-weight: 800; color: #fff;
-      background: rgba(4, 9, 22, 0.82); border: 1px solid rgba(0, 245, 255, 0.45); padding: 2px 6px; border-radius: 999px; white-space: nowrap;
-    }
-    .planet-tag.sun-tag { color: #ffd166; border-color: #ffb703; background: rgba(35, 18, 2, 0.9); }
 
     .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; }
     .universe-welcome-title {
@@ -154,7 +146,6 @@
 <div class="container">
   <section class="universe-first-screen" id="heroReactorStage">
     <canvas id="hero-reactor-canvas"></canvas>
-    <div id="planet-labels-layer"></div>
 
     <div class="universe-top-overlay">
       <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe Luxurious Market</h1>
@@ -334,11 +325,19 @@
       const data = await res.json();
       const rows = Array.isArray(data) ? data : (data.products || []);
       if (!rows.length) return;
-
       const byId = new Map();
       const byCatTitle = new Map();
       const sheetByCat = { "astrology": [], "cyber-cafe": [], "ecommerce": [], "ev-scooty": [], "fv": [], "food": [] };
-
       rows.forEach((r) => {
         const cat = normalizeCategoryKey(r.categoryKey || r.category || r.type);
-        const id = String(r.id || r.productId
+        const id = String(r.id || r.productId || "").trim();
+        const title = String(r.name || r.title || "").trim();
+        const priceStr = formatPrice(r.price);
+        const desc = r.desc || "";
+        const imgs = (r.images && r.images.length) ? r.images.map(normalizeDriveUrl) : [FALLBACK_IMG];
+        if (id) byId.set(id, { price: priceStr, desc, images: imgs, title });
+        if (title) byCatTitle.set(`${cat}::${title.toLowerCase()}`, { price: priceStr, desc, images: imgs });
+        if (title) sheetByCat[cat].push({ id: id || `SH-${Math.random().toString(36).slice(2, 7)}`, title, desc, price: priceStr, images: imgs });
+      });
+      Object.keys(CATALOG).forEach((cat) => {
+        CATALOG[cat] = CATALOG[cat
