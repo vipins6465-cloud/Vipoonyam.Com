@@ -350,4 +350,211 @@
 
   function sendDirectGurujiMessage() {
     window.open(`https://wa.me/${GURUJI_WHATSAPP}?text=${encodeURIComponent("Hello Guruji! A customer has arrived from the Vipoonyam website for an Astrology consultation.")}`, "_blank");
-  
+  }
+
+  function renderCategory(cat) {
+    try {
+      activeCat = cat;
+      const grid = document.getElementById("catalogGrid");
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      if (cat === "astrology") {
+        sendDirectGurujiMessage();
+        const astPrice = (CATALOG.astrology[0] && CATALOG.astrology[0].price) || "Price Coming Soon";
+        grid.innerHTML = `<div class="card"><div><span class="sub-pill">ASTROLOGY</span><h3>Message Sent to Guruji</h3><p class="desc">A WhatsApp alert has been opened notifying Guruji that a customer arrived from the Vipoonyam website.</p></div><div><div class="price">${astPrice}</div><button type="button" class="btn btn-wa" onclick="sendDirectGurujiMessage()">SEND MESSAGE AGAIN</button></div></div>`;
+        return;
+      }
+      const list = (CATALOG[cat] || []).filter(x => !q || `${x.title} ${x.desc}`.toLowerCase().includes(q));
+      grid.innerHTML = list.map((item, idx) => {
+        const hasImg = cat === "ecommerce" || (item.images && item.images.length && item.images[0] !== FALLBACK_IMG);
+        const imgHtml = hasImg
+          ? `<div class="img-zoom-wrap"><img src="${normalizeDriveUrl((item.images && item.images[0]) || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" class="prod-img" alt=""></div>`
+          : "";
+        return `<div class="card"><div>${imgHtml}<span class="sub-pill">${CAT_LABELS[cat] || cat.toUpperCase()}</span><h3>${item.title}</h3><p class="desc">${item.desc}</p></div><div><div class="price">${item.price}</div><button type="button" class="btn" data-cat="${cat}" data-idx="${idx}">ORDER NOW</button></div></div>`;
+      }).join("");
+    } catch (e) {}
+  }
+
+  document.getElementById("catTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderCategory(btn.dataset.cat);
+  });
+
+  document.getElementById("catalogGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    const item = CATALOG[cat][Number(btn.dataset.idx)];
+    if (!item) return;
+    activePayload = { cat, item };
+    document.getElementById("modalTitle").innerText = `${item.title} — ${item.price}`;
+    document.getElementById("orderModal").style.display = "flex";
+  });
+
+  document.getElementById("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const notes = document.getElementById("custNotes").value.trim();
+    const catName = CAT_LABELS[activePayload.cat] || activePayload.cat.toUpperCase();
+    const text = encodeURIComponent(`Vipoonyam (${catName}):\nItem: ${activePayload.item.title} (${activePayload.item.price})\nName: ${name}\nPhone: ${phone}\nDetails: ${notes}`);
+    window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, "_blank");
+    document.getElementById("orderModal").style.display = "none";
+  });
+
+  let flightMode = "LIVE-ORBIT", sonicBoost = 0, rotOffset = 0, tiltScale = 0.52;
+  function setFlightMode(m, btn) {
+    flightMode = m;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    sonicBoost = 1.0;
+  }
+
+  function initSolarCanvas() {
+    const starCanvas = document.getElementById("star-canvas");
+    const sCtx = starCanvas.getContext("2d");
+    const heroStage = document.getElementById("heroReactorStage");
+    const hCanvas = document.getElementById("hero-reactor-canvas");
+    const hCtx = hCanvas.getContext("2d");
+
+    const stars = Array.from({ length: 320 }, () => ({
+      x: Math.random(), y: Math.random(),
+      r: 0.7 + Math.random() * 1.6,
+      a: 0.4 + Math.random() * 0.6,
+      tw: 0.8 + Math.random() * 2.2
+    }));
+
+    const planets = [
+      { name: "Mercury", dist: 0.16, r: 3.5, spd: 2.35, col: "#cbd5e1", angle: 0.4 },
+      { name: "Venus",   dist: 0.24, r: 4.8, spd: 1.85, col: "#f59e0b", angle: 1.2 },
+      { name: "Earth",   dist: 0.33, r: 5.5, spd: 1.50, col: "#38bdf8", angle: 2.1 },
+      { name: "Mars",    dist: 0.42, r: 4.2, spd: 1.22, col: "#ef4444", angle: 3.0 },
+      { name: "Jupiter", dist: 0.54, r: 9.0, spd: 0.85, col: "#d97706", angle: 3.9 },
+      { name: "Saturn",  dist: 0.67, r: 7.4, spd: 0.65, col: "#facc15", angle: 4.8, ring: true },
+      { name: "Uranus",  dist: 0.78, r: 5.6, spd: 0.48, col: "#7dd3fc", angle: 5.4 },
+      { name: "Neptune", dist: 0.88, r: 5.4, spd: 0.36, col: "#6366f1", angle: 0.9 },
+      { name: "Pluto",   dist: 0.96, r: 3.2, spd: 0.27, col: "#e2e8f0", angle: 2.6 }
+    ];
+
+    let dragging = false, px = 0;
+    heroStage.addEventListener("pointerdown", (e) => { dragging = true; px = e.clientX; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rotOffset += (e.clientX - px) * 0.012;
+      px = e.clientX;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    let sw = window.innerWidth, sh = window.innerHeight, hw = 340, hh = 460;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = Math.max(1, window.innerWidth);
+      sh = Math.max(1, window.innerHeight);
+      starCanvas.width = Math.round(sw * dpr);
+      starCanvas.height = Math.round(sh * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const rect = heroStage.getBoundingClientRect();
+      hw = Math.max(240, rect.width || heroStage.clientWidth || 340);
+      hh = Math.max(260, rect.height || heroStage.clientHeight || 460);
+      hCanvas.width = Math.round(hw * dpr);
+      hCanvas.height = Math.round(hh * dpr);
+      hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const t = now / 1000;
+      sonicBoost = Math.max(0, sonicBoost - dt * 0.65);
+      const sf = (flightMode === "REAL-TIME" ? 0.05 : 1.0) + sonicBoost * 4.5;
+
+      sCtx.clearRect(0, 0, sw, sh);
+      for (const st of stars) {
+        const alpha = st.a * (0.65 + 0.35 * Math.sin(t * st.tw));
+        sCtx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+        sCtx.beginPath();
+        sCtx.arc(st.x * sw, st.y * sh, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      hCtx.fillStyle = "#040818";
+      hCtx.fillRect(0, 0, hw, hh);
+
+      const cx = hw / 2;
+      const cy = hh / 2 + 4;
+      const targetTilt = flightMode === "TOP-VIEW" ? 0.92 : 0.50;
+      tiltScale += (targetTilt - tiltScale) * 0.08;
+      const maxRx = Math.max(90, hw * 0.44);
+      const maxRy = Math.max(60, hh * 0.30);
+      const maxR = Math.min(maxRx, maxRy / Math.max(0.25, tiltScale));
+      if (!dragging) rotOffset += 0.0025;
+
+      const sunR = Math.max(14, Math.min(26, maxR * 0.11)) * (1 + sonicBoost * 0.22);
+      const grad = hCtx.createRadialGradient(cx, cy, 2, cx, cy, sunR * 2.5);
+      grad.addColorStop(0, "#fffbeb");
+      grad.addColorStop(0.45, "#ffb703");
+      grad.addColorStop(1, "rgba(255,85,0,0)");
+      hCtx.fillStyle = grad;
+      hCtx.beginPath();
+      hCtx.arc(cx, cy, sunR * 2.5, 0, Math.PI * 2);
+      hCtx.fill();
+
+      hCtx.fillStyle = "#ffd166";
+      hCtx.font = "800 10px system-ui, sans-serif";
+      hCtx.textAlign = "center";
+      hCtx.fillText("SUN", cx, cy - sunR - 6);
+
+      for (const p of planets) {
+        p.angle += 0.014 * p.spd * sf * dt * 60;
+        const rx = p.dist * maxR;
+        const ry = rx * tiltScale;
+
+        hCtx.strokeStyle = "rgba(148, 163, 184, 0.36)";
+        hCtx.lineWidth = 1;
+        hCtx.beginPath();
+        hCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        hCtx.stroke();
+
+        const pxPos = cx + Math.cos(p.angle + rotOffset) * rx;
+        const pyPos = cy + Math.sin(p.angle + rotOffset) * ry;
+
+        if (p.ring) {
+          hCtx.strokeStyle = "rgba(253, 224, 71, 0.88)";
+          hCtx.lineWidth = 2;
+          hCtx.beginPath();
+          hCtx.ellipse(pxPos, pyPos, p.r * 2.0, p.r * 0.65, -0.35, 0, Math.PI * 2);
+          hCtx.stroke();
+        }
+
+        hCtx.fillStyle = p.col;
+        hCtx.beginPath();
+        hCtx.arc(pxPos, pyPos, p.r, 0, Math.PI * 2);
+        hCtx.fill();
+
+        hCtx.fillStyle = "#f8fafc";
+        hCtx.font = "700 9px system-ui, sans-serif";
+        hCtx.fillText(p.name, pxPos, pyPos - p.r - 4);
+      }
+
+      document.getElementById("hudVelocity").textContent = `ORBIT: ${sf.toFixed(1)}X`;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  try {
+    const savedLogo = localStorage.getItem("vipoonyam_logo");
+    if (savedLogo) applyLogo(savedLogo);
+  } catch (e) {}
+  initSolarCanvas();
+  renderCategory("ecommerce");
+  syncPricesFromGoogleSheet();
+</script>
+</body>
+</html>
