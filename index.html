@@ -1,3 +1,21 @@
+आपका पूरा अपडेटेड HTML कोड तैयार है — इसमें:
+
+* **Heading:** `Welcome to Vipoonyam Universe Luxurious Market`
+* **3D Solar System + 2,200+ चमकते तारे** (ड्रैग करके 360° घुमाने वाला, सभी 9 ग्रहों के लेबल के साथ)
+* **Amazon-स्टाइल Lens Zoom Modal** + **Google Drive फोटो Auto-Converter**
+* **6 कैटेगरी:**
+1. **Astrology** (क्लिक करते ही सीधे गुरुजी के WhatsApp पर मैसेज: *"Customer Vipoonyam website se aaya hai"*)
+2. **Cyber Cafe** (Website Bnaye, Application Bnaye, GST Bnaye, GST Return File Karwaye, Udyam Banwaye)
+3. **E-Commerce** (आपकी मौजूदा Google Sheet / API से वैसे ही, बिना कुछ नया जोड़े)
+4. **EV Scooty** (21 गाड़ियों के नाम + *"Price Coming Soon"* ताकि आप बाद में आसानी से कीमत जोड़ सकें)
+5. **F&V Fruits & Vegetables**
+6. **Food Order (Breakfast, Lunch & Dinner)**
+
+
+
+---
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,6 +38,7 @@
       --whatsapp-green: #25D366;
     }
     * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: radial-gradient(circle at 75% 18%, #160c36 0%, #060918 48%, #010205 100%);
@@ -38,51 +57,108 @@
       background: linear-gradient(90deg, #fff, #00f5ff, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .container { position: relative; z-index: 2; max-width: 1240px; margin: 20px auto 50px; padding: 0 16px; }
-    .hero {
-      border-radius: 24px; padding: 36px 20px; text-align: center; margin-bottom: 22px;
-      background: rgba(9, 13, 28, 0.72); border: 1.5px solid rgba(0, 245, 255, 0.35);
+    .container { position: relative; z-index: 2; max-width: 1240px; margin: 18px auto 50px; padding: 0 16px; }
+
+    /* Hero 3D Solar System */
+    .universe-first-screen {
+      position: relative; min-height: calc(100vh - 86px); border-radius: 26px;
+      margin-bottom: 24px; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 24px; cursor: grab; user-select: none;
+      background: radial-gradient(circle at 50% 48%, rgba(22, 16, 56, 0.52) 0%, rgba(3, 6, 16, 0.82) 100%);
+      border: 1.5px solid rgba(0, 245, 255, 0.38);
     }
-    .hero h1 {
-      font-family: "Orbitron", sans-serif; font-size: clamp(1.7rem, 4vw, 3.2rem); margin: 0 0 10px;
+    .universe-first-screen:active { cursor: grabbing; }
+    #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    #planet-labels-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    .planet-tag {
+      position: absolute; transform: translate(-50%, -140%);
+      font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800; color: #fff;
+      background: rgba(4, 9, 22, 0.82); border: 1px solid rgba(0, 245, 255, 0.45);
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .planet-tag.sun-tag { color: #ffd166; border-color: #ffb703; background: rgba(35, 18, 2, 0.88); font-size: 11px; }
+    .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; }
+    .universe-welcome-title {
+      font-family: "Orbitron", sans-serif; font-size: clamp(1.7rem, 4.1vw, 3.2rem); font-weight: 900; margin: 0 0 8px;
       background: linear-gradient(90deg, #fff, #00f5ff, #ffd166, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .flight-controls, .hero-actions, .hud-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .mode-btn {
+      font-family: "Orbitron", sans-serif; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(0, 245, 255, 0.4); background: rgba(4, 10, 24, 0.85); color: var(--ink-silver); font-size: 11px; font-weight: 700;
+    }
+    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.25), rgba(168, 85, 247, 0.35)); color: #fff; border-color: var(--cyan-plasma); }
+    .btn-igniter {
+      font-family: "Orbitron", sans-serif; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
+      color: #02040a; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 900; font-size: 12.5px; cursor: pointer;
+    }
+    .btn-afterburner {
+      font-family: "Orbitron", sans-serif; background: rgba(15, 10, 28, 0.88); color: #ffd166;
+      border: 1.5px solid #ffb703; padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .hud-tag {
+      font-family: "Orbitron", sans-serif; font-size: 10px; color: var(--cyan-plasma);
+      background: rgba(3, 8, 18, 0.85); border: 1px solid rgba(0, 245, 255, 0.35); padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* Search & Tabs */
+    .search-input {
+      width: 100%; padding: 13px 18px; border-radius: 14px; margin-bottom: 14px;
+      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.92); color: #fff; font-size: 15px;
     }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .tab {
       padding: 10px 18px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13px;
       background: rgba(11, 18, 32, 0.9); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.3);
     }
-    .tab.active {
-      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion));
-      color: #030711; border-color: transparent; font-weight: 800;
-    }
+    .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .card {
       background: var(--bg-card); border-radius: 18px; padding: 16px;
       border: 1px solid rgba(168, 85, 247, 0.35); display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card h3 { margin: 8px 0 6px; font-size: 16px; }
+    .img-zoom-wrap {
+      position: relative; width: 100%; height: 195px; border-radius: 12px; overflow: hidden;
+      background: #fff; margin-bottom: 10px; cursor: zoom-in;
+    }
+    .prod-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zoom-hint {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.88);
+      color: var(--cyan-plasma); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .sub-pill {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      background: rgba(0, 245, 255, 0.14); color: var(--cyan-plasma); margin-bottom: 6px;
+    }
+    .card h3 { margin: 4px 0 6px; font-size: 16px; }
     .desc { font-size: 13px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.45; }
-    .price { font-family: "Orbitron", sans-serif; font-size: 19px; font-weight: 800; color: var(--emerald-lock); margin-bottom: 12px; }
+    .price { font-family: "Orbitron", sans-serif; font-size: 17px; font-weight: 800; color: var(--emerald-lock); margin-bottom: 12px; }
     .btn {
       font-family: "Orbitron", sans-serif; width: 100%; padding: 11px; border: none; border-radius: 10px;
       font-weight: 800; font-size: 12px; cursor: pointer;
       background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711;
     }
     .btn-wa { background: var(--whatsapp-green); color: #03150a; }
-    .sub-pill {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
-      background: rgba(0, 245, 255, 0.14); color: var(--cyan-plasma); margin-bottom: 6px;
-    }
+
+    /* Amazon Zoom Modal + Order Modal */
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.88);
+      display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.9);
       align-items: center; justify-content: center; padding: 16px; z-index: 120;
     }
-    .modal-box {
-      background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px;
-      padding: 22px; width: 100%; max-width: 440px;
+    .amazon-modal-box {
+      background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 20px;
+      padding: 22px; width: 100%; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position: relative;
     }
+    @media (max-width: 780px) { .amazon-modal-box { grid-template-columns: 1fr; } }
+    .az-stage { position: relative; background: #fff; border-radius: 14px; height: 320px; overflow: hidden; cursor: crosshair; }
+    .az-stage img { width: 100%; height: 100%; object-fit: contain; }
+    .az-lens { position: absolute; width: 105px; height: 105px; border: 2px solid #00f5ff; background: rgba(0,245,255,0.18); display: none; pointer-events: none; }
+    .az-zoom-result { display: none; width: 100%; height: 260px; border-radius: 14px; border: 2px solid var(--cyan-plasma); background-color: #fff; background-repeat: no-repeat; margin-bottom: 10px; }
+    .az-close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid var(--cyan-plasma); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 800; }
+    .modal-box { background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px; padding: 22px; width: 100%; max-width: 440px; }
     .modal-box input, .modal-box textarea {
       width: 100%; padding: 10px; margin: 6px 0 10px; border-radius: 10px;
       background: rgba(255,255,255,0.06); border: 1px solid rgba(0,245,255,0.35); color: #fff;
@@ -94,27 +170,73 @@
 
 <header>
   <span class="brand-title">VIPOONYAM UNIVERSE LUXURIOUS MARKET</span>
-  <span style="font-size:12px; color:var(--ink-silver);">6 Divisions: Astrology • Cyber Cafe • E-Commerce • EV Scooty • F&amp;V • Food Order</span>
+  <span style="font-size:12px; color:var(--ink-silver);">Astrology • Cyber Cafe • E-Commerce • EV Scooty • F&amp;V • Food Order</span>
 </header>
 
 <div class="container">
-  <section class="hero">
-    <h1>Welcome to Vipoonyam Universe Luxurious Market</h1>
-    <p style="color:var(--ink-silver); margin:0;">Select any category below to proceed</p>
+  <section class="universe-first-screen" id="heroReactorStage">
+    <canvas id="hero-reactor-canvas"></canvas>
+    <div id="planet-labels-layer"></div>
+
+    <div class="universe-top-overlay">
+      <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe Luxurious Market</h1>
+      <p style="color:var(--ink-silver); margin:0;">Drag Solar System 360° • 2,200+ Stars • 6 Divisions</p>
+    </div>
+
+    <div class="universe-bottom-overlay">
+      <div class="flight-controls">
+        <button type="button" class="mode-btn active" onclick="setFlightMode('LIVE-ORBIT', this)">LIVE ORBIT</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL UNIVERSE 1X</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">GALAXY TOP VIEW</button>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-igniter" onclick="document.getElementById('store-section').scrollIntoView({behavior:'smooth'})">EXPLORE CATEGORIES &#8595;</button>
+        <button type="button" class="btn-afterburner" onclick="sonicBoost = 1.0">&#9728; SOLAR FLARE PULSE</button>
+      </div>
+      <div class="hud-strip">
+        <span class="hud-tag">SUN + 9 PLANETS ORBITING</span>
+        <span class="hud-tag" id="hudVelocity">LIVE ORBIT: 1.0X</span>
+      </div>
+    </div>
   </section>
 
-  <div class="tabs" id="catTabs">
-    <button type="button" class="tab active" data-cat="astrology">1. Astrology (Guruji Direct)</button>
-    <button type="button" class="tab" data-cat="cyber-cafe">2. Cyber Cafe</button>
-    <button type="button" class="tab" data-cat="ecommerce">3. E-Commerce (Existing)</button>
-    <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21 Models)</button>
-    <button type="button" class="tab" data-cat="fv">5. F&amp;V Fruits &amp; Vegetable</button>
-    <button type="button" class="tab" data-cat="food">6. Food Order (Breakfast, Lunch &amp; Dinner)</button>
-  </div>
+  <div id="store-section">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search EV Scooty models, Cyber Cafe, F&V, Food Order..." oninput="renderCategory(activeCat)">
 
-  <div class="grid" id="catalogGrid"></div>
+    <div class="tabs" id="catTabs">
+      <button type="button" class="tab active" data-cat="astrology">1. Astrology (Guruji Direct)</button>
+      <button type="button" class="tab" data-cat="cyber-cafe">2. Cyber Cafe</button>
+      <button type="button" class="tab" data-cat="ecommerce">3. E-Commerce (Existing)</button>
+      <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21 Models)</button>
+      <button type="button" class="tab" data-cat="fv">5. F&amp;V Fruits &amp; Vegetable</button>
+      <button type="button" class="tab" data-cat="food">6. Food Order (Breakfast, Lunch &amp; Dinner)</button>
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+  </div>
 </div>
 
+<!-- Amazon Zoom Modal -->
+<div class="modal" id="amazonZoomModal">
+  <div class="amazon-modal-box">
+    <button type="button" class="az-close" onclick="closeAmazonModal()">✕ Close</button>
+    <div>
+      <div class="az-stage" id="azStage">
+        <img id="azMainImg" src="" alt="Zoom">
+        <div class="az-lens" id="azLens"></div>
+      </div>
+    </div>
+    <div>
+      <div class="az-zoom-result" id="azZoomResult"></div>
+      <h2 id="azTitle" style="margin:6px 0;"></h2>
+      <p id="azDesc" style="color:var(--ink-silver);"></p>
+      <div class="price" id="azPrice"></div>
+      <button type="button" class="btn btn-wa" id="azOrderBtn">INQUIRE / ORDER ON WHATSAPP</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Modal -->
 <div class="modal" id="orderModal">
   <div class="modal-box">
     <h3 id="modalTitle" style="margin:0 0 8px;">Confirm Request</h3>
@@ -132,45 +254,62 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq1ziC8scwUVMW_EVfEoBNyQh1DVl8nqosf92QpweAgZFbUUkGzN1Kwt5SYgyOyZSI/exec";
   const GURUJI_WHATSAPP = "919999125294"; // Replace with Guruji's WhatsApp number
   const STORE_WHATSAPP  = "919999125294";
+  const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%25' height='100%25' fill='%230b1324'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2300f5ff' font-family='sans-serif' font-weight='700' font-size='16'>Vipoonyam</text></svg>";
+
+  function normalizeDriveUrl(url) {
+    if (!url || typeof url !== "string") return FALLBACK_IMG;
+    const mFile = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const mId = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    const id = (mFile && mFile[1]) || (mId && mId[1]);
+    return (id && url.includes("drive.google.com")) ? `https://lh3.googleusercontent.com/d/${id}=w1200` : url;
+  }
 
   const CYBER_CAFE_ITEMS = [
-    { id: "CYB-WEB", title: "Website Bnaye", desc: "Business, portfolio & landing page website development.", price: 4999 },
-    { id: "CYB-APP", title: "Application Bnaye", desc: "Android / Web application design & setup.", price: 14999 },
-    { id: "CYB-GST", title: "GST Bnaye", desc: "New GST registration documentation & filing support.", price: 999 },
-    { id: "CYB-GSTR", title: "GST Return File Karwaye", desc: "Monthly / quarterly GST return filing assistance.", price: 699 },
-    { id: "CYB-UDYAM", title: "Udyam Banwaye", desc: "MSME / Udyam registration certificate.", price: 499 }
+    { id: "CYB-WEB", title: "Website Bnaye", desc: "Business, portfolio & landing page website development.", price: "₹4,999" },
+    { id: "CYB-APP", title: "Application Bnaye", desc: "Android / Web application design & setup.", price: "₹14,999" },
+    { id: "CYB-GST", title: "GST Bnaye", desc: "New GST registration documentation & filing support.", price: "₹999" },
+    { id: "CYB-GSTR", title: "GST Return File Karwaye", desc: "Monthly / quarterly GST return filing assistance.", price: "₹699" },
+    { id: "CYB-UDYAM", title: "Udyam Banwaye", desc: "MSME / Udyam registration certificate.", price: "₹499" }
   ];
 
+  // 21 EV Scooty Models — Prices left blank/placeholder to add later
   const EV_SCOOTY_21 = [
-    ["Ola S1 X", 91999], ["Ola S1 Z", 79999], ["Ola S1 Pro", 129999],
-    ["TVS iQube", 115822], ["TVS iQube S", 168000], ["TVS iQube ST", 179000],
-    ["TVS Orbiter", 91550], ["Ather Rizta", 121046], ["Ather 450X", 150512],
-    ["Ather 450S", 101000], ["Ather Konarc", 101217], ["Ather 450 Apex", 196278],
-    ["Bajaj Chetak", 111983], ["Bajaj Chetak C25", 99802], ["Vida VX2", 99490],
-    ["Vida V2", 160999], ["Honda Activa e", 119912], ["Honda QC1", 90708],
-    ["Ampere Magnus G Max", 102999], ["River Indie", 157499], ["Kinetic Green E Luna", 69990]
-  ].map(([name, price], i) => ({ id: `EV-${i+1}`, title: name, desc: "2-Wheeler EV Scooty listing & booking inquiry.", price }));
+    "Ola S1 X", "Ola S1 Z", "Ola S1 Pro",
+    "TVS iQube", "TVS iQube S", "TVS iQube ST", "TVS Orbiter",
+    "Ather Rizta", "Ather 450X", "Ather 450S", "Ather 450 Apex",
+    "Bajaj Chetak", "Bajaj Chetak C25",
+    "Hero Vida V2", "Hero Vida VX2",
+    "Honda Activa e", "Honda QC1",
+    "Ampere Magnus EX", "Ampere Nexus",
+    "River Indie", "Kinetic Green E Luna"
+  ].map((name, i) => ({
+    id: `EV-${i + 1}`,
+    title: name,
+    desc: "2-Wheeler Electric Scooty — Price & booking inquiry.",
+    price: "Price Coming Soon"
+  }));
 
   const FV_ITEMS = [
-    { id: "FV-1", title: "Fresh Apple (1 kg)", desc: "Crisp orchard apples.", price: 180 },
-    { id: "FV-2", title: "Banana Robusta (1 dozen)", desc: "Naturally ripened bananas.", price: 70 },
-    { id: "FV-3", title: "Pomegranate / Anar (1 kg)", desc: "Juicy farm pomegranate.", price: 210 },
-    { id: "FV-4", title: "Tomato Hybrid (1 kg)", desc: "Daily kitchen fresh tomatoes.", price: 45 },
-    { id: "FV-5", title: "Onion Nashik (1 kg)", desc: "Dry graded onions.", price: 50 },
-    { id: "FV-6", title: "Potato (1 kg)", desc: "Farm fresh potatoes.", price: 35 },
-    { id: "FV-7", title: "Mixed Salad & Greens Combo", desc: "Cucumber, carrot, coriander & spinach.", price: 120 }
+    { id: "FV-1", title: "Fresh Apple (1 kg)", desc: "Crisp orchard apples.", price: "₹180" },
+    { id: "FV-2", title: "Banana Robusta (1 dozen)", desc: "Naturally ripened bananas.", price: "₹70" },
+    { id: "FV-3", title: "Pomegranate / Anar (1 kg)", desc: "Juicy farm pomegranate.", price: "₹210" },
+    { id: "FV-4", title: "Tomato Hybrid (1 kg)", desc: "Daily kitchen fresh tomatoes.", price: "₹45" },
+    { id: "FV-5", title: "Onion Nashik (1 kg)", desc: "Dry graded onions.", price: "₹50" },
+    { id: "FV-6", title: "Potato (1 kg)", desc: "Farm fresh potatoes.", price: "₹35" },
+    { id: "FV-7", title: "Mixed Salad & Greens Combo", desc: "Cucumber, carrot, coriander & spinach.", price: "₹120" }
   ];
 
   const FOOD_ITEMS = [
-    { slot: "Breakfast", title: "Poha / Upma + Tea Combo", desc: "Morning hot breakfast.", price: 99 },
-    { slot: "Breakfast", title: "Paneer Paratha (2 pcs) + Curd", desc: "Homestyle stuffed paratha.", price: 149 },
-    { slot: "Lunch", title: "Executive Veg Thali", desc: "Dal, paneer, 2 sabzi, rice, roti & salad.", price: 199 },
-    { slot: "Lunch", title: "Rajma Chawal Bowl", desc: "Comfort midday meal.", price: 139 },
-    { slot: "Dinner", title: "Deluxe Dinner Thali", desc: "Shahi paneer, dal makhani, butter naan & sweet.", price: 249 },
-    { slot: "Dinner", title: "Khichdi Kadhi Comfort Pack", desc: "Light evening meal.", price: 159 }
-  ].map((x, i) => ({ id: `FD-${i+1}`, slot: x.slot, title: `${x.slot}: ${x.title}`, desc: x.desc, price: x.price }));
+    { id: "FD-1", title: "Breakfast: Poha / Upma + Tea Combo", desc: "Morning hot breakfast.", price: "₹99" },
+    { id: "FD-2", title: "Breakfast: Paneer Paratha (2 pcs) + Curd", desc: "Homestyle stuffed paratha.", price: "₹149" },
+    { id: "FD-3", title: "Lunch: Executive Veg Thali", desc: "Dal, paneer, 2 sabzi, rice, roti & salad.", price: "₹199" },
+    { id: "FD-4", title: "Lunch: Rajma Chawal Bowl", desc: "Comfort midday meal.", price: "₹139" },
+    { id: "FD-5", title: "Dinner: Deluxe Dinner Thali", desc: "Shahi paneer, dal makhani, butter naan & sweet.", price: "₹249" },
+    { id: "FD-6", title: "Dinner: Khichdi Kadhi Comfort Pack", desc: "Light evening meal.", price: "₹159" }
+  ];
 
   let existingEcommerce = [];
+  let activeCat = "astrology";
   let activePayload = null;
 
   async function fetchExistingEcommerce() {
@@ -182,14 +321,22 @@
   }
 
   function sendDirectGurujiMessage() {
-    const msg = encodeURIComponent(
-      "Pranam Guruji! Customer Vipoonyam website se aaya hai (Astrology section click kiya gaya hai)."
-    );
+    const msg = encodeURIComponent("Pranam Guruji! Customer Vipoonyam website se aaya hai.");
     window.open(`https://wa.me/${GURUJI_WHATSAPP}?text=${msg}`, "_blank");
   }
 
+  function getListForCat(cat) {
+    if (cat === "cyber-cafe") return CYBER_CAFE_ITEMS;
+    if (cat === "ev-scooty") return EV_SCOOTY_21;
+    if (cat === "fv") return FV_ITEMS;
+    if (cat === "food") return FOOD_ITEMS;
+    return [];
+  }
+
   function renderCategory(cat) {
+    activeCat = cat;
     const grid = document.getElementById("catalogGrid");
+    const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
 
     if (cat === "astrology") {
       sendDirectGurujiMessage();
@@ -206,90 +353,16 @@
     }
 
     if (cat === "ecommerce") {
-      if (!existingEcommerce.length) {
-        grid.innerHTML = `<div class="card"><h3>E-Commerce Listing</h3><p class="desc">Existing E-Commerce feed loaded with no extra items added.</p></div>`;
+      const list = existingEcommerce.filter(p => !q || `${p.name || ""} ${p.desc || ""}`.toLowerCase().includes(q));
+      if (!list.length) {
+        grid.innerHTML = `<div class="card"><h3>E-Commerce Listing</h3><p class="desc">Existing E-Commerce feed loaded (no extra items added).</p></div>`;
         return;
       }
-      grid.innerHTML = existingEcommerce.map(p => `
-        <div class="card">
-          <div>
+      grid.innerHTML = list.map(p => {
+        const img = normalizeDriveUrl((p.images && p.images[0]) || FALLBACK_IMG);
+        return `
+          <div class="card">
+            <div class="img-zoom-wrap"><img src="${img}" onerror="this.src='${FALLBACK_IMG}'" class="prod-img" alt=""></div>
             <span class="sub-pill">E-COMMERCE (EXISTING)</span>
             <h3>${p.name || "Product"}</h3>
-            <p class="desc">${p.desc || ""}</p>
-          </div>
-          <div class="price">₹${p.price || 0}</div>
-        </div>`).join("");
-      return;
-    }
-
-    const list = cat === "cyber-cafe" ? CYBER_CAFE_ITEMS
-      : cat === "ev-scooty" ? EV_SCOOTY_21
-      : cat === "fv" ? FV_ITEMS
-      : FOOD_ITEMS;
-
-    grid.innerHTML = list.map((item, idx) => `
-      <div class="card">
-        <div>
-          <span class="sub-pill">${cat.toUpperCase()}</span>
-          <h3>${item.title}</h3>
-          <p class="desc">${item.desc}</p>
-        </div>
-        <div>
-          <div class="price">₹${item.price.toLocaleString("en-IN")}</div>
-          <button type="button" class="btn" data-cat="${cat}" data-idx="${idx}">SELECT / ORDER</button>
-        </div>
-      </div>`).join("");
-  }
-
-  document.getElementById("catTabs").addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
-    if (!btn) return;
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    renderCategory(btn.dataset.cat);
-  });
-
-  document.getElementById("catalogGrid").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-cat]");
-    if (!btn) return;
-    const cat = btn.dataset.cat;
-    const idx = Number(btn.dataset.idx);
-    const list = cat === "cyber-cafe" ? CYBER_CAFE_ITEMS : cat === "ev-scooty" ? EV_SCOOTY_21 : cat === "fv" ? FV_ITEMS : FOOD_ITEMS;
-    activePayload = { cat, item: list[idx] };
-    document.getElementById("modalTitle").innerText = `${list[idx].title} — ₹${list[idx].price}`;
-    document.getElementById("orderModal").style.display = "flex";
-  });
-
-  document.getElementById("orderForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const notes = document.getElementById("custNotes").value.trim();
-    const text = encodeURIComponent(
-      `Vipoonyam Order (${activePayload.cat.toUpperCase()}):\nItem: ${activePayload.item.title} (₹${activePayload.item.price})\nName: ${name}\nPhone: ${phone}\nDetails: ${notes}`
-    );
-    window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, "_blank");
-    document.getElementById("orderModal").style.display = "none";
-  });
-
-  // Starfield
-  if (typeof THREE !== "undefined") {
-    const canvas = document.getElementById("star-canvas");
-    const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 200);
-    cam.position.z = 30;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    const pos = new Float32Array(1800 * 3);
-    for (let i = 0; i < pos.length; i++) pos[i] = (Math.random() - 0.5) * 140;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const stars = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.45 }));
-    scene.add(stars);
-    (function loop() { requestAnimationFrame(loop); stars.rotation.y += 0.0007; renderer.render(scene, cam); })();
-  }
-
-  fetchExistingEcommerce().then(() => renderCategory("astrology"));
-</script>
-</body>
-</html>
+            <p class="desc">${p.desc || ""}
