@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Vipoonyam Universe Luxurious Market</title>
+  <title>VIPOONYAM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-card: rgba(9, 13, 28, 0.88);
+      --bg-card: rgba(9, 13, 28, 0.9);
       --ink-white: #f8fafc;
       --ink-silver: #d4def0;
       --cyan-plasma: #00f5ff;
@@ -28,124 +28,127 @@
       overflow-x: hidden;
     }
     #star-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(4, 7, 18, 0.9); backdrop-filter: blur(16px);
-      padding: 12px 24px; border-bottom: 1px solid rgba(168, 85, 247, 0.4);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(4, 7, 18, 0.92); backdrop-filter: blur(16px);
+      padding: 10px 16px; border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .brand-title {
-      font-family: "Orbitron", sans-serif; font-size: 20px; font-weight: 900;
+      font-family: "Orbitron", sans-serif; font-size: clamp(16px, 4.4vw, 22px); font-weight: 900;
+      letter-spacing: 1.5px;
       background: linear-gradient(90deg, #fff, #00f5ff, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
     }
-    .container { position: relative; z-index: 2; max-width: 1240px; margin: 18px auto 50px; padding: 0 16px; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 10px; overflow: hidden;
+      border: 1.5px solid var(--cyan-plasma); background: #091024;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-fallback { font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 14px; color: var(--cyan-plasma); }
+    .edit-logo-btn {
+      font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800;
+      padding: 7px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+      border: 1px solid rgba(0, 245, 255, 0.5); background: rgba(0, 245, 255, 0.14); color: #fff;
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1240px; margin: 12px auto 48px; padding: 0 12px; }
+
     .universe-first-screen {
-      position: relative; min-height: calc(100vh - 86px); border-radius: 26px;
-      margin-bottom: 24px; overflow: hidden; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 24px; cursor: grab; user-select: none;
-      background: radial-gradient(circle at 50% 48%, rgba(22, 16, 56, 0.52) 0%, rgba(3, 6, 16, 0.82) 100%);
+      position: relative; height: clamp(440px, 76vh, 700px); border-radius: 22px;
+      margin-bottom: 16px; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 16px 12px; cursor: grab; user-select: none; touch-action: pan-y;
+      background: radial-gradient(circle at 50% 50%, rgba(20, 14, 52, 0.35) 0%, rgba(2, 5, 14, 0.85) 100%);
       border: 1.5px solid rgba(0, 245, 255, 0.38);
     }
-    .universe-first-screen:active { cursor: grabbing; }
-    #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
     #planet-labels-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
     .planet-tag {
-      position: absolute; transform: translate(-50%, -140%);
-      font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800; color: #fff;
-      background: rgba(4, 9, 22, 0.82); border: 1px solid rgba(0, 245, 255, 0.45);
-      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+      position: absolute; transform: translate(-50%, -135%);
+      font-family: "Orbitron", sans-serif; font-size: clamp(7.5px, 1.9vw, 10px); font-weight: 800; color: #fff;
+      background: rgba(4, 9, 22, 0.82); border: 1px solid rgba(0, 245, 255, 0.45); padding: 2px 6px; border-radius: 999px; white-space: nowrap;
     }
-    .planet-tag.sun-tag { color: #ffd166; border-color: #ffb703; background: rgba(35, 18, 2, 0.88); font-size: 11px; }
+    .planet-tag.sun-tag { color: #ffd166; border-color: #ffb703; background: rgba(35, 18, 2, 0.9); }
+
     .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; }
     .universe-welcome-title {
-      font-family: "Orbitron", sans-serif; font-size: clamp(1.7rem, 4.1vw, 3.2rem); font-weight: 900; margin: 0 0 8px;
+      font-family: "Orbitron", sans-serif; font-size: clamp(1.1rem, 4.2vw, 2.7rem); font-weight: 900; margin: 0;
       background: linear-gradient(90deg, #fff, #00f5ff, #ffd166, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .flight-controls, .hero-actions, .hud-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .mode-btn {
-      font-family: "Orbitron", sans-serif; padding: 8px 14px; border-radius: 10px; cursor: pointer;
-      border: 1px solid rgba(0, 245, 255, 0.4); background: rgba(4, 10, 24, 0.85); color: var(--ink-silver); font-size: 11px; font-weight: 700;
+
+    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+    .one-line-row {
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; overflow-x: auto; padding: 2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.25), rgba(168, 85, 247, 0.35)); color: #fff; border-color: var(--cyan-plasma); }
+    .one-line-row::-webkit-scrollbar { display: none; }
+
+    .mode-btn {
+      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; padding: 6px 11px; border-radius: 9px; cursor: pointer;
+      border: 1px solid rgba(0, 245, 255, 0.45); background: rgba(4, 10, 24, 0.88); color: var(--ink-silver); font-size: 9.5px; font-weight: 700;
+    }
+    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.28), rgba(168, 85, 247, 0.38)); color: #fff; border-color: var(--cyan-plasma); }
     .btn-igniter {
-      font-family: "Orbitron", sans-serif; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
-      color: #02040a; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 900; font-size: 12.5px; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
+      color: #02040a; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; font-size: 10px; cursor: pointer;
     }
     .btn-afterburner {
-      font-family: "Orbitron", sans-serif; background: rgba(15, 10, 28, 0.88); color: #ffd166;
-      border: 1.5px solid #ffb703; padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; background: rgba(15, 10, 28, 0.9); color: #ffd166;
+      border: 1.5px solid #ffb703; padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 10px; cursor: pointer;
     }
     .hud-tag {
-      font-family: "Orbitron", sans-serif; font-size: 10px; color: var(--cyan-plasma);
-      background: rgba(3, 8, 18, 0.85); border: 1px solid rgba(0, 245, 255, 0.35); padding: 5px 12px; border-radius: 999px;
+      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; font-size: 9px; color: var(--cyan-plasma);
+      background: rgba(3, 8, 18, 0.88); border: 1px solid rgba(0, 245, 255, 0.35); padding: 4px 10px; border-radius: 999px;
     }
+
     .search-input {
-      width: 100%; padding: 13px 18px; border-radius: 14px; margin-bottom: 14px;
-      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.92); color: #fff; font-size: 15px;
+      width: 100%; padding: 12px 16px; border-radius: 12px; margin-bottom: 12px;
+      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.94); color: #fff; font-size: 14px;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 6px; }
     .tab {
-      padding: 10px 18px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13px;
-      background: rgba(11, 18, 32, 0.9); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.3);
+      flex-shrink: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+      background: rgba(11, 18, 32, 0.92); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.3);
     }
     .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
     .card {
-      background: var(--bg-card); border-radius: 18px; padding: 16px;
+      background: var(--bg-card); border-radius: 16px; padding: 14px;
       border: 1px solid rgba(168, 85, 247, 0.35); display: flex; flex-direction: column; justify-content: space-between;
     }
-    .img-zoom-wrap {
-      position: relative; width: 100%; height: 195px; border-radius: 12px; overflow: hidden;
-      background: #fff; margin-bottom: 10px; cursor: zoom-in;
-    }
+    .img-zoom-wrap { position: relative; width: 100%; height: 185px; border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 10px; cursor: zoom-in; }
     .prod-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .zoom-hint {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.88);
-      color: var(--cyan-plasma); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    }
-    .sub-pill {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
-      background: rgba(0, 245, 255, 0.14); color: var(--cyan-plasma); margin-bottom: 6px;
-    }
-    .card h3 { margin: 4px 0 6px; font-size: 16px; }
+    .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.88); color: var(--cyan-plasma); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .sub-pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(0, 245, 255, 0.14); color: var(--cyan-plasma); margin-bottom: 6px; }
+    .card h3 { margin: 4px 0 6px; font-size: 15.5px; }
     .desc { font-size: 13px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.45; }
-    .price { font-family: "Orbitron", sans-serif; font-size: 17px; font-weight: 800; color: var(--emerald-lock); margin-bottom: 12px; }
-    .btn {
-      font-family: "Orbitron", sans-serif; width: 100%; padding: 11px; border: none; border-radius: 10px;
-      font-weight: 800; font-size: 12px; cursor: pointer;
-      background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711;
-    }
+    .price { font-family: "Orbitron", sans-serif; font-size: 16.5px; font-weight: 800; color: var(--emerald-lock); margin-bottom: 10px; }
+    .btn { font-family: "Orbitron", sans-serif; width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 800; font-size: 11.5px; cursor: pointer; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; }
     .btn-wa { background: var(--whatsapp-green); color: #03150a; }
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.9);
-      align-items: center; justify-content: center; padding: 16px; z-index: 120;
-    }
-    .amazon-modal-box {
-      background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 20px;
-      padding: 22px; width: 100%; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position: relative;
-    }
-    @media (max-width: 780px) { .amazon-modal-box { grid-template-columns: 1fr; } }
-    .az-stage { position: relative; background: #fff; border-radius: 14px; height: 320px; overflow: hidden; cursor: crosshair; }
-    .az-stage img { width: 100%; height: 100%; object-fit: contain; }
-    .az-lens { position: absolute; width: 105px; height: 105px; border: 2px solid #00f5ff; background: rgba(0,245,255,0.18); display: none; pointer-events: none; }
-    .az-zoom-result { display: none; width: 100%; height: 260px; border-radius: 14px; border: 2px solid var(--cyan-plasma); background-color: #fff; background-repeat: no-repeat; margin-bottom: 10px; }
-    .az-close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid var(--cyan-plasma); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 800; }
-    .modal-box { background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px; padding: 22px; width: 100%; max-width: 440px; }
-    .modal-box input, .modal-box textarea {
-      width: 100%; padding: 10px; margin: 6px 0 10px; border-radius: 10px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(0,245,255,0.35); color: #fff;
-    }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.92); align-items: center; justify-content: center; padding: 14px; z-index: 120; }
+    .modal-box { background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px; padding: 20px; width: 100%; max-width: 440px; }
+    .modal-box input, .modal-box textarea { width: 100%; padding: 10px; margin: 6px 0 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(0,245,255,0.35); color: #fff; }
   </style>
 </head>
 <body>
 <canvas id="star-canvas"></canvas>
 
 <header>
-  <span class="brand-title">VIPOONYAM UNIVERSE LUXURIOUS MARKET</span>
-  <span style="font-size:12px; color:var(--ink-silver);">Astrology • Cyber Cafe • E-Commerce • EV Scooty • F&amp;V • Food Order</span>
+  <span class="brand-title">VIPOONYAM</span>
+  <div class="header-right">
+    <div class="logo-box" id="headerLogoBox">
+      <span class="logo-fallback" id="headerLogoFallback">V</span>
+      <img id="headerLogoImg" src="" alt="Logo" style="display:none;">
+    </div>
+    <button type="button" class="edit-logo-btn" onclick="openLogoModal()">EDIT LOGO</button>
+    <input type="file" id="logoFileInput" accept="image/*" style="display:none;">
+  </div>
 </header>
 
 <div class="container">
@@ -155,59 +158,47 @@
 
     <div class="universe-top-overlay">
       <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe Luxurious Market</h1>
-      <p style="color:var(--ink-silver); margin:0;">Drag Solar System 360° • 2,200+ Stars • 6 Divisions</p>
     </div>
 
     <div class="universe-bottom-overlay">
-      <div class="flight-controls">
+      <div class="one-line-row">
         <button type="button" class="mode-btn active" onclick="setFlightMode('LIVE-ORBIT', this)">LIVE ORBIT</button>
-        <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL UNIVERSE 1X</button>
-        <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">GALAXY TOP VIEW</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL 1X</button>
+        <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">TOP VIEW</button>
       </div>
-      <div class="hero-actions">
-        <button type="button" class="btn-igniter" onclick="document.getElementById('store-section').scrollIntoView({behavior:'smooth'})">EXPLORE CATEGORIES &#8595;</button>
-        <button type="button" class="btn-afterburner" onclick="sonicBoost = 1.0">&#9728; SOLAR FLARE PULSE</button>
+      <div class="one-line-row">
+        <button type="button" class="btn-igniter" onclick="document.getElementById('store-section').scrollIntoView({behavior:'smooth'})">EXPLORE CATEGORIES ↓</button>
+        <button type="button" class="btn-afterburner" onclick="sonicBoost = 1.0">☀ FLARE PULSE</button>
       </div>
-      <div class="hud-strip">
-        <span class="hud-tag">SUN + 9 PLANETS ORBITING</span>
-        <span class="hud-tag" id="hudVelocity">LIVE ORBIT: 1.0X</span>
+      <div class="one-line-row">
+        <span class="hud-tag">SUN + 9 PLANETS</span>
+        <span class="hud-tag" id="hudVelocity">ORBIT: 1.0X</span>
       </div>
     </div>
   </section>
 
   <div id="store-section">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search Chopper, Towel, EV Scooty models, Cyber Cafe, F&V, Food Order..." oninput="renderCategory(activeCat)">
-
+    <input type="text" id="searchInput" class="search-input" placeholder="Search Chopper, Towel, EV Scooty, Cyber Cafe, Fruits & Vegetables, Food Order..." oninput="renderCategory(activeCat)">
     <div class="tabs" id="catTabs">
-      <button type="button" class="tab" data-cat="astrology">1. Astrology (Guruji Direct)</button>
+      <button type="button" class="tab" data-cat="astrology">1. Astrology</button>
       <button type="button" class="tab" data-cat="cyber-cafe">2. Cyber Cafe</button>
-      <button type="button" class="tab active" data-cat="ecommerce">3. E-Commerce (Chopper &amp; Towel)</button>
-      <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21 Models)</button>
-      <button type="button" class="tab" data-cat="fv">5. F&amp;V Fruits &amp; Vegetable</button>
-      <button type="button" class="tab" data-cat="food">6. Food Order (Breakfast, Lunch &amp; Dinner)</button>
+      <button type="button" class="tab active" data-cat="ecommerce">3. E-Commerce</button>
+      <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21)</button>
+      <button type="button" class="tab" data-cat="fv">5. Fruits &amp; Vegetables</button>
+      <button type="button" class="tab" data-cat="food">6. Food Order</button>
     </div>
-
     <div class="grid" id="catalogGrid"></div>
   </div>
 </div>
 
-<!-- Amazon Zoom Modal -->
-<div class="modal" id="amazonZoomModal">
-  <div class="amazon-modal-box">
-    <button type="button" class="az-close" onclick="closeAmazonModal()">✕ Close</button>
-    <div>
-      <div class="az-stage" id="azStage">
-        <img id="azMainImg" src="" alt="Zoom">
-        <div class="az-lens" id="azLens"></div>
-      </div>
-    </div>
-    <div>
-      <div class="az-zoom-result" id="azZoomResult"></div>
-      <h2 id="azTitle" style="margin:6px 0;"></h2>
-      <p id="azDesc" style="color:var(--ink-silver);"></p>
-      <div class="price" id="azPrice"></div>
-      <button type="button" class="btn btn-wa" id="azOrderBtn">INQUIRE / ORDER ON WHATSAPP</button>
-    </div>
+<!-- Logo Edit Modal -->
+<div class="modal" id="logoModal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 8px;">Edit Logo</h3>
+    <input type="url" id="logoUrlInput" placeholder="Paste Logo URL or Google Drive link">
+    <button type="button" class="btn" style="margin-bottom:8px;" onclick="document.getElementById('logoFileInput').click()">UPLOAD IMAGE FROM PHONE</button>
+    <button type="button" class="btn btn-wa" onclick="saveLogoUrl()">SAVE LOGO</button>
+    <button type="button" class="btn" style="margin-top:8px; background:#334155; color:#fff;" onclick="document.getElementById('logoModal').style.display='none'">CLOSE</button>
   </div>
 </div>
 
@@ -231,23 +222,22 @@
   const STORE_WHATSAPP  = "919999125294";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%25' height='100%25' fill='%230b1324'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2300f5ff' font-family='sans-serif' font-weight='700' font-size='16'>Vipoonyam</text></svg>";
 
-  // Default / fallback E-Commerce listings (Chopper & Microfiber Towel)
-  const DEFAULT_ECOMMERCE = [
-    {
-      id: "VP-CHP-01",
-      name: "Manual Push & Hand-Pull Vegetable Chopper",
-      desc: "Fast kitchen prep chopper with stainless steel blades for onions, veggies & herbs.",
-      price: "₹349",
-      images: [FALLBACK_IMG]
-    },
-    {
-      id: "VP-TWL-01",
-      name: "Dual-Sided Microfiber Towel",
-      desc: "High-absorbency lint-free dual-sided microfiber towel for home, kitchen & care.",
-      price: "₹249",
-      images: [FALLBACK_IMG]
-    }
-  ];
+  const CAT_LABELS = {
+    "astrology": "ASTROLOGY",
+    "cyber-cafe": "CYBER CAFE",
+    "ecommerce": "E-COMMERCE",
+    "ev-scooty": "EV SCOOTY",
+    "fv": "FRUITS & VEGETABLES",
+    "food": "FOOD ORDER"
+  };
+
+  function formatPrice(val) {
+    if (val === undefined || val === null || String(val).trim() === "") return "Price Coming Soon";
+    if (typeof val === "number") return `₹${val.toLocaleString("en-IN")}`;
+    const s = String(val).trim();
+    if (/^\d+(\.\d+)?$/.test(s)) return `₹${Number(s).toLocaleString("en-IN")}`;
+    return s;
+  }
 
   function normalizeDriveUrl(url) {
     if (!url || typeof url !== "string") return FALLBACK_IMG;
@@ -257,331 +247,98 @@
     return (id && url.includes("drive.google.com")) ? `https://lh3.googleusercontent.com/d/${id}=w1200` : url;
   }
 
-  const CYBER_CAFE_ITEMS = [
-    { id: "CYB-WEB", title: "Website Bnaye", desc: "Business, portfolio & landing page website development.", price: "₹4,999" },
-    { id: "CYB-APP", title: "Application Bnaye", desc: "Android / Web application design & setup.", price: "₹14,999" },
-    { id: "CYB-GST", title: "GST Bnaye", desc: "New GST registration documentation & filing support.", price: "₹999" },
-    { id: "CYB-GSTR", title: "GST Return File Karwaye", desc: "Monthly / quarterly GST return filing assistance.", price: "₹699" },
-    { id: "CYB-UDYAM", title: "Udyam Banwaye", desc: "MSME / Udyam registration certificate.", price: "₹499" }
-  ];
+  function applyLogo(src) {
+    const img = document.getElementById("headerLogoImg");
+    const fb = document.getElementById("headerLogoFallback");
+    if (src) {
+      img.src = normalizeDriveUrl(src);
+      img.style.display = "block";
+      fb.style.display = "none";
+      localStorage.setItem("vipoonyam_logo", src);
+    }
+  }
+  function openLogoModal() {
+    document.getElementById("logoUrlInput").value = localStorage.getItem("vipoonyam_logo") || "";
+    document.getElementById("logoModal").style.display = "flex";
+  }
+  function saveLogoUrl() {
+    const val = document.getElementById("logoUrlInput").value.trim();
+    if (val) applyLogo(val);
+    document.getElementById("logoModal").style.display = "none";
+  }
+  document.getElementById("logoFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { applyLogo(reader.result); document.getElementById("logoModal").style.display = "none"; };
+    reader.readAsDataURL(file);
+  });
 
-  const EV_SCOOTY_21 = [
-    "Ola S1 X", "Ola S1 Z", "Ola S1 Pro",
-    "TVS iQube", "TVS iQube S", "TVS iQube ST", "TVS Orbiter",
-    "Ather Rizta", "Ather 450X", "Ather 450S", "Ather 450 Apex",
-    "Bajaj Chetak", "Bajaj Chetak C25",
-    "Hero Vida V2", "Hero Vida VX2",
-    "Honda Activa e", "Honda QC1",
-    "Ampere Magnus EX", "Ampere Nexus",
-    "River Indie", "Kinetic Green E Luna"
-  ].map((name, i) => ({
-    id: `EV-${i + 1}`,
-    title: name,
-    desc: "2-Wheeler Electric Scooty — Price & booking inquiry.",
-    price: "Price Coming Soon"
-  }));
+  const CATALOG = {
+    "astrology": [
+      { id: "AST-1", title: "Astrology Consultation", desc: "Direct alert to Guruji that a customer arrived from the Vipoonyam website.", price: "Price Coming Soon" }
+    ],
+    "cyber-cafe": [
+      { id: "CYB-WEB", title: "Website Development", desc: "Custom business, portfolio, and landing page website design.", price: "₹4,999" },
+      { id: "CYB-APP", title: "Application Development", desc: "Android and web application development and setup.", price: "₹14,999" },
+      { id: "CYB-GST", title: "New GST Registration", desc: "Complete GST registration documentation and application support.", price: "₹999" },
+      { id: "CYB-GSTR", title: "GST Return Filing", desc: "Monthly and quarterly GST return filing assistance.", price: "₹699" },
+      { id: "CYB-UDYAM", title: "Udyam (MSME) Registration", desc: "Official MSME / Udyam registration certificate assistance.", price: "₹499" }
+    ],
+    "ecommerce": [
+      { id: "VP-CHP-01", title: "Manual Push & Hand-Pull Vegetable Chopper", desc: "Fast kitchen prep chopper with stainless steel blades.", price: "₹349", images: [FALLBACK_IMG] },
+      { id: "VP-TWL-01", title: "Dual-Sided Microfiber Towel", desc: "High-absorbency lint-free dual-sided microfiber towel.", price: "₹249", images: [FALLBACK_IMG] }
+    ],
+    "ev-scooty": [
+      "Ola S1 X", "Ola S1 Z", "Ola S1 Pro", "TVS iQube", "TVS iQube S", "TVS iQube ST", "TVS Orbiter",
+      "Ather Rizta", "Ather 450X", "Ather 450S", "Ather 450 Apex", "Bajaj Chetak", "Bajaj Chetak C25",
+      "Hero Vida V2", "Hero Vida VX2", "Honda Activa e", "Honda QC1", "Ampere Magnus EX", "Ampere Nexus",
+      "River Indie", "Kinetic Green E Luna"
+    ].map((name, i) => ({ id: `EV-${i + 1}`, title: name, desc: "2-Wheeler Electric Scooty — Price & booking inquiry.", price: "Price Coming Soon" })),
+    "fv": [
+      { id: "FV-1", title: "Fresh Apple (1 kg)", desc: "Crisp orchard apples.", price: "₹180" },
+      { id: "FV-2", title: "Banana Robusta (1 dozen)", desc: "Naturally ripened bananas.", price: "₹70" },
+      { id: "FV-3", title: "Pomegranate (1 kg)", desc: "Juicy farm pomegranate.", price: "₹210" },
+      { id: "FV-4", title: "Tomato Hybrid (1 kg)", desc: "Daily kitchen fresh tomatoes.", price: "₹45" },
+      { id: "FV-5", title: "Onion Nashik (1 kg)", desc: "Dry graded onions.", price: "₹50" },
+      { id: "FV-6", title: "Potato (1 kg)", desc: "Farm fresh potatoes.", price: "₹35" },
+      { id: "FV-7", title: "Mixed Salad & Greens Combo", desc: "Cucumber, carrot, coriander & spinach.", price: "₹120" }
+    ],
+    "food": [
+      { id: "FD-1", title: "Breakfast: Poha / Upma + Tea Combo", desc: "Morning hot breakfast.", price: "₹99" },
+      { id: "FD-2", title: "Breakfast: Paneer Paratha (2 pcs) + Curd", desc: "Homestyle stuffed paratha.", price: "₹149" },
+      { id: "FD-3", title: "Lunch: Executive Veg Thali", desc: "Dal, paneer, 2 sabzi, rice, roti & salad.", price: "₹199" },
+      { id: "FD-4", title: "Lunch: Rajma Chawal Bowl", desc: "Comfort midday meal.", price: "₹139" },
+      { id: "FD-5", title: "Dinner: Deluxe Dinner Thali", desc: "Shahi paneer, dal makhani, butter naan & sweet.", price: "₹249" },
+      { id: "FD-6", title: "Dinner: Khichdi Kadhi Comfort Pack", desc: "Light evening meal.", price: "₹159" }
+    ]
+  };
 
-  const FV_ITEMS = [
-    { id: "FV-1", title: "Fresh Apple (1 kg)", desc: "Crisp orchard apples.", price: "₹180" },
-    { id: "FV-2", title: "Banana Robusta (1 dozen)", desc: "Naturally ripened bananas.", price: "₹70" },
-    { id: "FV-3", title: "Pomegranate / Anar (1 kg)", desc: "Juicy farm pomegranate.", price: "₹210" },
-    { id: "FV-4", title: "Tomato Hybrid (1 kg)", desc: "Daily kitchen fresh tomatoes.", price: "₹45" },
-    { id: "FV-5", title: "Onion Nashik (1 kg)", desc: "Dry graded onions.", price: "₹50" },
-    { id: "FV-6", title: "Potato (1 kg)", desc: "Farm fresh potatoes.", price: "₹35" },
-    { id: "FV-7", title: "Mixed Salad & Greens Combo", desc: "Cucumber, carrot, coriander & spinach.", price: "₹120" }
-  ];
+  function normalizeCategoryKey(raw) {
+    const k = String(raw || "").toLowerCase().trim();
+    if (k.includes("astro")) return "astrology";
+    if (k.includes("cyber")) return "cyber-cafe";
+    if (k.includes("ev") || k.includes("scooty")) return "ev-scooty";
+    if (k.includes("fv") || k.includes("fruit") || k.includes("veg")) return "fv";
+    if (k.includes("food") || k.includes("break") || k.includes("lunch") || k.includes("dinner")) return "food";
+    return "ecommerce";
+  }
 
-  const FOOD_ITEMS = [
-    { id: "FD-1", title: "Breakfast: Poha / Upma + Tea Combo", desc: "Morning hot breakfast.", price: "₹99" },
-    { id: "FD-2", title: "Breakfast: Paneer Paratha (2 pcs) + Curd", desc: "Homestyle stuffed paratha.", price: "₹149" },
-    { id: "FD-3", title: "Lunch: Executive Veg Thali", desc: "Dal, paneer, 2 sabzi, rice, roti & salad.", price: "₹199" },
-    { id: "FD-4", title: "Lunch: Rajma Chawal Bowl", desc: "Comfort midday meal.", price: "₹139" },
-    { id: "FD-5", title: "Dinner: Deluxe Dinner Thali", desc: "Shahi paneer, dal makhani, butter naan & sweet.", price: "₹249" },
-    { id: "FD-6", title: "Dinner: Khichdi Kadhi Comfort Pack", desc: "Light evening meal.", price: "₹159" }
-  ];
-
-  let existingEcommerce = [...DEFAULT_ECOMMERCE];
+  let sheetLoaded = false;
   let activeCat = "ecommerce";
   let activePayload = null;
 
-  async function fetchExistingEcommerce() {
+  async function syncPricesFromGoogleSheet() {
     try {
       const res = await fetch(SCRIPT_URL);
       const data = await res.json();
       const rows = Array.isArray(data) ? data : (data.products || []);
-      if (rows.length) {
-        existingEcommerce = rows.map((p, idx) => ({
-          id: p.id || `SHEET-${idx + 1}`,
-          name: p.name || "Product",
-          desc: p.desc || "",
-          price: typeof p.price === "number" ? `₹${p.price}` : (p.price || "₹0"),
-          images: (p.images && p.images.length) ? p.images.map(normalizeDriveUrl) : [FALLBACK_IMG]
-        }));
-      }
-    } catch (e) {
-      existingEcommerce = [...DEFAULT_ECOMMERCE];
-    }
-  }
+      if (!rows.length) return;
 
-  function sendDirectGurujiMessage() {
-    const msg = encodeURIComponent("Pranam Guruji! Customer Vipoonyam website se aaya hai.");
-    window.open(`https://wa.me/${GURUJI_WHATSAPP}?text=${msg}`, "_blank");
-  }
+      const byId = new Map();
+      const byCatTitle = new Map();
+      const sheetByCat = { "astrology": [], "cyber-cafe": [], "ecommerce": [], "ev-scooty": [], "fv": [], "food": [] };
 
-  function getListForCat(cat) {
-    if (cat === "cyber-cafe") return CYBER_CAFE_ITEMS;
-    if (cat === "ev-scooty") return EV_SCOOTY_21;
-    if (cat === "fv") return FV_ITEMS;
-    if (cat === "food") return FOOD_ITEMS;
-    return [];
-  }
-
-  function renderCategory(cat) {
-    activeCat = cat;
-    const grid = document.getElementById("catalogGrid");
-    const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-
-    if (cat === "astrology") {
-      sendDirectGurujiMessage();
-      grid.innerHTML = `
-        <div class="card">
-          <div>
-            <span class="sub-pill">ASTROLOGY • DIRECT ALERT</span>
-            <h3>Guruji ko Message Bheja Gaya</h3>
-            <p class="desc">Click karte hi Guruji ke WhatsApp par message open ho gaya hai ki <b>Customer Vipoonyam website se aaya hai</b>.</p>
-          </div>
-          <button type="button" class="btn btn-wa" onclick="sendDirectGurujiMessage()">DUBARA GURUJI KO MSG BHEJEIN</button>
-        </div>`;
-      return;
-    }
-
-    if (cat === "ecommerce") {
-      const list = existingEcommerce.filter(p => !q || `${p.name || ""} ${p.desc || ""}`.toLowerCase().includes(q));
-      grid.innerHTML = list.map((p, idx) => {
-        const img = normalizeDriveUrl((p.images && p.images[0]) || FALLBACK_IMG);
-        return `
-          <div class="card">
-            <div>
-              <div class="img-zoom-wrap" data-ec-idx="${idx}"><img src="${img}" onerror="this.src='${FALLBACK_IMG}'" class="prod-img" alt=""><span class="zoom-hint">Click to Zoom</span></div>
-              <span class="sub-pill">E-COMMERCE</span>
-              <h3>${p.name}</h3>
-              <p class="desc">${p.desc}</p>
-            </div>
-            <div>
-              <div class="price">${p.price}</div>
-              <button type="button" class="btn" data-ec-order="${idx}">ORDER NOW</button>
-            </div>
-          </div>`;
-      }).join("");
-      return;
-    }
-
-    const list = getListForCat(cat).filter(x => !q || `${x.title} ${x.desc}`.toLowerCase().includes(q));
-    grid.innerHTML = list.map((item, idx) => `
-      <div class="card">
-        <div>
-          <span class="sub-pill">${cat.toUpperCase()}</span>
-          <h3>${item.title}</h3>
-          <p class="desc">${item.desc}</p>
-        </div>
-        <div>
-          <div class="price">${item.price}</div>
-          <button type="button" class="btn" data-cat="${cat}" data-idx="${idx}">SELECT / ZOOM</button>
-        </div>
-      </div>`).join("");
-  }
-
-  document.getElementById("catTabs").addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
-    if (!btn) return;
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    renderCategory(btn.dataset.cat);
-  });
-
-  document.getElementById("catalogGrid").addEventListener("click", (e) => {
-    const ecZoom = e.target.closest("[data-ec-idx]");
-    const ecOrder = e.target.closest("[data-ec-order]");
-    if (ecZoom || ecOrder) {
-      const idx = Number((ecZoom || ecOrder).dataset.ecIdx ?? (ecZoom || ecOrder).dataset.ecOrder);
-      const p = existingEcommerce[idx];
-      if (!p) return;
-      const item = { title: p.name, desc: p.desc, price: p.price, img: (p.images && p.images[0]) || FALLBACK_IMG };
-      activePayload = { cat: "ecommerce", item };
-      if (ecZoom) {
-        openZoomForItem(item);
-      } else {
-        document.getElementById("modalTitle").innerText = `${item.title} — ${item.price}`;
-        document.getElementById("orderModal").style.display = "flex";
-      }
-      return;
-    }
-
-    const btn = e.target.closest("button[data-cat]");
-    if (!btn) return;
-    const cat = btn.dataset.cat;
-    const item = getListForCat(cat)[Number(btn.dataset.idx)];
-    activePayload = { cat, item };
-    openZoomForItem({ ...item, img: FALLBACK_IMG });
-  });
-
-  function openZoomForItem(item) {
-    document.getElementById("azMainImg").src = item.img || FALLBACK_IMG;
-    document.getElementById("azTitle").innerText = item.title;
-    document.getElementById("azDesc").innerText = item.desc;
-    document.getElementById("azPrice").innerText = item.price;
-    document.getElementById("azOrderBtn").onclick = () => {
-      closeAmazonModal();
-      document.getElementById("modalTitle").innerText = `${item.title} — ${item.price}`;
-      document.getElementById("orderModal").style.display = "flex";
-    };
-    document.getElementById("amazonZoomModal").style.display = "flex";
-  }
-
-  function closeAmazonModal() {
-    document.getElementById("amazonZoomModal").style.display = "none";
-    document.getElementById("azZoomResult").style.display = "none";
-    document.getElementById("azLens").style.display = "none";
-  }
-
-  const azStage = document.getElementById("azStage");
-  const azLens = document.getElementById("azLens");
-  const azZoomResult = document.getElementById("azZoomResult");
-  const azMainImg = document.getElementById("azMainImg");
-  azStage.addEventListener("mousemove", (e) => {
-    const r = azStage.getBoundingClientRect();
-    const lx = Math.max(0, Math.min(r.width - 105, e.clientX - r.left - 52));
-    const ly = Math.max(0, Math.min(r.height - 105, e.clientY - r.top - 52));
-    azLens.style.left = `${lx}px`; azLens.style.top = `${ly}px`; azLens.style.display = "block";
-    azZoomResult.style.display = "block";
-    azZoomResult.style.backgroundImage = `url('${azMainImg.src}')`;
-    azZoomResult.style.backgroundSize = `${r.width * 2.2}px ${r.height * 2.2}px`;
-    azZoomResult.style.backgroundPosition = `-${lx * 2.2}px -${ly * 2.2}px`;
-  });
-  azStage.addEventListener("mouseleave", () => { azLens.style.display = "none"; azZoomResult.style.display = "none"; });
-
-  document.getElementById("orderForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const notes = document.getElementById("custNotes").value.trim();
-    const text = encodeURIComponent(`Vipoonyam (${activePayload.cat.toUpperCase()}):\nItem: ${activePayload.item.title} (${activePayload.item.price})\nName: ${name}\nPhone: ${phone}\nDetails: ${notes}`);
-    window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, "_blank");
-    document.getElementById("orderModal").style.display = "none";
-  });
-
-  let flightMode = "LIVE-ORBIT", sonicBoost = 0;
-  function setFlightMode(m, btn) {
-    flightMode = m;
-    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    sonicBoost = 1.0;
-  }
-
-  function initUniverse() {
-    if (typeof THREE === "undefined") return;
-    const sCanvas = document.getElementById("star-canvas");
-    const sScene = new THREE.Scene();
-    const sCam = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 200);
-    sCam.position.z = 30;
-    const sRen = new THREE.WebGLRenderer({ canvas: sCanvas, alpha: true });
-    sRen.setSize(window.innerWidth, window.innerHeight);
-    const sPos = new Float32Array(2200 * 3);
-    for (let i = 0; i < sPos.length; i++) sPos[i] = (Math.random() - 0.5) * 140;
-    const sGeo = new THREE.BufferGeometry();
-    sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
-    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.45 }));
-    sScene.add(stars);
-
-    const stage = document.getElementById("heroReactorStage");
-    const hCanvas = document.getElementById("hero-reactor-canvas");
-    const labelsLayer = document.getElementById("planet-labels-layer");
-    const hScene = new THREE.Scene();
-    const hCam = new THREE.PerspectiveCamera(46, stage.clientWidth / stage.clientHeight, 0.1, 100);
-    hCam.position.set(0, 5.4, 12.2);
-    const hRen = new THREE.WebGLRenderer({ canvas: hCanvas, antialias: true, alpha: true });
-    hRen.setSize(stage.clientWidth, stage.clientHeight);
-
-    const group = new THREE.Group();
-    group.rotation.x = 0.25;
-    hScene.add(group);
-
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.84, 28, 28), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
-    group.add(sun);
-    hScene.add(new THREE.PointLight(0xfff3d1, 2.5, 35), new THREE.AmbientLight(0x475569, 0.85));
-
-    const sunLbl = document.createElement("div");
-    sunLbl.className = "planet-tag sun-tag";
-    sunLbl.textContent = "☀ SUN";
-    labelsLayer.appendChild(sunLbl);
-
-    const specs = [
-      ["Mercury", 1.32, 0.12, 2.35, 0xb0b0b0], ["Venus", 1.75, 0.16, 1.85, 0xf59e0b],
-      ["Earth", 2.24, 0.20, 1.50, 0x2563eb],   ["Mars", 2.74, 0.14, 1.22, 0xef4444],
-      ["Jupiter", 3.48, 0.36, 0.85, 0xd97706], ["Saturn", 4.30, 0.30, 0.65, 0xfacc15],
-      ["Uranus", 5.02, 0.23, 0.48, 0x38bdf8],  ["Neptune", 5.66, 0.22, 0.36, 0x4f46e5],
-      ["Pluto", 6.22, 0.10, 0.27, 0xcbd5e1]
-    ];
-    const planets = specs.map(([name, dist, rad, spd, col], i) => {
-      const ring = new THREE.Mesh(new THREE.RingGeometry(dist - 0.015, dist + 0.015, 80), new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.4 }));
-      ring.rotation.x = Math.PI / 2;
-      group.add(ring);
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(rad, 20, 20), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.22 }));
-      group.add(mesh);
-      const lbl = document.createElement("div");
-      lbl.className = "planet-tag";
-      lbl.textContent = name;
-      labelsLayer.appendChild(lbl);
-      return { mesh, lbl, dist, spd, angle: i * 0.7 };
-    });
-
-    let drag = false, px = 0, py = 0;
-    stage.addEventListener("mousedown", e => { drag = true; px = e.clientX; py = e.clientY; });
-    window.addEventListener("mousemove", e => {
-      if (!drag) return;
-      group.rotation.y += (e.clientX - px) * 0.012;
-      group.rotation.x += (e.clientY - py) * 0.01;
-      px = e.clientX; py = e.clientY;
-    });
-    window.addEventListener("mouseup", () => drag = false);
-
-    const clock = new THREE.Clock(), v = new THREE.Vector3();
-    function loop() {
-      requestAnimationFrame(loop);
-      const dt = Math.min(clock.getDelta(), 0.05);
-      sonicBoost = Math.max(0, sonicBoost - dt * 0.65);
-      const sf = (flightMode === "REAL-TIME" ? 0.04 : 1.0) + sonicBoost * 5.0;
-      stars.rotation.y += 0.0007;
-      sRen.render(sScene, sCam);
-
-      const w = stage.clientWidth, h = stage.clientHeight;
-      sun.getWorldPosition(v); v.project(hCam);
-      sunLbl.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
-      sunLbl.style.top = `${(-v.y * 0.5 + 0.5) * h - 18}px`;
-
-      planets.forEach(p => {
-        p.angle += 0.011 * p.spd * sf;
-        p.mesh.position.set(Math.cos(p.angle) * p.dist, 0, Math.sin(p.angle) * p.dist);
-        p.mesh.rotation.y += 0.02;
-        p.mesh.getWorldPosition(v); v.project(hCam);
-        p.lbl.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
-        p.lbl.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
-      });
-      if (!drag) {
-        group.rotation.x += ((flightMode === "TOP-VIEW" ? 1.18 : 0.25) - group.rotation.x) * 0.06;
-        group.rotation.y += 0.002;
-      }
-      document.getElementById("hudVelocity").textContent = `LIVE ORBIT: ${sf.toFixed(1)}X`;
-      hRen.render(hScene, hCam);
-    }
-    loop();
-  }
-
-  window.onload = () => {
-    initUniverse();
-    renderCategory("ecommerce");
-    fetchExistingEcommerce().then(() => renderCategory(activeCat));
-  };
-</script>
-</body>
-</html>
+      rows.forEach((r) => {
+        const cat = normalizeCategoryKey(r.categoryKey || r.category || r.type);
+        const id = String(r.id || r.productId
