@@ -1,470 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vipoonyam | All-in-One Online Marketplace</title>
-  <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, home & kitchen essentials, fresh fruits & vegetables, value combos, and business registration services at Vipoonyam.">
-  <meta name="theme-color" content="#060918">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
-  <link rel="apple-touch-icon" href="icon-192.png?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vipoonyam</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png?v=5">
   <style>
-    :root {
-      --bg-card: rgba(9, 13, 28, 0.88);
-      --ink-white: #f8fafc;
-      --ink-silver: #d4def0;
-      --ink-muted: #7f93b8;
-      --cyan-plasma: #00f5ff;
-      --blue-ion: #38bdf8;
-      --quantum-violet: #a855f7;
-      --solar-flare: #ff5500;
-      --emerald-lock: #00ffa3;
-      --whatsapp-green: #25D366;
-      --danger: #ef4444;
-      --cosmic-energy: 1;
-    }
-    *, *::before, *::after { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 75% 18%, #1a0d42 0%, #060918 48%, #010205 100%);
-      color: var(--ink-white);
-      overflow-x: hidden;
-      min-height: 100vh;
-      perspective: 1400px;
-    }
-    .cosmic-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .cosmic-canvas { width: 100%; height: 100%; display: block; opacity: calc(0.75 * var(--cosmic-energy)); }
-    .cosmic-aura {
-      position: absolute; inset: -20%;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(0, 245, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(0, 255, 163, 0.12), transparent 48%);
-      filter: blur(28px);
-      animation: cosmicDrift5D 18s ease-in-out infinite alternate;
-    }
-    @keyframes cosmicDrift5D {
-      0% { transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg); }
-      50% { transform: translate3d(2%, -1%, 40px) scale(1.06) rotate(2deg); }
-      100% { transform: translate3d(-1%, 3%, -20px) scale(1.03) rotate(-2deg); }
-    }
-    header, nav.amazon-subnav, .container, footer { position: relative; z-index: 2; }
-    .overlay, .modal, .lightbox, .toast { position: fixed; }
-    header {
-      background: rgba(4, 7, 18, 0.94); backdrop-filter: blur(18px); padding: 10px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(168, 85, 247, 0.45);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
-    .logo-badge {
-      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(0, 245, 255, 0.18), rgba(168, 85, 247, 0.25));
-      border: 1.5px solid rgba(0, 245, 255, 0.65); overflow: hidden; flex-shrink: 0;
-    }
-    .logo-badge img, .logo-badge video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .logo-badge svg { width: 34px; height: 34px; }
-    .brand-title {
-      font-family: "Orbitron", sans-serif; font-size: 21px; font-weight: 900; letter-spacing: 2px;
-      background: linear-gradient(90deg, #ffffff 0%, #00f5ff 50%, #c084fc 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.05;
-    }
-    .brand-sub { font-family: "Orbitron", sans-serif; font-size: 8.5px; font-weight: 700; color: var(--cyan-plasma); letter-spacing: 1.4px; text-transform: uppercase; margin-top: 3px; }
-    .header-search { flex: 1; min-width: 240px; max-width: 480px; display: flex; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(0, 245, 255, 0.45); background: #fff; }
-    .header-search select { border: none; background: #e2e8f0; color: #0f172a; font-size: 12px; font-weight: 700; padding: 0 10px; outline: none; }
-    .header-search input { flex: 1; border: none; padding: 10px 12px; font-size: 13.5px; color: #0f172a; outline: none; }
-    .header-search button { border: none; background: linear-gradient(135deg, var(--solar-flare), #ff8800); color: #fff; font-weight: 900; padding: 0 16px; cursor: pointer; }
-    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .header-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: rgba(9, 14, 32, 0.95); color: #fff;
-      border: 1.5px solid var(--cyan-plasma); border-radius: 11px; padding: 8px 11px;
-      font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 9.8px; cursor: pointer; text-decoration: none;
-    }
-    .header-btn.manage-btn { border-color: var(--quantum-violet); background: rgba(168, 85, 247, 0.22); }
-    .header-btn.logo-btn { border-color: var(--emerald-lock); background: rgba(0, 255, 163, 0.14); }
-    .header-btn.app-btn { border-color: #facc15; background: rgba(250, 204, 21, 0.16); color: #fef08a; }
-    .cart-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--solar-flare); color: #fff; font-size: 11px; padding: 0 5px; }
-    .amazon-subnav { background: rgba(13, 21, 43, 0.92); border-bottom: 1px solid rgba(0, 245, 255, 0.2); padding: 0 24px; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
-    .subnav-link { background: transparent; border: 1px solid transparent; color: var(--ink-silver); font-size: 12.5px; font-weight: 700; padding: 10px 12px; cursor: pointer; border-radius: 6px; }
-    .subnav-link:hover, .subnav-link.active { color: #fff; border-color: var(--cyan-plasma); background: rgba(0, 245, 255, 0.12); }
-    .container { max-width: 1220px; margin: 0 auto 28px; padding: 0 16px; }
-    .hero-banner {
-      margin: 18px 0 16px; padding: 28px 26px; border-radius: 22px;
-      background: linear-gradient(125deg, rgba(168, 85, 247, 0.28), rgba(0, 245, 255, 0.14) 52%, rgba(9, 14, 32, 0.94));
-      border: 1.5px solid rgba(0, 245, 255, 0.42); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    }
-    .hero-banner h1 { font-family: "Orbitron", sans-serif; margin: 8px 0; font-size: clamp(1.5rem, 3.4vw, 2.4rem); }
-    .hero-banner p { margin: 0 0 14px; color: var(--ink-silver); max-width: 600px; line-height: 1.55; font-size: 14px; }
-    .hero-pill { display: inline-block; font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800; color: var(--cyan-plasma); border: 1px solid rgba(0, 245, 255, 0.45); padding: 4px 12px; border-radius: 999px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .amz-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; margin: 20px 0; }
-    .amz-cat-card { background: var(--bg-card); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 16px; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
-    .amz-cat-card:hover, .amz-cat-card.active { border-color: var(--cyan-plasma); background: rgba(0, 245, 255, 0.12); }
-    .amz-cat-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(0, 245, 255, 0.22)); }
-    .amz-cat-label { font-size: 12px; font-weight: 800; color: #fff; text-align: center; }
-    .search-status-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: rgba(0, 245, 255, 0.09); border: 1px solid rgba(0, 245, 255, 0.35); border-radius: 12px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
-    .feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .feature-box { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid rgba(0, 245, 255, 0.25); border-radius: 16px; padding: 13px 16px; }
-    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: rgba(168, 85, 247, 0.22); font-size: 19px; }
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
-    .tab { padding: 9px 18px; border: 1px solid rgba(0, 240, 255, 0.25); background: rgba(11, 18, 32, 0.85); color: var(--ink-silver); border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12.5px; }
-    .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
-    .section-title { font-family: "Orbitron", sans-serif; margin: 26px 0 14px; font-size: 18px; color: #fff; border-left: 4px solid var(--cyan-plasma); padding-left: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
-    .card { position: relative; background: var(--bg-card); border: 1px solid rgba(168, 85, 247, 0.36); border-radius: 18px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .img-zoom-wrap { position: relative; width: 100%; height: 195px; border-radius: 13px; margin-bottom: 10px; background: #fff; display: grid; place-items: center; cursor: zoom-in; overflow: hidden; }
-    .prod-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-    .prod-emoji { font-size: 72px; }
-    .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.84); color: var(--cyan-plasma); border: 1px solid rgba(0, 245, 255, 0.35); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge { font-family: "Orbitron", sans-serif; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-    .badge-combo { background: rgba(255, 85, 0, 0.16); color: #ff9966; border: 1px solid rgba(255, 85, 0, 0.45); }
-    .badge-single { background: rgba(0, 240, 255, 0.12); color: var(--cyan-plasma); border: 1px solid rgba(0, 240, 255, 0.35); }
-    .badge-cat { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4); }
-    .badge-service { background: rgba(0, 255, 163, 0.14); color: var(--emerald-lock); border: 1px solid rgba(0, 255, 163, 0.42); }
-    .card h3 { margin: 0 0 6px; font-size: 15px; }
-    .desc { font-size: 12.5px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.48; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .price { font-family: "Orbitron", sans-serif; font-size: 18px; font-weight: 800; }
-    .mrp { font-size: 12.5px; color: var(--ink-muted); text-decoration: line-through; }
-    .off { font-size: 11px; font-weight: 800; color: var(--emerald-lock); background: rgba(0, 255, 163, 0.12); padding: 2px 7px; border-radius: 5px; }
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn { font-family: "Orbitron", sans-serif; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border: none; padding: 11px 12px; border-radius: 11px; font-weight: 800; font-size: 11px; cursor: pointer; width: 100%; }
-    .btn-secondary { background: rgba(168, 85, 247, 0.22); color: #fff; border: 1px solid rgba(168, 85, 247, 0.55); }
-    .btn-emerald { background: linear-gradient(90deg, var(--emerald-lock), #38bdf8); color: #030711; }
-    .btn-gold { background: linear-gradient(90deg, #facc15, #ff8800); color: #030711; }
-    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
-    .btn-wa { display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: #03150a; text-decoration: none; margin-top: 8px; font-weight: 900; }
-    .logo-preview-box { width: 110px; height: 110px; margin: 10px auto 14px; border-radius: 22px; display: grid; place-items: center; background: rgba(0, 245, 255, 0.14); border: 2px solid rgba(0, 245, 255, 0.65); overflow: hidden; }
-    .logo-preview-box img, .logo-preview-box video { width: 100%; height: 100%; object-fit: cover; }
-    .overlay { inset: 0; background: rgba(2, 4, 12, 0.72); backdrop-filter: blur(6px); display: none; z-index: 150; }
-    .overlay.open { display: block; }
-    .cart-panel { position: absolute; right: 0; top: 0; width: min(440px, 100%); height: 100%; background: #091024; border-left: 1.5px solid var(--cyan-plasma); padding: 18px; display: flex; flex-direction: column; overflow-y: auto; }
-    .cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .cart-items { flex: 1; overflow-y: auto; }
-    .cart-item { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-    .cart-thumb { width: 52px; height: 52px; border-radius: 10px; background: #fff; color: #091024; display: grid; place-items: center; overflow: hidden; }
-    .cart-thumb img { width: 100%; height: 100%; object-fit: contain; }
-    .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty-row button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--cyan-plasma); background: transparent; color: #fff; font-weight: 800; cursor: pointer; }
-    .remove-btn { border: none !important; color: #fca5a5 !important; font-size: 11px; width: auto !important; }
-    .cart-total { border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 14px; }
-    .total-line { display: flex; justify-content: space-between; font-weight: 900; margin-bottom: 8px; font-size: 15px; }
-    .manage-form label, .modal-box label { font-size: 12px; font-weight: 700; color: var(--ink-silver); display: block; margin-top: 8px; }
-    .manage-form input, .manage-form select, .manage-form textarea, .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 9px 12px; margin: 4px 0 6px; background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid rgba(0, 245, 255, 0.35); border-radius: 10px; font-size: 13.5px; }
-    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .modal, .lightbox { display: none; inset: 0; background: rgba(2, 4, 12, 0.92); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 16px; z-index: 200; }
-    .modal-box { background: #0a1024; padding: 24px; border-radius: 20px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; border: 1.5px solid var(--cyan-plasma); }
-    .close-btn { background: rgba(255, 255, 255, 0.14); color: #fff; margin-top: 8px; }
-    .status-msg { font-size: 13px; margin-top: 10px; padding: 12px; border-radius: 10px; display: none; }
-    .status-ok { background: rgba(0, 255, 163, 0.14); color: #6ee7b7; border: 1px solid #10b981; }
-    .status-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
-    .lightbox { flex-direction: column; justify-content: space-between; }
-    .lb-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .lb-actions { display: flex; gap: 8px; }
-    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; overflow: auto; }
-    .lb-stage img { max-width: 92%; max-height: 76vh; object-fit: contain; background: #fff; border-radius: 14px; padding: 12px; cursor: zoom-in; }
-    .lb-stage img.zoomed { transform: scale(2.3); cursor: zoom-out; }
-    .toast { left: 50%; bottom: 20px; transform: translateX(-50%) translateY(10px); background: #0f172a; color: #fff; border: 1px solid var(--cyan-plasma); padding: 11px 16px; border-radius: 12px; font-size: 13px; opacity: 0; transition: 0.2s ease; z-index: 250; pointer-events: none; }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    footer { background: #030611; border-top: 1px solid rgba(0, 245, 255, 0.35); padding: 28px 20px; margin-top: 56px; }
-    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .policy-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .policy-links a { font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(0, 245, 255, 0.35); background: rgba(255, 255, 255, 0.06); color: #fff; cursor: pointer; text-decoration: none; }
-    @media (max-width: 840px) { .feature-row { grid-template-columns: 1fr; } header { padding: 10px 14px; } .header-search { order: 3; max-width: 100%; width: 100%; } }
+    :root{--bg:#070b14;--card:#101829;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#f59e0b;--ok:#22c55e;--err:#ef4444}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--ink)}
+    header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#0b1220;border-bottom:1px solid #1e293b}
+    .brand{display:flex;align-items:center;gap:10px;cursor:pointer}.brand img{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--gold)}
+    .search{flex:1;min-width:200px;display:flex;background:#fff;border-radius:8px;overflow:hidden}.search input,.search select{border:0;padding:8px 10px;color:#0f172a;outline:0}
+    button,.btn{border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;background:var(--accent);color:#04101a;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .ghost{background:#1e293b;color:var(--ink)}.gold{background:var(--gold);color:#090d16}.danger{background:#3b1219;color:#fca5a5}
+    .wrap{max-width:1160px;margin:0 auto;padding:16px}.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.cats button{white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+    .card{background:var(--card);border:1px solid #1e293b;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .thumb{height:150px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:56px}.thumb img{width:100%;height:100%;object-fit:contain}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}.muted{color:var(--muted);font-size:12px}
+    .drawer,.modal{position:fixed;inset:0;display:none;background:rgba(2,6,23,.82);z-index:50}.drawer.open,.modal.open{display:flex}
+    .panel{margin-left:auto;width:min(420px,100%);height:100%;background:#0b1220;padding:16px;overflow:auto;border-left:1px solid #1e293b}
+    .box{margin:auto;width:min(440px,95vw);max-height:92vh;overflow:auto;background:#0b1220;padding:18px;border-radius:14px;border:1px solid var(--accent)}
+    input,select,textarea{width:100%;padding:8px 10px;margin:4px 0 10px;border-radius:8px;border:1px solid #334155;background:#111a2e;color:var(--ink)}
+    .item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293b}
+    .msg{display:none;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:13px}.ok{background:#052e16;color:#86efac}.err{background:#450a0a;color:#fca5a5}
   </style>
 </head>
 <body>
-<div class="cosmic-bg" aria-hidden="true"><div class="cosmic-aura"></div><canvas id="cosmicCanvas" class="cosmic-canvas"></canvas></div>
 <header>
-  <a href="#" class="brand" onclick="openLogoModal(); return false;">
-    <div class="logo-badge" id="brandLogoBadge"></div>
-    <div><div class="brand-title">VIPOONYAM</div><div class="brand-sub">All-in-One Online Marketplace</div></div>
-  </a>
-  <div class="header-search">
-    <select id="headerCatSelect" onchange="setCategory(this.value)"><option value="All">All</option></select>
-    <input type="search" id="searchInput" placeholder="Search (chopper, fruits, GST, website...)" oninput="handleSearchInput()">
-    <button type="button" onclick="runSearch()">🔍</button>
-  </div>
-  <div class="header-right">
-    <button type="button" class="header-btn logo-btn" id="openLogoBtn">🖼 Logo</button>
-    <button type="button" class="header-btn app-btn" id="openAppBtn">📲 Download App</button>
-    <button type="button" class="header-btn manage-btn" id="openManageBtn">⚙ Add/Remove</button>
-    <button type="button" class="header-btn" id="openCartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
-  </div>
+  <div class="brand" onclick="openM('logoM')"><img id="logoImg" src="icon-512.png?v=5" alt="Vipoonyam"><div><strong>VIPOONYAM</strong><div class="muted">Marketplace</div></div></div>
+  <div class="search"><select id="catSel" onchange="setCat(this.value)"></select><input id="q" placeholder="Search..." oninput="render()"></div>
+  <div class="row"><button class="ghost" onclick="openM('logoM')">Logo</button><button class="gold" onclick="openM('appM')">App</button><button class="ghost" onclick="openManage()">Manage</button><button onclick="openCart()">Cart (<span id="cnt">0</span>)</button></div>
 </header>
-<nav class="amazon-subnav" id="amazonSubnav"></nav>
-<div class="container">
-  <section class="hero-banner" id="heroBanner">
-    <div>
-      <span class="hero-pill">FREE SHIPPING ABOVE ₹349</span>
-      <h1>Everything You Need at Vipoonyam</h1>
-      <p>Shop home &amp; kitchen essentials, fresh fruits &amp; vegetables, value combos, electronics, fashion, and business registration services.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn" style="width:auto;" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">SHOP VALUE COMBOS ↓</button>
-        <button type="button" class="btn btn-emerald" style="width:auto;" onclick="setCategory('New Business Registration')">🏢 BUSINESS REGISTRATION</button>
-        <button type="button" class="btn btn-secondary" style="width:auto;" onclick="openManagePanel()">+ ADD / REMOVE PRODUCT</button>
-        <button type="button" class="btn btn-gold" style="width:auto;" onclick="openAppModal()">📲 DOWNLOAD APP</button>
-      </div>
-    </div>
-  </section>
-  <h2 class="section-title" style="margin-top:8px;">Shop by Category</h2>
-  <div class="amz-cat-grid" id="amzCatGrid"></div>
-  <div class="search-status-bar" id="searchStatusBar"><span id="searchStatusText"></span><button type="button" class="btn btn-secondary" style="width:auto;padding:6px 12px;font-size:10px;" onclick="resetSearchFilters()">Reset Filters</button></div>
-  <section class="feature-row">
-    <div class="feature-box"><div class="feature-icon">🚚</div><div><strong>Fast Delivery</strong><br><small style="color:var(--ink-silver);">Free above ₹349, else ₹49 shipping</small></div></div>
-    <div class="feature-box"><div class="feature-icon">💳</div><div><strong>Easy Checkout</strong><br><small style="color:var(--ink-silver);">COD, UPI &amp; WhatsApp ordering</small></div></div>
-    <div class="feature-box"><div class="feature-icon">🛎️</div><div><strong>Vipoonyam Care</strong><br><small style="color:var(--ink-silver);">Call/WhatsApp: +91 9999125294</small></div></div>
-  </section>
-  <div class="tabs">
-    <button type="button" class="tab active" onclick="setTypeFilter('all', this)">All Products</button>
-    <button type="button" class="tab" onclick="setTypeFilter('combo', this)">Value Combos</button>
-    <button type="button" class="tab" onclick="setTypeFilter('single', this)">Single Listings</button>
-  </div>
-  <div id="combo-section"><h2 class="section-title">Value Combo Deals</h2><div class="grid" id="combo-grid"></div></div>
-  <div id="single-section"><h2 class="section-title">Products &amp; Services</h2><div class="grid" id="single-grid"></div></div>
+<div class="wrap">
+  <div class="cats" id="catBar"></div>
+  <h3 id="secTitle">Products</h3><div class="grid" id="grid"></div>
 </div>
-
-<!-- Edit Product Modal -->
-<div class="modal" id="editModal">
-  <div class="modal-box">
-    <h3 style="margin-top:0;">Edit Product / Service</h3>
-    <form class="manage-form" id="editListingForm" onsubmit="handleEditListing(event)">
-      <input type="hidden" id="editId">
-      <label for="editName">Name *</label>
-      <input type="text" id="editName" required>
-      <div class="form-2col">
-        <div>
-          <label for="editCategory">Category</label>
-          <select id="editCategory">
-            <option>Fruits &amp; Vegetables</option>
-            <option>New Business Registration</option>
-            <option>Home &amp; Kitchen</option>
-            <option>Home &amp; Kitchen Combo</option>
-            <option>Electronics</option>
-            <option>Fashion</option>
-            <option>Beauty</option>
-            <option>Toys</option>
-          </select>
-        </div>
-        <div>
-          <label for="editType">Type</label>
-          <select id="editType">
-            <option value="single">Single</option>
-            <option value="combo">Combo</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-2col">
-        <div><label for="editPrice">Price (₹) *</label><input type="number" id="editPrice" min="1" required></div>
-        <div><label for="editMrp">MRP (₹)</label><input type="number" id="editMrp" min="1"></div>
-      </div>
-      <div class="form-2col">
-        <div><label for="editEmoji">Emoji</label><input type="text" id="editEmoji" maxlength="4"></div>
-        <div><label for="editImage">Image URL</label><input type="url" id="editImage"></div>
-      </div>
-      <label for="editDesc">Description</label>
-      <textarea id="editDesc" rows="2"></textarea>
-      <button type="submit" class="btn btn-emerald" style="margin-top:6px;">SAVE CHANGES</button>
-      <button type="button" class="btn close-btn" onclick="document.getElementById('editModal').style.display='none'">CANCEL</button>
-    </form>
-  </div>
-</div>
-
-<div class="modal" id="logoModal"><div class="modal-box"><h3 style="margin-top:0;">Add / Remove Brand Logo</h3><div class="logo-preview-box" id="logoPreviewBox"></div><label for="logoFileInput">Upload Photo or Video</label><input type="file" id="logoFileInput" accept="image/*,video/mp4,video/webm" onchange="handleLogoFileUpload(event)"><label for="logoUrlInput">Or Paste Photo / Video URL</label><input type="url" id="logoUrlInput" placeholder="https://example.com/logo.png"><button type="button" class="btn btn-emerald" style="margin-top:8px;" onclick="applyLogoUrl()">SAVE LOGO URL</button><button type="button" class="btn btn-danger" style="margin-top:8px;" onclick="removeCustomLogo()">🗑 REMOVE LOGO</button><button type="button" class="btn close-btn" onclick="document.getElementById('logoModal').style.display='none'">CLOSE</button></div></div>
-<div class="modal" id="appModal"><div class="modal-box"><h3 style="margin-top:0;">Download Vipoonyam App</h3><p style="font-size:13.5px;color:var(--ink-silver);">Install Vipoonyam on your phone or desktop.</p><button type="button" class="btn btn-gold" onclick="triggerPwaInstall()">INSTALL VIPOONYAM APP</button><button type="button" class="btn close-btn" onclick="document.getElementById('appModal').style.display='none'">CLOSE</button></div></div>
-<div class="overlay" id="manageOverlay"><aside class="cart-panel"><div class="cart-head"><h3>Add / Edit / Remove Products</h3><button type="button" class="btn close-btn" style="width:auto;padding:6px 12px;" id="closeManageBtn">✕</button></div><form class="manage-form" id="addListingForm" onsubmit="handleAddListing(event)"><label>Product / Service Name *</label><input type="text" id="newName" required><div class="form-2col"><div><label>Category</label><select id="newCategory"><option>Fruits &amp; Vegetables</option><option>New Business Registration</option><option>Home &amp; Kitchen</option><option>Home &amp; Kitchen Combo</option><option>Electronics</option><option>Fashion</option><option>Beauty</option><option>Toys</option></select></div><div><label>Type</label><select id="newType"><option value="single">Single</option><option value="combo">Combo</option></select></div></div><div class="form-2col"><div><label>Price (₹) *</label><input type="number" id="newPrice" min="1" required></div><div><label>MRP (₹)</label><input type="number" id="newMrp" min="1"></div></div><div class="form-2col"><div><label>Emoji</label><input type="text" id="newEmoji" maxlength="4"></div><div><label>Image URL</label><input type="url" id="newImage"></div></div><label>Description</label><textarea id="newDesc" rows="2"></textarea><button type="submit" class="btn">+ ADD PRODUCT</button></form><hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>Products (<span id="manageCount">0</span>)</strong><button type="button" class="btn btn-secondary" style="width:auto;padding:5px 10px;font-size:9.5px;" onclick="syncFromBackend(true)">Refresh</button></div><div id="manageList"></div></aside></div>
-<div class="overlay" id="cartOverlay"><aside class="cart-panel"><div class="cart-head"><h3>Your Cart</h3><button type="button" class="btn close-btn" style="width:auto;padding:6px 12px;" id="closeCartBtn">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total" id="cartTotal"></div></aside></div>
-<div class="lightbox" id="imageLightbox"><div class="lb-top"><span id="lbTitle"></span><div class="lb-actions"><button type="button" class="btn btn-secondary" style="width:auto;padding:7px 12px;" id="lbZoomBtn" onclick="toggleLightboxZoom()">Zoom 2.3x</button><button type="button" class="btn close-btn" style="width:auto;padding:7px 12px;margin:0;" onclick="closeLightbox()">✕ Close</button></div></div><div class="lb-stage" id="lbStage"></div></div>
-<div class="modal" id="orderModal"><div class="modal-box"><h3 style="margin:0 0 4px;">Confirm Your Order</h3><p id="selectedItemText" style="font-size:13px;font-weight:700;color:var(--cyan-plasma);"></p><form id="orderForm" onsubmit="submitOrder(event)"><label>Quantity</label><select id="custQty" onchange="updateOrderModalTotal()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><label>Payment Mode</label><select id="custPayMode"><option value="COD">COD</option><option value="UPI">UPI</option></select><label>Full Name *</label><input type="text" id="custName" required><label>10-Digit Mobile *</label><input type="tel" id="custPhone" pattern="[0-9]{10}" required><label>Email *</label><input type="email" id="custEmail" required><label>Address *</label><textarea id="custAddress" rows="3" required></textarea><div class="total-line"><span>Shipping:</span><span id="shippingText">₹0</span></div><div class="total-line"><span>Total Payable:</span><span id="totalPriceText">₹0</span></div><button type="submit" id="submitBtn" class="btn">CONFIRM ORDER</button><button type="button" class="btn close-btn" onclick="closeModal()">CANCEL</button><div id="statusMsg" class="status-msg"></div></form></div></div>
-<div class="modal" id="policyModal"><div class="modal-box"><h3 id="policyTitle">Policy</h3><p id="policyBody" style="font-size:13.5px;color:var(--ink-silver);"></p><button type="button" class="btn close-btn" onclick="document.getElementById('policyModal').style.display='none'">CLOSE</button></div></div>
-<div id="toast" class="toast"></div>
-<footer><div class="footer-inner"><div><strong style="font-family:'Orbitron',sans-serif;font-size:16px;">Vipoonyam</strong><p style="margin:6px 0 0;color:var(--ink-silver);font-size:13px;">Support: <a href="mailto:Vipoonyam@Gmail.Com" style="color:var(--cyan-plasma);">Vipoonyam@Gmail.Com</a> | WhatsApp: <a href="https://wa.me/919999125294" target="_blank" rel="noopener" style="color:var(--cyan-plasma);">+91 9999125294</a></p></div><div class="policy-links"><a onclick="openAppModal()">Download App</a><a onclick="showPolicy('shipping')">Shipping Policy</a><a onclick="showPolicy('returns')">7-Day Return &amp; Refund</a><a onclick="showPolicy('contact')">Contact Info</a></div></div></footer>
+<div class="drawer" id="cartD"><div class="panel"><div class="row"><h3>Cart</h3><button class="ghost" onclick="closeD('cartD')">X</button></div><div id="cartItems"></div><div id="cartFoot"></div></div></div>
+<div class="drawer" id="mgrD"><div class="panel">
+  <div class="row"><h3>Add / Edit / Remove</h3><button class="ghost" onclick="closeD('mgrD')">X</button></div>
+  <form onsubmit="saveProd(event)"><input type="hidden" id="pId"><input id="pName" placeholder="Name" required><div class="row"><select id="pCat"></select><select id="pType"><option value="single">single</option><option value="combo">combo</option></select></div><div class="row"><input id="pPrice" type="number" placeholder="Price" required><input id="pMrp" type="number" placeholder="MRP"></div><input id="pEmoji" placeholder="Emoji"><textarea id="pDesc" rows="2" placeholder="Description"></textarea><button type="submit">Save Product</button></form>
+  <div id="mgrList"></div>
+</div></div>
+<div class="modal" id="ordM"><div class="box">
+  <h3 id="ordTitle">Order</h3>
+  <form onsubmit="sendOrder(event)">
+    <div class="row"><select id="oQty" onchange="calcOrd()"><option>1</option><option>2</option><option>3</option></select><select id="oPay"><option>COD</option><option>UPI</option></select></div>
+    <input id="oName" placeholder="Full Name" required><input id="oPhone" placeholder="10-Digit Mobile" required><input id="oEmail" placeholder="Email" required><textarea id="oAddr" rows="2" placeholder="Delivery Address" required></textarea>
+    <div class="row"><span>Total</span><strong id="oTot">₹0</strong></div>
+    <button type="submit">Confirm Order</button><button type="button" class="ghost" onclick="closeM('ordM')">Cancel</button><div id="oMsg" class="msg"></div>
+  </form>
+</div></div>
+<div class="modal" id="logoM"><div class="box"><h3>Brand Logo</h3><input type="file" accept="image/*,video/*" onchange="upLogo(event)"><input id="logoUrl" placeholder="Image/Video URL"><button onclick="setLogoUrl()">Save URL</button><button class="danger" onclick="resetLogo()">Reset Logo</button><button class="ghost" onclick="closeM('logoM')">Close</button></div></div>
+<div class="modal" id="appM"><div class="box"><h3>Vipoonyam App</h3><p class="muted">Use browser menu to install PWA.</p><button class="ghost" onclick="closeM('appM')">Close</button></div></div>
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
-  const STORE_WHATSAPP = "919999125294";
-  const FREE_SHIPPING_THRESHOLD = 349, SHIPPING_FEE = 49;
-  const STORAGE_KEY_PRODUCTS = "vipoonyamProducts_v7", STORAGE_KEY_CART = "vipoonyamCart_v4", STORAGE_KEY_LOGO = "vipoonyamLogo_v1";
-  const DEFAULT_LOGO_SRC = "icon-512.png?v=5";
-  const DEFAULT_LOGO_SVG = `
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="vpGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#facc15"/>
-          <stop offset="100%" stop-color="#ff8800"/>
-        </linearGradient>
-      </defs>
-      <path d="M14 18L32 50L50 18H40.5L32 33.8L23.5 18H14Z" fill="url(#vpGrad)"/>
-    </svg>
-  `;
-  const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230b1324' font-family='sans-serif' font-weight='700' font-size='15'>Vipoonyam Product</text></svg>";
-  const DEFAULT_PRODUCTS = [
-    { id: "VP-001", type: "single", category: "Home & Kitchen", name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm)", price: 199, mrp: 599, desc: "Dual-sided ultra-soft lint-free towels.", images: [FALLBACK_IMG] },
-    { id: "VP-002", type: "single", category: "Home & Kitchen", name: "Manual Push Vegetable Chopper (600 ml, Blue)", price: 199, mrp: 499, desc: "Push-handle chopper with stainless blades.", images: [FALLBACK_IMG] },
-    { id: "VP-008", type: "combo", category: "Home & Kitchen Combo", name: "Kitchen Value Combo: Push Chopper + 4x Microfiber Towels", price: 349, mrp: 1098, desc: "Best-seller combo with free shipping.", images: [FALLBACK_IMG] },
-    { id: "VP-201", type: "single", category: "Fruits & Vegetables", name: "Fresh Shimla Apples (1 kg)", price: 169, mrp: 220, desc: "Crisp, farm-fresh handpicked apples.", emoji: "🍎", images: [] },
-    { id: "VP-202", type: "single", category: "Fruits & Vegetables", name: "Fresh Farm Tomatoes (1 kg)", price: 49, mrp: 75, desc: "Naturally ripened juicy red tomatoes.", emoji: "🍅", images: [] },
-    { id: "VP-203", type: "combo", category: "Fruits & Vegetables", name: "Daily Veggie Combo (Potato + Onion + Tomato 3 kg)", price: 149, mrp: 220, desc: "Essential kitchen vegetable pack.", emoji: "🥦", images: [] },
-    { id: "BIZ-101", type: "single", category: "New Business Registration", name: "Website", price: 4999, mrp: 9999, desc: "If you want to get a website built, contact us.", emoji: "🌐", images: [] },
-    { id: "BIZ-102", type: "single", category: "New Business Registration", name: "App", price: 9999, mrp: 19999, desc: "If you want to get a mobile app built, contact us.", emoji: "📱", images: [] },
-    { id: "BIZ-103", type: "single", category: "New Business Registration", name: "GST", price: 999, mrp: 1999, desc: "If you want to get GST registration done, contact us.", emoji: "🧾", images: [] },
-    { id: "BIZ-104", type: "single", category: "New Business Registration", name: "GST Return File", price: 499, mrp: 999, desc: "If you want to get GST return filing done, contact us.", emoji: "📊", images: [] },
-    { id: "BIZ-105", type: "single", category: "New Business Registration", name: "Udyam Aadhaar", price: 499, mrp: 999, desc: "If you want to get Udyam Aadhaar registration done, contact us.", emoji: "🏢", images: [] }
-  ];
-  const CATEGORY_META = [
-    { name: "All", icon: "🛍️" }, { name: "Fruits & Vegetables", icon: "🥬" }, { name: "New Business Registration", icon: "🏢" },
-    { name: "Home & Kitchen", icon: "🏠" }, { name: "Home & Kitchen Combo", icon: "🎁" }, { name: "Electronics", icon: "🎧" },
-    { name: "Fashion", icon: "👕" }, { name: "Beauty", icon: "✨" }, { name: "Toys", icon: "🧸" }
-  ];
-  let products = loadCachedProducts(), activeCategory = "All", activeType = "all", currentOrder = { id: null, name: "", unitPrice: 0, qty: 1, isCart: false }, lbZoomed = false, deferredInstallPrompt = null, cosmicEnabled = true;
-  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-  function getSavedLogo() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_LOGO) || "null"); } catch { return null; } }
-  function renderLogoInto(el, logo) {
-    if (!el) return;
-    if (!logo || !logo.src) {
-      const img = document.createElement("img");
-      img.src = DEFAULT_LOGO_SRC;
-      img.alt = "Vipoonyam Logo";
-      img.onerror = () => { el.innerHTML = DEFAULT_LOGO_SVG; };
-      el.replaceChildren(img);
-      return;
-    }
-    el.innerHTML = logo.type === "video"
-      ? `<video src="${escapeHtml(logo.src)}" autoplay loop muted playsinline></video>`
-      : `<img src="${escapeHtml(logo.src)}" alt="Vipoonyam Logo">`;
-  }
-  function renderBrandLogo(temp = null) { const logo = temp !== null ? temp : getSavedLogo(); renderLogoInto(document.getElementById("brandLogoBadge"), logo); renderLogoInto(document.getElementById("logoPreviewBox"), logo); }
-  function openLogoModal() { renderBrandLogo(); document.getElementById("logoModal").style.display = "flex"; }
-  function handleLogoFileUpload(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const o = { type: f.type.startsWith("video/") ? "video" : "image", src: r.result }; try { localStorage.setItem(STORAGE_KEY_LOGO, JSON.stringify(o)); } catch {} renderBrandLogo(o); showToast("Logo updated!"); }; r.readAsDataURL(f); }
-  function applyLogoUrl() { const u = document.getElementById("logoUrlInput").value.trim(); if (!u) return; const o = { type: /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u) ? "video" : "image", src: u }; localStorage.setItem(STORAGE_KEY_LOGO, JSON.stringify(o)); renderBrandLogo(o); document.getElementById("logoUrlInput").value = ""; showToast("Logo updated!"); }
-  function removeCustomLogo() { localStorage.removeItem(STORAGE_KEY_LOGO); renderBrandLogo(null); showToast("Default logo restored."); }
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
-  function openAppModal() { document.getElementById("appModal").style.display = "flex"; }
-  async function triggerPwaInstall() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; } else showToast("Use browser menu → Add to Home Screen"); }
-  function loadCachedProducts() { try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || "null"); if (Array.isArray(s) && s.length) return s; } catch {} return DEFAULT_PRODUCTS.slice(); }
-  function saveCachedProducts() { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); }
-  function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-  function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2200); }
-  function handleSearchInput() { renderCatalog(); }
-  function runSearch() { renderCatalog(); document.getElementById("single-section").scrollIntoView({ behavior: "smooth" }); }
-  function resetSearchFilters() { document.getElementById("searchInput").value = ""; activeCategory = "All"; activeType = "all"; renderCategories(); renderCatalog(); }
-  function openManagePanel() { renderManageList(); document.getElementById("manageOverlay").classList.add("open"); }
-  function toggleLightboxZoom() { const i = document.querySelector("#lbStage img"); if (!i) return; lbZoomed = !lbZoomed; i.classList.toggle("zoomed", lbZoomed); }
-  async function syncFromBackend(showMsg = false) { try { const r = await fetch(SCRIPT_URL, { cache: "no-store" }); const d = await r.json(); if (d && d.status === "success" && Array.isArray(d.products) && d.products.length) { products = d.products; saveCachedProducts(); renderCatalog(); renderManageList(); if (showMsg) showToast("Synced!"); } } catch {} }
-  function handleAddListing(e) { e.preventDefault(); const name = document.getElementById("newName").value.trim(), category = document.getElementById("newCategory").value, type = document.getElementById("newType").value, price = Number(document.getElementById("newPrice").value), mrp = Number(document.getElementById("newMrp").value) || Math.round(price * 1.4), emoji = document.getElementById("newEmoji").value.trim() || "🛍️", image = document.getElementById("newImage").value.trim(), desc = document.getElementById("newDesc").value.trim() || "Added to Vipoonyam."; products.unshift({ id: "VP-" + Date.now(), type, category, name, price, mrp, desc, images: image ? [image] : [], emoji: image ? "" : emoji }); saveCachedProducts(); e.target.reset(); renderCatalog(); renderManageList(); showToast("Added!"); }
-  function openEditListing(id) {
-    const p = products.find(x => String(x.id) === String(id));
-    if (!p) return;
-    document.getElementById("editId").value = p.id;
-    document.getElementById("editName").value = p.name || "";
-    document.getElementById("editCategory").value = p.category || "Home & Kitchen";
-    document.getElementById("editType").value = p.type || "single";
-    document.getElementById("editPrice").value = p.price || 0;
-    document.getElementById("editMrp").value = p.mrp || "";
-    document.getElementById("editEmoji").value = p.emoji || "";
-    document.getElementById("editImage").value = (p.images && p.images[0]) || p.image || "";
-    document.getElementById("editDesc").value = p.desc || "";
-    document.getElementById("editModal").style.display = "flex";
-  }
-  function handleEditListing(e) {
-    e.preventDefault();
-    const id = document.getElementById("editId").value;
-    const idx = products.findIndex(x => String(x.id) === String(id));
-    if (idx === -1) return;
-    const name = document.getElementById("editName").value.trim();
-    const category = document.getElementById("editCategory").value;
-    const type = document.getElementById("editType").value;
-    const price = Number(document.getElementById("editPrice").value);
-    const mrp = Number(document.getElementById("editMrp").value) || Math.round(price * 1.4);
-    const emoji = document.getElementById("editEmoji").value.trim();
-    const image = document.getElementById("editImage").value.trim();
-    const desc = document.getElementById("editDesc").value.trim();
-    products[idx] = { ...products[idx], name, category, type, price, mrp, emoji: image ? "" : (emoji || "🛍️"), images: image ? [image] : [], desc };
-    saveCachedProducts();
-    document.getElementById("editModal").style.display = "none";
-    renderCatalog();
-    renderManageList();
-    showToast("Updated!");
-  }
-  function removeListing(id) { products = products.filter(p => String(p.id) !== String(id)); saveCachedProducts(); renderCatalog(); renderManageList(); showToast("Removed!"); }
-  function renderManageList() {
-    document.getElementById("manageCount").textContent = products.length;
-    document.getElementById("manageList").innerHTML = products.map(p => `
-      <div class="cart-item" style="grid-template-columns:1fr auto auto;gap:8px;">
-        <div>
-          <div style="font-size:13px;font-weight:800;">${escapeHtml(p.name)}</div>
-          <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(p.category)} • ₹${p.price}</div>
-        </div>
-        <button type="button" class="btn btn-secondary" style="width:auto;padding:7px 10px;font-size:10px;" onclick="openEditListing('${escapeHtml(p.id)}')">Edit</button>
-        <button type="button" class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:10px;" onclick="removeListing('${escapeHtml(p.id)}')">Remove</button>
-      </div>
-    `).join("");
-  }
-  function getCart() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_CART) || "{}"); } catch { return {}; } }
-  function saveCart(c) { localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(c)); updateCartBadge(); }
-  function updateCartBadge() { document.getElementById("cartCount").textContent = Object.values(getCart()).reduce((a, b) => a + Number(b || 0), 0); }
-  function addToCart(id) { const c = getCart(); c[id] = (Number(c[id]) || 0) + 1; saveCart(c); showToast("Added to cart!"); }
-  function changeQty(id, d) { const c = getCart(), n = (Number(c[id]) || 0) + d; if (n <= 0) delete c[id]; else c[id] = n; saveCart(c); renderCartDrawer(); }
-  function renderCartDrawer() { const c = getCart(), entries = Object.entries(c).filter(([, q]) => q > 0), items = document.getElementById("cartItems"), total = document.getElementById("cartTotal"); if (!entries.length) { items.innerHTML = '<p style="text-align:center;color:var(--ink-muted);">Cart is empty.</p>'; total.innerHTML = ""; return; } let sub = 0, lines = []; items.innerHTML = entries.map(([id, q]) => { const p = products.find(x => String(x.id) === String(id)); if (!p) return ""; sub += p.price * q; lines.push(`${q}x ${p.name}`); const img = (p.images && p.images[0]) || p.image || ""; return `<div class="cart-item"><div class="cart-thumb">${img ? `<img src="${escapeHtml(img)}">` : (p.emoji || "🛍️")}</div><div><div style="font-size:13px;font-weight:800;">${escapeHtml(p.name)}</div><div class="qty-row"><button onclick="changeQty('${escapeHtml(p.id)}',-1)">−</button><span>${q}</span><button onclick="changeQty('${escapeHtml(p.id)}',1)">+</button></div></div><strong>₹${p.price * q}</strong></div>`; }).join(""); const ship = sub >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE; total.innerHTML = `<div class="total-line"><span>Total</span><span>₹${sub + ship}</span></div><a class="btn btn-wa" href="https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}" target="_blank" rel="noopener">ORDER ON WHATSAPP</a>`; }
-  function openDirectOrder(id) { const p = products.find(x => String(x.id) === String(id)); if (!p) return; currentOrder = { id: p.id, name: p.name, unitPrice: p.price, qty: 1, isCart: false }; document.getElementById("selectedItemText").textContent = `${p.name} — ₹${p.price}`; updateOrderModalTotal(); document.getElementById("orderModal").style.display = "flex"; }
-  function updateOrderModalTotal() { const q = Number(document.getElementById("custQty").value) || 1, sub = currentOrder.unitPrice * q, ship = sub >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE; document.getElementById("shippingText").textContent = ship ? `₹${ship}` : "FREE"; document.getElementById("totalPriceText").textContent = `₹${sub + ship}`; }
-  function closeModal() { document.getElementById("orderModal").style.display = "none"; }
-  async function submitOrder(e) { e.preventDefault(); const st = document.getElementById("statusMsg"); await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "order", Product_Name: currentOrder.name, Customer_Name: document.getElementById("custName").value }) }); st.className = "status-msg status-ok"; st.textContent = "Order submitted!"; st.style.display = "block"; }
-  function openLightbox(id) { const p = products.find(x => String(x.id) === String(id)); if (!p) return; const img = (p.images && p.images[0]) || p.image || ""; document.getElementById("lbTitle").textContent = p.name; document.getElementById("lbStage").innerHTML = img ? `<img src="${escapeHtml(img)}" onclick="toggleLightboxZoom()">` : `<div style="font-size:120px;">${p.emoji || "🛍️"}</div>`; document.getElementById("imageLightbox").style.display = "flex"; }
-  function closeLightbox() { document.getElementById("imageLightbox").style.display = "none"; }
-  function renderCategories() { document.getElementById("headerCatSelect").innerHTML = CATEGORY_META.map(c => `<option ${activeCategory === c.name ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join(""); document.getElementById("amazonSubnav").innerHTML = CATEGORY_META.map(c => `<button class="subnav-link ${activeCategory === c.name ? "active" : ""}" onclick="setCategory('${escapeHtml(c.name)}')">${c.icon} ${escapeHtml(c.name)}</button>`).join(""); document.getElementById("amzCatGrid").innerHTML = CATEGORY_META.map(c => `<button class="amz-cat-card ${activeCategory === c.name ? "active" : ""}" onclick="setCategory('${escapeHtml(c.name)}')"><span class="amz-cat-icon">${c.icon}</span><span class="amz-cat-label">${escapeHtml(c.name)}</span></button>`).join(""); }
-  function setCategory(c) { activeCategory = c; renderCategories(); renderCatalog(); }
-  function setTypeFilter(t, b) { activeType = t; document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); b.classList.add("active"); renderCatalog(); }
-  function cardHtml(p) {
-    const img = (p.images && p.images[0]) || p.image || "";
-    const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-    const isBiz = p.category === "New Business Registration";
-    return `
-      <article class="card">
-        <div>
-          <div class="img-zoom-wrap" onclick="openLightbox('${escapeHtml(p.id)}')">
-            ${img ? `<img class="prod-img" src="${escapeHtml(img)}" onerror="this.src='${FALLBACK_IMG}'">` : `<span class="prod-emoji">${p.emoji || "🛍️"}</span>`}
-            <span class="zoom-hint">🔍 Zoom</span>
-          </div>
-          <div class="badge-row"><span class="badge ${isBiz ? "badge-service" : "badge-cat"}">${escapeHtml(p.category)}</span></div>
-          <h3>${escapeHtml(p.name)}</h3>
-          <p class="desc">${escapeHtml(p.desc || "")}</p>
-        </div>
-        <div>
-          <div class="price-row"><span class="price">₹${p.price}</span>${off ? `<span class="mrp">₹${p.mrp}</span><span class="off">${off}% OFF</span>` : ""}</div>
-          <div class="card-actions">
-            <button class="btn btn-secondary" onclick="addToCart('${escapeHtml(p.id)}')">+ CART</button>
-            <button class="btn" onclick="openDirectOrder('${escapeHtml(p.id)}')">${isBiz ? "CONTACT" : "BUY NOW"}</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-  function renderCatalog() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const list = products.filter(p => {
-      const catOk = activeCategory === "All"
-        ? (p.category !== "Fruits & Vegetables" && p.category !== "New Business Registration")
-        : p.category === activeCategory;
-      const typeOk = activeType === "all" || p.type === activeType;
-      const qOk = !q || `${p.name} ${p.category} ${p.desc}`.toLowerCase().includes(q);
-      return catOk && typeOk && qOk;
-    });
-    document.getElementById("combo-grid").innerHTML = list.filter(p => p.type === "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No combos.</p>';
-    document.getElementById("single-grid").innerHTML = list.filter(p => p.type !== "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No products.</p>';
-  }
-  function showPolicy(t) { const m = { shipping: ["Shipping Policy", "Free above ₹349, else ₹49."], returns: ["7-Day Return", "Eligible within 7 days."], contact: ["Contact", "Vipoonyam@Gmail.Com | +91 9999125294"] }; const [title, body] = m[t] || m.contact; document.getElementById("policyTitle").textContent = title; document.getElementById("policyBody").textContent = body; document.getElementById("policyModal").style.display = "flex"; }
-  document.getElementById("openLogoBtn").onclick = openLogoModal;
-  document.getElementById("openAppBtn").onclick = openAppModal;
-  document.getElementById("openCartBtn").onclick = () => { renderCartDrawer(); document.getElementById("cartOverlay").classList.add("open"); };
-  document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartOverlay").classList.remove("open");
-  document.getElementById("openManageBtn").onclick = openManagePanel;
-  document.getElementById("closeManageBtn").onclick = () => document.getElementById("manageOverlay").classList.remove("open");
-  renderBrandLogo(); renderCategories(); renderCatalog(); renderManageList(); updateCartBadge(); syncFromBackend();
+const API="https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec",WA="919999125294",K_P="vp_p1",K_C="vp_c1",K_L="vp_l1";
+const CATS=["All","Home & Kitchen","Home & Kitchen Combo","Fruits & Vegetables","New Business Registration","Electronics","Fashion"];
+const SEED=[
+  {id:"1",type:"single",category:"Home & Kitchen",name:"Microfiber Towels (Pack of 4)",price:199,mrp:599,emoji:"🧺",desc:"Soft lint-free towels."},
+  {id:"2",type:"combo",category:"Home & Kitchen Combo",name:"Chopper + 4x Towels Combo",price:349,mrp:1098,emoji:"🎁",desc:"Free shipping above ₹349."},
+  {id:"3",type:"single",category:"Fruits & Vegetables",name:"Fresh Apples (1 kg)",price:169,mrp:220,emoji:"🍎",desc:"Farm-fresh apples."},
+  {id:"4",type:"single",category:"Fruits & Vegetables",name:"Farm Tomatoes (1 kg)",price:49,mrp:75,emoji:"🍅",desc:"Fresh red tomatoes."},
+  {id:"5",type:"single",category:"New Business Registration",name:"Website",price:4999,mrp:9999,emoji:"🌐",desc:"If you want to get a website built, contact us."},
+  {id:"6",type:"single",category:"New Business Registration",name:"App",price:9999,mrp:19999,emoji:"📱",desc:"If you want to get a mobile app built, contact us."},
+  {id:"7",type:"single",category:"New Business Registration",name:"GST",price:999,mrp:1999,emoji:"🧾",desc:"If you want to get GST registration done, contact us."},
+  {id:"8",type:"single",category:"New Business Registration",name:"GST Return File",price:499,mrp:999,emoji:"📊",desc:"If you want to get GST return filing done, contact us."},
+  {id:"9",type:"single",category:"New Business Registration",name:"Udyam Aadhaar",price:499,mrp:999,emoji:"🏢",desc:"If you want to get Udyam Aadhaar registration done, contact us."}
+];
+let prods=JSON.parse(localStorage.getItem(K_P)||"null")||SEED,cart=JSON.parse(localStorage.getItem(K_C)||"{}"),cat="All",ord={};
+const openM=id=>document.getElementById(id).classList.add("open"),closeM=id=>document.getElementById(id).classList.remove("open"),closeD=closeM;
+const saveP=()=>localStorage.setItem(K_P,JSON.stringify(prods)),saveC=()=>{localStorage.setItem(K_C,JSON.stringify(cart));cnt.textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+function setCat(c){cat=c;renderCats();render()}
+function renderCats(){
+  catBar.innerHTML=CATS.map(c=>`<button class="${c===cat?'':'ghost'}" onclick="setCat('${c}')">${c}</button>`).join("");
+  catSel.innerHTML=CATS.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join("");
+  pCat.innerHTML=CATS.filter(c=>c!=="All").map(c=>`<option>${c}</option>`).join("");
+}
+function render(){
+  const s=q.value.trim().toLowerCase(),isBiz=cat==="New Business Registration";
+  secTitle.textContent=cat;
+  const list=prods.filter(p=>(cat==="All"?p.category!=="Fruits & Vegetables"&&p.category!=="New Business Registration":p.category===cat)&&(!s||(p.name+p.desc).toLowerCase().includes(s)));
+  grid.innerHTML=list.map(p=>`<div class="card"><div class="thumb">${p.img?`<img src="${p.img}">`:(p.emoji||"🛍️")}</div><strong>${p.name}</strong><div class="muted">${p.desc||""}</div><div class="row"><strong>₹${p.price}</strong><span class="muted"><s>₹${p.mrp||p.price}</s></span></div><div class="row"><button class="ghost" onclick="addC('${p.id}')">+ Cart</button><button onclick="openOrd('${p.id}')">${isBiz?"Contact":"Buy"}</button></div></div>`).join("")||"<p class='muted'>No items.</p>";
+}
+function addC(id){cart[id]=(cart[id]||0)+1;saveC()}
+function openCart(){drawCart();openM("cartD")}
+function drawCart(){
+  const entries=Object.entries(cart).filter(([,v])=>v>0);let sub=0,lines=[];
+  cartItems.innerHTML=entries.map(([id,qty])=>{const p=prods.find(x=>x.id===id);if(!p)return"";sub+=p.price*qty;lines.push(`${qty}x ${p.name}`);return`<div class="item"><div><strong>${p.name}</strong><div class="muted">₹${p.price*qty}</div></div><div class="row"><button class="ghost" onclick="chg('${id}',-1)">-</button><span>${qty}</span><button class="ghost" onclick="chg('${id}',1)">+</button></div></div>`}).join("")||"<p class='muted'>Empty</p>";
+  const ship=sub>=349||!sub?0:49;
+  cartFoot.innerHTML=`<div class="row" style="margin:12px 0"><span>Total</span><strong>₹${sub+ship}</strong></div><button onclick="openCartOrd(${sub},'${lines.join(", ")}')">Checkout</button><a class="btn" style="background:var(--ok);color:#04101a;margin-top:8px" href="https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}" target="_blank">WhatsApp</a>`;
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveC();drawCart()}
+function openOrd(id){const p=prods.find(x=>x.id===id);if(!p)return;ord={name:p.name,price:p.price,cart:0};oQty.disabled=0;oQty.value="1";ordTitle.textContent=p.name;oMsg.style.display="none";calcOrd();openM("ordM")}
+function openCartOrd(sub,sum){closeD("cartD");ord={name:sum,price:sub,cart:1};oQty.disabled=1;ordTitle.textContent="Cart Order";oMsg.style.display="none";calcOrd();openM("ordM")}
+function calcOrd(){const q=ord.cart?1:+oQty.value,sub=ord.price*q,ship=sub>=349||!sub?0:49;oTot.textContent="₹"+(sub+ship)}
+async function sendOrder(e){
+  e.preventDefault();const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+  try{await fetch(API,{method:"POST",mode:"no-cors",signal:c.signal,body:JSON.stringify({action:"order",Product_Name:ord.name,Quantity:ord.cart?1:+oQty.value,Unit_Price:ord.price,Payment_Mode:oPay.value,Customer_Name:oName.value,Mobile_Number:oPhone.value,Customer_Email:oEmail.value,Delivery_Address:oAddr.value})});if(ord.cart){cart={};saveC()}oMsg.className="msg ok";oMsg.textContent="Order placed.";e.target.reset()}
+  catch{oMsg.className="msg err";oMsg.textContent="Slow network. Use WhatsApp."}finally{clearTimeout(t);oMsg.style.display="block"}
+}
+function openManage(){pId.value="";document.querySelector("#mgrD form").reset();drawMgr();openM("mgrD")}
+function saveProd(e){
+  e.preventDefault();const id=pId.value||String(Date.now()),item={id,category:pCat.value,type:pType.value,name:pName.value,price:+pPrice.value,mrp:+pMrp.value||+pPrice.value,emoji:pEmoji.value||"🛍️",desc:pDesc.value};
+  const i=prods.findIndex(x=>x.id===id);if(i>-1)prods[i]=item;else prods.unshift(item);saveP();render();drawMgr();e.target.reset();pId.value=""
+}
+function editP(id){const p=prods.find(x=>x.id===id);if(!p)return;pId.value=p.id;pName.value=p.name;pCat.value=p.category;pType.value=p.type;pPrice.value=p.price;pMrp.value=p.mrp;pEmoji.value=p.emoji||"";pDesc.value=p.desc||""}
+function delP(id){prods=prods.filter(x=>x.id!==id);saveP();render();drawMgr()}
+function drawMgr(){mgrList.innerHTML=prods.map(p=>`<div class="item"><div><strong>${p.name}</strong><div class="muted">${p.category} • ₹${p.price}</div></div><div class="row"><button class="ghost" onclick="editP('${p.id}')">Edit</button><button class="danger" onclick="delP('${p.id}')">Del</button></div></div>`).join("")}
+function applyLogo(){const l=JSON.parse(localStorage.getItem(K_L)||"null");if(l)logoImg.src=l.src}
+function upLogo(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem(K_L,JSON.stringify({src:r.result}))}catch{}logoImg.src=r.result};r.readAsDataURL(f)}
+function setLogoUrl(){if(!logoUrl.value)return;localStorage.setItem(K_L,JSON.stringify({src:logoUrl.value}));logoImg.src=logoUrl.value;logoUrl.value=""}
+function resetLogo(){localStorage.removeItem(K_L);logoImg.src="icon-512.png?v=5"}
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+applyLogo();renderCats();render();saveC();
 </script>
 </body>
 </html>
