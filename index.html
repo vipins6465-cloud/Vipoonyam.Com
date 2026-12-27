@@ -40,8 +40,6 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .container { position: relative; z-index: 2; max-width: 1240px; margin: 18px auto 50px; padding: 0 16px; }
-
-    /* Hero 3D Solar System */
     .universe-first-screen {
       position: relative; min-height: calc(100vh - 86px); border-radius: 26px;
       margin-bottom: 24px; overflow: hidden; display: flex; flex-direction: column;
@@ -84,8 +82,6 @@
       font-family: "Orbitron", sans-serif; font-size: 10px; color: var(--cyan-plasma);
       background: rgba(3, 8, 18, 0.85); border: 1px solid rgba(0, 245, 255, 0.35); padding: 5px 12px; border-radius: 999px;
     }
-
-    /* Search & Tabs */
     .search-input {
       width: 100%; padding: 13px 18px; border-radius: 14px; margin-bottom: 14px;
       border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.92); color: #fff; font-size: 15px;
@@ -96,7 +92,6 @@
       background: rgba(11, 18, 32, 0.9); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.3);
     }
     .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .card {
       background: var(--bg-card); border-radius: 18px; padding: 16px;
@@ -124,8 +119,6 @@
       background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711;
     }
     .btn-wa { background: var(--whatsapp-green); color: #03150a; }
-
-    /* Amazon Zoom Modal + Order Modal */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.9);
       align-items: center; justify-content: center; padding: 16px; z-index: 120;
@@ -183,12 +176,12 @@
   </section>
 
   <div id="store-section">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search EV Scooty models, Cyber Cafe, F&V, Food Order..." oninput="renderCategory(activeCat)">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search Chopper, Towel, EV Scooty models, Cyber Cafe, F&V, Food Order..." oninput="renderCategory(activeCat)">
 
     <div class="tabs" id="catTabs">
-      <button type="button" class="tab active" data-cat="astrology">1. Astrology (Guruji Direct)</button>
+      <button type="button" class="tab" data-cat="astrology">1. Astrology (Guruji Direct)</button>
       <button type="button" class="tab" data-cat="cyber-cafe">2. Cyber Cafe</button>
-      <button type="button" class="tab" data-cat="ecommerce">3. E-Commerce (Existing)</button>
+      <button type="button" class="tab active" data-cat="ecommerce">3. E-Commerce (Chopper &amp; Towel)</button>
       <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21 Models)</button>
       <button type="button" class="tab" data-cat="fv">5. F&amp;V Fruits &amp; Vegetable</button>
       <button type="button" class="tab" data-cat="food">6. Food Order (Breakfast, Lunch &amp; Dinner)</button>
@@ -234,9 +227,27 @@
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq1ziC8scwUVMW_EVfEoBNyQh1DVl8nqosf92QpweAgZFbUUkGzN1Kwt5SYgyOyZSI/exec";
-  const GURUJI_WHATSAPP = "919999125294"; // Replace with Guruji's WhatsApp number
+  const GURUJI_WHATSAPP = "919999125294";
   const STORE_WHATSAPP  = "919999125294";
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%25' height='100%25' fill='%230b1324'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2300f5ff' font-family='sans-serif' font-weight='700' font-size='16'>Vipoonyam</text></svg>";
+
+  // Default / fallback E-Commerce listings (Chopper & Microfiber Towel)
+  const DEFAULT_ECOMMERCE = [
+    {
+      id: "VP-CHP-01",
+      name: "Manual Push & Hand-Pull Vegetable Chopper",
+      desc: "Fast kitchen prep chopper with stainless steel blades for onions, veggies & herbs.",
+      price: "₹349",
+      images: [FALLBACK_IMG]
+    },
+    {
+      id: "VP-TWL-01",
+      name: "Dual-Sided Microfiber Towel",
+      desc: "High-absorbency lint-free dual-sided microfiber towel for home, kitchen & care.",
+      price: "₹249",
+      images: [FALLBACK_IMG]
+    }
+  ];
 
   function normalizeDriveUrl(url) {
     if (!url || typeof url !== "string") return FALLBACK_IMG;
@@ -254,7 +265,6 @@
     { id: "CYB-UDYAM", title: "Udyam Banwaye", desc: "MSME / Udyam registration certificate.", price: "₹499" }
   ];
 
-  // 21 EV Scooty Models — Prices left blank/placeholder to add later
   const EV_SCOOTY_21 = [
     "Ola S1 X", "Ola S1 Z", "Ola S1 Pro",
     "TVS iQube", "TVS iQube S", "TVS iQube ST", "TVS Orbiter",
@@ -290,16 +300,27 @@
     { id: "FD-6", title: "Dinner: Khichdi Kadhi Comfort Pack", desc: "Light evening meal.", price: "₹159" }
   ];
 
-  let existingEcommerce = [];
-  let activeCat = "astrology";
+  let existingEcommerce = [...DEFAULT_ECOMMERCE];
+  let activeCat = "ecommerce";
   let activePayload = null;
 
   async function fetchExistingEcommerce() {
     try {
       const res = await fetch(SCRIPT_URL);
       const data = await res.json();
-      existingEcommerce = Array.isArray(data) ? data : (data.products || []);
-    } catch (e) { existingEcommerce = []; }
+      const rows = Array.isArray(data) ? data : (data.products || []);
+      if (rows.length) {
+        existingEcommerce = rows.map((p, idx) => ({
+          id: p.id || `SHEET-${idx + 1}`,
+          name: p.name || "Product",
+          desc: p.desc || "",
+          price: typeof p.price === "number" ? `₹${p.price}` : (p.price || "₹0"),
+          images: (p.images && p.images.length) ? p.images.map(normalizeDriveUrl) : [FALLBACK_IMG]
+        }));
+      }
+    } catch (e) {
+      existingEcommerce = [...DEFAULT_ECOMMERCE];
+    }
   }
 
   function sendDirectGurujiMessage() {
@@ -336,15 +357,231 @@
 
     if (cat === "ecommerce") {
       const list = existingEcommerce.filter(p => !q || `${p.name || ""} ${p.desc || ""}`.toLowerCase().includes(q));
-      if (!list.length) {
-        grid.innerHTML = `<div class="card"><h3>E-Commerce Listing</h3><p class="desc">Existing E-Commerce feed loaded (no extra items added).</p></div>`;
-        return;
-      }
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = list.map((p, idx) => {
         const img = normalizeDriveUrl((p.images && p.images[0]) || FALLBACK_IMG);
         return `
           <div class="card">
-            <div class="img-zoom-wrap"><img src="${img}" onerror="this.src='${FALLBACK_IMG}'" class="prod-img" alt=""></div>
-            <span class="sub-pill">E-COMMERCE (EXISTING)</span>
-            <h3>${p.name || "Product"}</h3>
-            <p class="desc">${p.desc || ""}
+            <div>
+              <div class="img-zoom-wrap" data-ec-idx="${idx}"><img src="${img}" onerror="this.src='${FALLBACK_IMG}'" class="prod-img" alt=""><span class="zoom-hint">Click to Zoom</span></div>
+              <span class="sub-pill">E-COMMERCE</span>
+              <h3>${p.name}</h3>
+              <p class="desc">${p.desc}</p>
+            </div>
+            <div>
+              <div class="price">${p.price}</div>
+              <button type="button" class="btn" data-ec-order="${idx}">ORDER NOW</button>
+            </div>
+          </div>`;
+      }).join("");
+      return;
+    }
+
+    const list = getListForCat(cat).filter(x => !q || `${x.title} ${x.desc}`.toLowerCase().includes(q));
+    grid.innerHTML = list.map((item, idx) => `
+      <div class="card">
+        <div>
+          <span class="sub-pill">${cat.toUpperCase()}</span>
+          <h3>${item.title}</h3>
+          <p class="desc">${item.desc}</p>
+        </div>
+        <div>
+          <div class="price">${item.price}</div>
+          <button type="button" class="btn" data-cat="${cat}" data-idx="${idx}">SELECT / ZOOM</button>
+        </div>
+      </div>`).join("");
+  }
+
+  document.getElementById("catTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderCategory(btn.dataset.cat);
+  });
+
+  document.getElementById("catalogGrid").addEventListener("click", (e) => {
+    const ecZoom = e.target.closest("[data-ec-idx]");
+    const ecOrder = e.target.closest("[data-ec-order]");
+    if (ecZoom || ecOrder) {
+      const idx = Number((ecZoom || ecOrder).dataset.ecIdx ?? (ecZoom || ecOrder).dataset.ecOrder);
+      const p = existingEcommerce[idx];
+      if (!p) return;
+      const item = { title: p.name, desc: p.desc, price: p.price, img: (p.images && p.images[0]) || FALLBACK_IMG };
+      activePayload = { cat: "ecommerce", item };
+      if (ecZoom) {
+        openZoomForItem(item);
+      } else {
+        document.getElementById("modalTitle").innerText = `${item.title} — ${item.price}`;
+        document.getElementById("orderModal").style.display = "flex";
+      }
+      return;
+    }
+
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    const item = getListForCat(cat)[Number(btn.dataset.idx)];
+    activePayload = { cat, item };
+    openZoomForItem({ ...item, img: FALLBACK_IMG });
+  });
+
+  function openZoomForItem(item) {
+    document.getElementById("azMainImg").src = item.img || FALLBACK_IMG;
+    document.getElementById("azTitle").innerText = item.title;
+    document.getElementById("azDesc").innerText = item.desc;
+    document.getElementById("azPrice").innerText = item.price;
+    document.getElementById("azOrderBtn").onclick = () => {
+      closeAmazonModal();
+      document.getElementById("modalTitle").innerText = `${item.title} — ${item.price}`;
+      document.getElementById("orderModal").style.display = "flex";
+    };
+    document.getElementById("amazonZoomModal").style.display = "flex";
+  }
+
+  function closeAmazonModal() {
+    document.getElementById("amazonZoomModal").style.display = "none";
+    document.getElementById("azZoomResult").style.display = "none";
+    document.getElementById("azLens").style.display = "none";
+  }
+
+  const azStage = document.getElementById("azStage");
+  const azLens = document.getElementById("azLens");
+  const azZoomResult = document.getElementById("azZoomResult");
+  const azMainImg = document.getElementById("azMainImg");
+  azStage.addEventListener("mousemove", (e) => {
+    const r = azStage.getBoundingClientRect();
+    const lx = Math.max(0, Math.min(r.width - 105, e.clientX - r.left - 52));
+    const ly = Math.max(0, Math.min(r.height - 105, e.clientY - r.top - 52));
+    azLens.style.left = `${lx}px`; azLens.style.top = `${ly}px`; azLens.style.display = "block";
+    azZoomResult.style.display = "block";
+    azZoomResult.style.backgroundImage = `url('${azMainImg.src}')`;
+    azZoomResult.style.backgroundSize = `${r.width * 2.2}px ${r.height * 2.2}px`;
+    azZoomResult.style.backgroundPosition = `-${lx * 2.2}px -${ly * 2.2}px`;
+  });
+  azStage.addEventListener("mouseleave", () => { azLens.style.display = "none"; azZoomResult.style.display = "none"; });
+
+  document.getElementById("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const notes = document.getElementById("custNotes").value.trim();
+    const text = encodeURIComponent(`Vipoonyam (${activePayload.cat.toUpperCase()}):\nItem: ${activePayload.item.title} (${activePayload.item.price})\nName: ${name}\nPhone: ${phone}\nDetails: ${notes}`);
+    window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, "_blank");
+    document.getElementById("orderModal").style.display = "none";
+  });
+
+  let flightMode = "LIVE-ORBIT", sonicBoost = 0;
+  function setFlightMode(m, btn) {
+    flightMode = m;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    sonicBoost = 1.0;
+  }
+
+  function initUniverse() {
+    if (typeof THREE === "undefined") return;
+    const sCanvas = document.getElementById("star-canvas");
+    const sScene = new THREE.Scene();
+    const sCam = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 200);
+    sCam.position.z = 30;
+    const sRen = new THREE.WebGLRenderer({ canvas: sCanvas, alpha: true });
+    sRen.setSize(window.innerWidth, window.innerHeight);
+    const sPos = new Float32Array(2200 * 3);
+    for (let i = 0; i < sPos.length; i++) sPos[i] = (Math.random() - 0.5) * 140;
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.45 }));
+    sScene.add(stars);
+
+    const stage = document.getElementById("heroReactorStage");
+    const hCanvas = document.getElementById("hero-reactor-canvas");
+    const labelsLayer = document.getElementById("planet-labels-layer");
+    const hScene = new THREE.Scene();
+    const hCam = new THREE.PerspectiveCamera(46, stage.clientWidth / stage.clientHeight, 0.1, 100);
+    hCam.position.set(0, 5.4, 12.2);
+    const hRen = new THREE.WebGLRenderer({ canvas: hCanvas, antialias: true, alpha: true });
+    hRen.setSize(stage.clientWidth, stage.clientHeight);
+
+    const group = new THREE.Group();
+    group.rotation.x = 0.25;
+    hScene.add(group);
+
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.84, 28, 28), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
+    group.add(sun);
+    hScene.add(new THREE.PointLight(0xfff3d1, 2.5, 35), new THREE.AmbientLight(0x475569, 0.85));
+
+    const sunLbl = document.createElement("div");
+    sunLbl.className = "planet-tag sun-tag";
+    sunLbl.textContent = "☀ SUN";
+    labelsLayer.appendChild(sunLbl);
+
+    const specs = [
+      ["Mercury", 1.32, 0.12, 2.35, 0xb0b0b0], ["Venus", 1.75, 0.16, 1.85, 0xf59e0b],
+      ["Earth", 2.24, 0.20, 1.50, 0x2563eb],   ["Mars", 2.74, 0.14, 1.22, 0xef4444],
+      ["Jupiter", 3.48, 0.36, 0.85, 0xd97706], ["Saturn", 4.30, 0.30, 0.65, 0xfacc15],
+      ["Uranus", 5.02, 0.23, 0.48, 0x38bdf8],  ["Neptune", 5.66, 0.22, 0.36, 0x4f46e5],
+      ["Pluto", 6.22, 0.10, 0.27, 0xcbd5e1]
+    ];
+    const planets = specs.map(([name, dist, rad, spd, col], i) => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(dist - 0.015, dist + 0.015, 80), new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.4 }));
+      ring.rotation.x = Math.PI / 2;
+      group.add(ring);
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(rad, 20, 20), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.22 }));
+      group.add(mesh);
+      const lbl = document.createElement("div");
+      lbl.className = "planet-tag";
+      lbl.textContent = name;
+      labelsLayer.appendChild(lbl);
+      return { mesh, lbl, dist, spd, angle: i * 0.7 };
+    });
+
+    let drag = false, px = 0, py = 0;
+    stage.addEventListener("mousedown", e => { drag = true; px = e.clientX; py = e.clientY; });
+    window.addEventListener("mousemove", e => {
+      if (!drag) return;
+      group.rotation.y += (e.clientX - px) * 0.012;
+      group.rotation.x += (e.clientY - py) * 0.01;
+      px = e.clientX; py = e.clientY;
+    });
+    window.addEventListener("mouseup", () => drag = false);
+
+    const clock = new THREE.Clock(), v = new THREE.Vector3();
+    function loop() {
+      requestAnimationFrame(loop);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      sonicBoost = Math.max(0, sonicBoost - dt * 0.65);
+      const sf = (flightMode === "REAL-TIME" ? 0.04 : 1.0) + sonicBoost * 5.0;
+      stars.rotation.y += 0.0007;
+      sRen.render(sScene, sCam);
+
+      const w = stage.clientWidth, h = stage.clientHeight;
+      sun.getWorldPosition(v); v.project(hCam);
+      sunLbl.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+      sunLbl.style.top = `${(-v.y * 0.5 + 0.5) * h - 18}px`;
+
+      planets.forEach(p => {
+        p.angle += 0.011 * p.spd * sf;
+        p.mesh.position.set(Math.cos(p.angle) * p.dist, 0, Math.sin(p.angle) * p.dist);
+        p.mesh.rotation.y += 0.02;
+        p.mesh.getWorldPosition(v); v.project(hCam);
+        p.lbl.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+        p.lbl.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
+      });
+      if (!drag) {
+        group.rotation.x += ((flightMode === "TOP-VIEW" ? 1.18 : 0.25) - group.rotation.x) * 0.06;
+        group.rotation.y += 0.002;
+      }
+      document.getElementById("hudVelocity").textContent = `LIVE ORBIT: ${sf.toFixed(1)}X`;
+      hRen.render(hScene, hCam);
+    }
+    loop();
+  }
+
+  window.onload = () => {
+    initUniverse();
+    renderCategory("ecommerce");
+    fetchExistingEcommerce().then(() => renderCategory(activeCat));
+  };
+</script>
+</body>
+</html>
