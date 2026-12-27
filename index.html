@@ -4,12 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIPOONYAM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-card: rgba(9, 13, 28, 0.9);
+      --bg-card: rgba(9, 13, 28, 0.92);
       --ink-white: #f8fafc;
       --ink-silver: #d4def0;
       --cyan-plasma: #00f5ff;
@@ -18,7 +15,7 @@
       --emerald-lock: #00ffa3;
       --whatsapp-green: #25D366;
     }
-    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -30,13 +27,12 @@
 
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(4, 7, 18, 0.92); backdrop-filter: blur(16px);
-      padding: 10px 16px; border-bottom: 1px solid rgba(168, 85, 247, 0.4);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(4, 7, 18, 0.94); backdrop-filter: blur(12px);
+      padding: 10px 14px; border-bottom: 1px solid rgba(168, 85, 247, 0.45);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .brand-title {
-      font-family: "Orbitron", sans-serif; font-size: clamp(16px, 4.4vw, 22px); font-weight: 900;
-      letter-spacing: 1.5px;
+      font-weight: 900; font-size: clamp(17px, 4.6vw, 22px); letter-spacing: 2px;
       background: linear-gradient(90deg, #fff, #00f5ff, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -48,64 +44,65 @@
       display: flex; align-items: center; justify-content: center;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .logo-fallback { font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 14px; color: var(--cyan-plasma); }
+    .logo-fallback { font-weight: 900; font-size: 15px; color: var(--cyan-plasma); }
     .edit-logo-btn {
-      font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 800;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
       padding: 7px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
-      border: 1px solid rgba(0, 245, 255, 0.5); background: rgba(0, 245, 255, 0.14); color: #fff;
+      border: 1px solid rgba(0, 245, 255, 0.55); background: rgba(0, 245, 255, 0.16); color: #fff;
     }
 
     .container { position: relative; z-index: 2; max-width: 1240px; margin: 12px auto 48px; padding: 0 12px; }
 
     .universe-first-screen {
-      position: relative; height: clamp(460px, 76vh, 700px); border-radius: 22px;
+      position: relative; height: 460px; border-radius: 20px;
       margin-bottom: 16px; overflow: hidden; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 16px 12px; cursor: grab; user-select: none; touch-action: pan-y;
-      background: radial-gradient(circle at 50% 50%, rgba(20, 14, 52, 0.35) 0%, rgba(2, 5, 14, 0.88) 100%);
-      border: 1.5px solid rgba(0, 245, 255, 0.38);
+      justify-content: space-between; padding: 14px 10px; cursor: grab; user-select: none; touch-action: none;
+      background: #040714;
+      border: 1.5px solid rgba(0, 245, 255, 0.42);
     }
+    @media (min-width: 768px) { .universe-first-screen { height: 580px; padding: 20px; } }
     #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
 
     .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; }
     .universe-welcome-title {
-      font-family: "Orbitron", sans-serif; font-size: clamp(1.1rem, 4.2vw, 2.7rem); font-weight: 900; margin: 0;
+      font-size: clamp(1.1rem, 4.2vw, 2.5rem); font-weight: 900; margin: 0;
       background: linear-gradient(90deg, #fff, #00f5ff, #ffd166, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; }
     .one-line-row {
-      display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 7px;
-      width: 100%; overflow-x: auto; padding: 2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .one-line-row::-webkit-scrollbar { display: none; }
 
     .mode-btn {
-      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; padding: 6px 11px; border-radius: 9px; cursor: pointer;
-      border: 1px solid rgba(0, 245, 255, 0.45); background: rgba(4, 10, 24, 0.88); color: var(--ink-silver); font-size: 9.5px; font-weight: 700;
+      flex-shrink: 0; white-space: nowrap; padding: 6px 11px; border-radius: 9px; cursor: pointer;
+      border: 1px solid rgba(0, 245, 255, 0.5); background: rgba(4, 10, 24, 0.9); color: var(--ink-silver); font-size: 10.5px; font-weight: 800;
     }
-    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.28), rgba(168, 85, 247, 0.38)); color: #fff; border-color: var(--cyan-plasma); }
+    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.3), rgba(168, 85, 247, 0.42)); color: #fff; border-color: var(--cyan-plasma); }
     .btn-igniter {
-      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
-      color: #02040a; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; font-size: 10px; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
+      color: #02040a; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; font-size: 11px; cursor: pointer;
     }
     .btn-afterburner {
-      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; background: rgba(15, 10, 28, 0.9); color: #ffd166;
-      border: 1.5px solid #ffb703; padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 10px; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap; background: rgba(15, 10, 28, 0.92); color: #ffd166;
+      border: 1.5px solid #ffb703; padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 11px; cursor: pointer;
     }
     .hud-tag {
-      flex-shrink: 0; white-space: nowrap; font-family: "Orbitron", sans-serif; font-size: 9px; color: var(--cyan-plasma);
-      background: rgba(3, 8, 18, 0.88); border: 1px solid rgba(0, 245, 255, 0.35); padding: 4px 10px; border-radius: 999px;
+      flex-shrink: 0; white-space: nowrap; font-size: 10px; font-weight: 700; color: var(--cyan-plasma);
+      background: rgba(3, 8, 18, 0.9); border: 1px solid rgba(0, 245, 255, 0.38); padding: 4px 10px; border-radius: 999px;
     }
 
     .search-input {
       width: 100%; padding: 12px 16px; border-radius: 12px; margin-bottom: 12px;
-      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.94); color: #fff; font-size: 14px;
+      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.95); color: #fff; font-size: 14px;
     }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 6px; }
     .tab {
       flex-shrink: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12.5px;
-      background: rgba(11, 18, 32, 0.92); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.3);
+      background: rgba(11, 18, 32, 0.94); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.32);
     }
     .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
@@ -113,14 +110,13 @@
       background: var(--bg-card); border-radius: 16px; padding: 14px;
       border: 1px solid rgba(168, 85, 247, 0.35); display: flex; flex-direction: column; justify-content: space-between;
     }
-    .img-zoom-wrap { position: relative; width: 100%; height: 185px; border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 10px; cursor: zoom-in; }
+    .img-zoom-wrap { position: relative; width: 100%; height: 180px; border-radius: 12px; overflow: hidden; background: #0f172a; margin-bottom: 10px; }
     .prod-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.88); color: var(--cyan-plasma); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-    .sub-pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(0, 245, 255, 0.14); color: var(--cyan-plasma); margin-bottom: 6px; }
+    .sub-pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(0, 245, 255, 0.15); color: var(--cyan-plasma); margin-bottom: 6px; }
     .card h3 { margin: 4px 0 6px; font-size: 15.5px; }
     .desc { font-size: 13px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.45; }
-    .price { font-family: "Orbitron", sans-serif; font-size: 16.5px; font-weight: 800; color: var(--emerald-lock); margin-bottom: 10px; }
-    .btn { font-family: "Orbitron", sans-serif; width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 800; font-size: 11.5px; cursor: pointer; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; }
+    .price { font-size: 17px; font-weight: 900; color: var(--emerald-lock); margin-bottom: 10px; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; }
     .btn-wa { background: var(--whatsapp-green); color: #03150a; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.92); align-items: center; justify-content: center; padding: 14px; z-index: 120; }
@@ -226,8 +222,7 @@
     if (val === undefined || val === null || String(val).trim() === "") return "Price Coming Soon";
     if (typeof val === "number") return `₹${val.toLocaleString("en-IN")}`;
     const s = String(val).trim();
-    if (/^\d+(\.\d+)?$/.test(s)) return `₹${Number(s).toLocaleString("en-IN")}`;
-    return s;
+    return /^\d+(\.\d+)?$/.test(s) ? `₹${Number(s).toLocaleString("en-IN")}` : s;
   }
 
   function normalizeDriveUrl(url) {
@@ -245,11 +240,11 @@
       img.src = normalizeDriveUrl(src);
       img.style.display = "block";
       fb.style.display = "none";
-      localStorage.setItem("vipoonyam_logo", src);
+      try { localStorage.setItem("vipoonyam_logo", src); } catch (e) {}
     }
   }
   function openLogoModal() {
-    document.getElementById("logoUrlInput").value = localStorage.getItem("vipoonyam_logo") || "";
+    try { document.getElementById("logoUrlInput").value = localStorage.getItem("vipoonyam_logo") || ""; } catch (e) {}
     document.getElementById("logoModal").style.display = "flex";
   }
   function saveLogoUrl() {
@@ -315,7 +310,6 @@
     return "ecommerce";
   }
 
-  let sheetLoaded = false;
   let activeCat = "ecommerce";
   let activePayload = null;
 
@@ -340,4 +334,20 @@
         if (title) sheetByCat[cat].push({ id: id || `SH-${Math.random().toString(36).slice(2, 7)}`, title, desc, price: priceStr, images: imgs });
       });
       Object.keys(CATALOG).forEach((cat) => {
-        CATALOG[cat] = CATALOG[cat
+        CATALOG[cat] = CATALOG[cat].map((item) => {
+          const hit = byId.get(item.id) || byCatTitle.get(`${cat}::${item.title.toLowerCase()}`);
+          return hit ? { ...item, price: hit.price, desc: hit.desc || item.desc, images: hit.images || item.images } : item;
+        });
+        const existingIds = new Set(CATALOG[cat].map(x => x.id));
+        const existingTitles = new Set(CATALOG[cat].map(x => x.title.toLowerCase()));
+        sheetByCat[cat].forEach((row) => {
+          if (!existingIds.has(row.id) && !existingTitles.has(row.title.toLowerCase())) CATALOG[cat].push(row);
+        });
+      });
+      renderCategory(activeCat);
+    } catch (e) {}
+  }
+
+  function sendDirectGurujiMessage() {
+    window.open(`https://wa.me/${GURUJI_WHATSAPP}?text=${encodeURIComponent("Hello Guruji! A customer has arrived from the Vipoonyam website for an Astrology consultation.")}`, "_blank");
+  
