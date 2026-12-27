@@ -6,7 +6,7 @@
   <title>Vipoonyam | All-in-One Online Marketplace</title>
   <meta name="description" content="Everything You Need. One Destination. Shop trending deals, electronics, lifestyle, home & kitchen essentials, fruits, vegetables, and value combos at Vipoonyam.">
   <meta name="theme-color" content="#060918">
-  <link id="pwa-manifest-link" rel="manifest" href="">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@
       --emerald-lock: #00ffa3;
       --whatsapp-green: #25D366;
       --danger: #ef4444;
+      --cosmic-energy: 1;
     }
 
     *, *::before, *::after {
@@ -34,11 +35,52 @@
 
     body {
       margin: 0;
-      background: radial-gradient(circle at 75% 18%, #160c36 0%, #060918 48%, #010205 100%);
+      background: radial-gradient(circle at 75% 18%, #1a0d42 0%, #060918 48%, #010205 100%);
       color: var(--ink-white);
       overflow-x: hidden;
       min-height: 100vh;
+      perspective: 1400px;
     }
+
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cosmic-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: calc(0.75 * var(--cosmic-energy));
+    }
+
+    .cosmic-aura {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(0, 245, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(0, 255, 163, 0.12), transparent 48%);
+      filter: blur(28px);
+      animation: cosmicDrift5D 18s ease-in-out infinite alternate;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes cosmicDrift5D {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg); }
+      50% { transform: translate3d(2%, -1%, 40px) scale(1.06) rotate(2deg); }
+      100% { transform: translate3d(-1%, 3%, -20px) scale(1.03) rotate(-2deg); }
+    }
+
+    header, nav.amazon-subnav, .container, footer, .overlay, .modal, .lightbox, .toast {
+      position: relative;
+      z-index: 2;
+    }
+
+    .overlay, .modal, .lightbox, .toast { position: fixed; }
 
     header {
       background: rgba(4, 7, 18, 0.94);
@@ -52,29 +94,32 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.42);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 10px 35px rgba(0, 245, 255, 0.08);
     }
 
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 
     .logo-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 21px;
-      background: linear-gradient(135deg, var(--cyan-plasma), var(--quantum-violet));
-      color: #030711;
-      font-weight: 900;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.18), rgba(168, 85, 247, 0.25));
+      border: 1.5px solid rgba(0, 245, 255, 0.65);
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.35);
+      flex-shrink: 0;
     }
+
+    .logo-badge svg { width: 34px; height: 34px; display: block; }
 
     .brand-title {
       font-family: "Orbitron", sans-serif;
       font-size: 21px;
       font-weight: 900;
       letter-spacing: 2px;
-      background: linear-gradient(90deg, #ffffff 0%, #00f5ff 55%, #c084fc 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #00f5ff 50%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.05;
@@ -93,11 +138,11 @@
     .header-search {
       flex: 1;
       min-width: 240px;
-      max-width: 500px;
+      max-width: 480px;
       display: flex;
       border-radius: 10px;
       overflow: hidden;
-      border: 1.5px solid rgba(0, 245, 255, 0.4);
+      border: 1.5px solid rgba(0, 245, 255, 0.45);
       background: #fff;
     }
 
@@ -131,7 +176,7 @@
       font-size: 15px;
     }
 
-    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .header-btn {
       display: inline-flex;
@@ -141,17 +186,20 @@
       color: #ffffff;
       border: 1.5px solid var(--cyan-plasma);
       border-radius: 11px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-family: "Orbitron", sans-serif;
       font-weight: 800;
-      font-size: 10px;
+      font-size: 9.8px;
       cursor: pointer;
       text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .header-btn.manage-btn { border-color: var(--quantum-violet); background: rgba(168, 85, 247, 0.2); }
+    .header-btn:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(0, 245, 255, 0.35); }
+    .header-btn.manage-btn { border-color: var(--quantum-violet); background: rgba(168, 85, 247, 0.22); }
     .header-btn.biz-btn { border-color: var(--emerald-lock); background: rgba(0, 255, 163, 0.14); }
     .header-btn.app-btn { border-color: #facc15; background: rgba(250, 204, 21, 0.16); color: #fef08a; }
+    .header-btn.cosmic-btn { border-color: #e879f9; background: rgba(232, 121, 249, 0.16); color: #f5d0fe; }
 
     .cart-count {
       display: inline-grid;
@@ -166,7 +214,7 @@
     }
 
     .amazon-subnav {
-      background: #0d152b;
+      background: rgba(13, 21, 43, 0.92);
       border-bottom: 1px solid rgba(0, 245, 255, 0.2);
       padding: 0 24px;
       display: flex;
@@ -196,59 +244,24 @@
 
     .container { max-width: 1220px; margin: 0 auto 28px; padding: 0 16px; }
 
-    .amz-cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .amz-cat-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(168, 85, 247, 0.32);
-      border-radius: 16px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .amz-cat-card:hover, .amz-cat-card.active {
-      transform: translateY(-2px);
-      border-color: var(--cyan-plasma);
-      background: rgba(0, 245, 255, 0.1);
-    }
-
-    .amz-cat-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(0, 245, 255, 0.2));
-    }
-
-    .amz-cat-label { font-size: 12px; font-weight: 800; color: #fff; text-align: center; line-height: 1.25; }
-
     .hero-banner {
       margin: 18px 0 16px;
       padding: 28px 26px;
       border-radius: 22px;
-      background: linear-gradient(125deg, rgba(168, 85, 247, 0.24), rgba(0, 245, 255, 0.12) 55%, rgba(9, 14, 32, 0.92));
-      border: 1.5px solid rgba(0, 245, 255, 0.38);
+      background: linear-gradient(125deg, rgba(168, 85, 247, 0.28), rgba(0, 245, 255, 0.14) 52%, rgba(9, 14, 32, 0.94));
+      border: 1.5px solid rgba(0, 245, 255, 0.42);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(168, 85, 247, 0.18);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
     }
 
     .hero-banner h1 { font-family: "Orbitron", sans-serif; margin: 8px 0 8px; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.15; }
-    .hero-banner p { margin: 0 0 14px; color: var(--ink-silver); max-width: 560px; line-height: 1.55; font-size: 14px; }
+    .hero-banner p { margin: 0 0 14px; color: var(--ink-silver); max-width: 580px; line-height: 1.55; font-size: 14px; }
 
     .hero-pill {
       display: inline-block;
@@ -259,9 +272,51 @@
       border: 1px solid rgba(0, 245, 255, 0.45);
       padding: 4px 12px;
       border-radius: 999px;
+      box-shadow: 0 0 14px rgba(0, 245, 255, 0.25);
     }
 
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .amz-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .amz-cat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .amz-cat-card:hover, .amz-cat-card.active {
+      transform: translate3d(0, -5px, 18px) rotateX(6deg);
+      border-color: var(--cyan-plasma);
+      background: rgba(0, 245, 255, 0.12);
+      box-shadow: 0 14px 28px rgba(0, 245, 255, 0.22);
+    }
+
+    .amz-cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(0, 245, 255, 0.22));
+      transform: translateZ(14px);
+    }
+
+    .amz-cat-label { font-size: 12px; font-weight: 800; color: #fff; text-align: center; line-height: 1.25; }
 
     .search-status-bar {
       display: none;
@@ -278,17 +333,13 @@
     }
 
     .feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-
     .feature-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid rgba(0, 245, 255, 0.25);
-      border-radius: 16px;
-      padding: 13px 16px;
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-card); border: 1px solid rgba(0, 245, 255, 0.25);
+      border-radius: 16px; padding: 13px 16px;
+      transition: transform 0.25s ease;
     }
-
+    .feature-box:hover { transform: translate3d(0, -3px, 12px); }
     .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: rgba(168, 85, 247, 0.22); font-size: 19px; }
 
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
@@ -301,26 +352,46 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
 
-    .card {
+    .card, .biz-card {
       position: relative;
-      background: var(--bg-card);
       border-radius: 18px;
       padding: 15px;
-      border: 1px solid rgba(168, 85, 247, 0.32);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.36);
+    }
+
+    .card::before, .biz-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 18px;
+      background: linear-gradient(125deg, rgba(0, 245, 255, 0.35), rgba(168, 85, 247, 0.32), rgba(0, 255, 163, 0.28));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card:hover::before, .biz-card:hover::before { opacity: calc(0.65 * var(--cosmic-energy)); }
+    .card > *, .biz-card > * { position: relative; z-index: 1; }
+
+    .card:hover, .biz-card:hover {
+      border-color: var(--cyan-plasma);
+      box-shadow: 0 22px 45px rgba(0, 245, 255, 0.18), 0 0 28px rgba(168, 85, 247, 0.24);
     }
 
     .biz-card {
-      position: relative;
       background: linear-gradient(145deg, rgba(0, 255, 163, 0.08), rgba(9, 13, 28, 0.92));
-      border-radius: 18px;
-      padding: 16px;
       border: 1px solid rgba(0, 255, 163, 0.38);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
     }
 
@@ -331,12 +402,12 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      z-index: 4;
+      z-index: 5;
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(239, 68, 68, 0.6);
-      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      background: rgba(15, 23, 42, 0.95);
       color: #fca5a5;
       font-size: 13px;
       cursor: pointer;
@@ -356,6 +427,7 @@
       place-items: center;
       cursor: zoom-in;
       overflow: hidden;
+      transform: translateZ(18px);
     }
 
     .prod-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.14s ease-out; transform-origin: 50% 50%; will-change: transform; }
@@ -364,17 +436,10 @@
     .img-zoom-wrap.zooming .prod-emoji { transform: scale(1.55); }
 
     .zoom-hint {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(4, 10, 22, 0.84);
-      color: var(--cyan-plasma);
-      border: 1px solid rgba(0, 245, 255, 0.35);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      pointer-events: none;
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(4, 10, 22, 0.84); color: var(--cyan-plasma);
+      border: 1px solid rgba(0, 245, 255, 0.35); font-size: 10px;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px; pointer-events: none;
     }
 
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -384,7 +449,7 @@
     .badge-cat { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4); }
     .badge-biz { background: rgba(0, 255, 163, 0.14); color: var(--emerald-lock); border: 1px solid rgba(0, 255, 163, 0.4); }
 
-    .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.38; color: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.38; color: #fff; padding-right: 22px; }
     .desc { font-size: 12.5px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.48; }
     .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .price { font-family: "Orbitron", sans-serif; font-size: 18.5px; font-weight: 800; color: #fff; }
@@ -472,13 +537,35 @@
       .header-search { order: 3; max-width: 100%; width: 100%; }
       .amazon-subnav { padding: 0 12px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cosmic-aura { animation: none; }
+      .card, .biz-card, .amz-cat-card { transition: none; }
+    }
   </style>
 </head>
 <body>
 
+<div class="cosmic-bg" aria-hidden="true">
+  <div class="cosmic-aura"></div>
+  <canvas id="cosmicCanvas" class="cosmic-canvas"></canvas>
+</div>
+
 <header>
   <a href="#" class="brand">
-    <div class="logo-badge">V</div>
+    <div class="logo-badge" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vpGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f5ff"/>
+            <stop offset="55%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#00ffa3"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="26" stroke="url(#vpGrad)" stroke-width="3" stroke-dasharray="10 6"/>
+        <path d="M14 18L32 50L50 18H40.5L32 33.8L23.5 18H14Z" fill="url(#vpGrad)"/>
+      </svg>
+    </div>
     <div>
       <div class="brand-title">VIPOONYAM</div>
       <div class="brand-sub">All-in-One Online Marketplace</div>
@@ -494,9 +581,10 @@
   </div>
 
   <div class="header-right">
+    <button type="button" class="header-btn cosmic-btn" id="toggleCosmicBtn" onclick="toggleCosmicMotion()">🌌 5D Cosmic: ON</button>
     <button type="button" class="header-btn app-btn" id="openAppBtn">📲 Download App</button>
     <button type="button" class="header-btn biz-btn" id="openBizBtn">🏢 Business</button>
-    <button type="button" class="header-btn manage-btn" id="openManageBtn">⚙ Manage</button>
+    <button type="button" class="header-btn manage-btn" id="openManageBtn">⚙ Add/Remove</button>
     <button type="button" class="header-btn" id="openCartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
@@ -504,13 +592,14 @@
 <nav class="amazon-subnav" id="amazonSubnav" aria-label="Departments"></nav>
 
 <div class="container">
-  <section class="hero-banner">
+  <section class="hero-banner" id="heroBanner" onmousemove="handleHero3D(event, this)" onmouseleave="resetHero3D(this)">
     <div>
-      <span class="hero-pill">FREE SHIPPING ABOVE ₹349 • 7-DAY RETURN</span>
+      <span class="hero-pill">3D • 4D • 5D COSMIC ENERGY • FREE SHIPPING ABOVE ₹349</span>
       <h1>Everything You Need at Vipoonyam</h1>
-      <p>Shop home &amp; kitchen essentials, fresh fruits, vegetables, value combos, electronics, fashion, and local businesses with Amazon-style zoom &amp; fast dispatch.</p>
+      <p>Shop home &amp; kitchen essentials, fresh fruits, vegetables, value combos, electronics, fashion, and local businesses with 3D/4D/5D cosmic motion.</p>
       <div class="hero-actions">
         <button type="button" class="btn" style="width:auto;" onclick="document.getElementById('combo-section').scrollIntoView({behavior:'smooth'})">SHOP VALUE COMBOS ↓</button>
+        <button type="button" class="btn btn-secondary" style="width:auto;" onclick="openManagePanel()">+ ADD / REMOVE PRODUCT</button>
         <button type="button" class="btn btn-gold" style="width:auto;" onclick="openAppModal()">📲 DOWNLOAD APP</button>
         <button type="button" class="btn btn-emerald" style="width:auto;" onclick="openBusinessPanel()">+ REGISTER BUSINESS</button>
       </div>
@@ -638,11 +727,11 @@
   </aside>
 </div>
 
-<!-- Manage Listings Drawer -->
+<!-- Manage Listings Drawer (+ Add / Remove Product) -->
 <div class="overlay" id="manageOverlay">
   <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="manageTitle">
     <div class="cart-head">
-      <h3 id="manageTitle">Manage Listings</h3>
+      <h3 id="manageTitle">Add / Remove Products</h3>
       <button type="button" class="btn close-btn" style="width:auto;padding:6px 12px;" id="closeManageBtn">✕</button>
     </div>
 
@@ -698,12 +787,12 @@
       <label for="newDesc">Short Description</label>
       <textarea id="newDesc" rows="2" placeholder="Freshness, weight, pack size..."></textarea>
 
-      <button type="submit" class="btn" style="margin-top:6px;">+ ADD LISTING</button>
+      <button type="submit" class="btn" style="margin-top:6px;">+ ADD PRODUCT</button>
     </form>
 
     <hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:13px;">Current Listings (<span id="manageCount">0</span>)</strong>
+      <strong style="font-size:13px;">Current Products (<span id="manageCount">0</span>)</strong>
       <button type="button" class="btn btn-secondary" style="width:auto;padding:5px 10px;font-size:9.5px;" onclick="syncFromBackend(true)">Refresh</button>
     </div>
     <div id="manageList"></div>
@@ -804,24 +893,6 @@
 </footer>
 
 <script>
-  // Dynamic Web App Manifest for PWA install support
-  (function initPwaManifest() {
-    try {
-      const iconSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23060918'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='110' fill='%2300f5ff'>V</text></svg>";
-      const manifest = {
-        name: "Vipoonyam Online Marketplace",
-        short_name: "Vipoonyam",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#060918",
-        theme_color: "#060918",
-        icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml" }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      document.getElementById("pwa-manifest-link").setAttribute("href", URL.createObjectURL(blob));
-    } catch {}
-  })();
-
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
   const STORE_WHATSAPP = "919999125294";
   const FREE_SHIPPING_THRESHOLD = 349;
@@ -859,6 +930,97 @@
   let currentOrder = { id: null, name: "", unitPrice: 0, qty: 1, isCart: false };
   let lbZoomed = false;
   let deferredInstallPrompt = null;
+  let cosmicEnabled = true;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  (function initCosmicParticles() {
+    const canvas = document.getElementById("cosmicCanvas");
+    const ctx = canvas.getContext("2d");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let w = 0, h = 0;
+    const orbs = Array.from({ length: 48 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.25 + Math.random() * 1.15,
+      r: 1.2 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 0.00045,
+      vy: (Math.random() - 0.5) * 0.00045,
+      phase: Math.random() * Math.PI * 2,
+      hue: i % 3 === 0 ? "0, 245, 255" : (i % 3 === 1 ? "168, 85, 247" : "0, 255, 163")
+    }));
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let tick = 0;
+    function frame() {
+      tick += 0.018;
+      ctx.clearRect(0, 0, w, h);
+      if (cosmicEnabled) {
+        for (const o of orbs) {
+          o.x = (o.x + o.vx * o.z + 1) % 1;
+          o.y = (o.y + o.vy * o.z + 1) % 1;
+          const pulse = 0.45 + 0.55 * Math.sin(tick + o.phase);
+          const px = o.x * w + Math.sin(tick * 0.7 + o.phase) * 14 * o.z;
+          const py = o.y * h + Math.cos(tick * 0.6 + o.phase) * 14 * o.z;
+          const rad = o.r * (0.8 + o.z * 0.65);
+
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, rad * 4.5);
+          grad.addColorStop(0, `rgba(${o.hue}, ${0.85 * pulse})`);
+          grad.addColorStop(1, `rgba(${o.hue}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, rad * 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
+  function toggleCosmicMotion() {
+    cosmicEnabled = !cosmicEnabled;
+    document.documentElement.style.setProperty("--cosmic-energy", cosmicEnabled ? "1" : "0");
+    document.getElementById("toggleCosmicBtn").textContent = cosmicEnabled ? "🌌 5D Cosmic: ON" : "🌌 5D Cosmic: OFF";
+    showToast(cosmicEnabled ? "3D/4D/5D Cosmic Energy ON" : "Cosmic motion paused");
+  }
+
+  function handleHero3D(e, el) {
+    if (!cosmicEnabled) return;
+    const r = el.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+    el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(16px)`;
+  }
+
+  function resetHero3D(el) { el.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0px)"; }
+
+  function bindCard3DMotion() {
+    document.querySelectorAll(".card, .biz-card").forEach(card => {
+      card.onmousemove = (e) => {
+        if (!cosmicEnabled) return;
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+        card.style.transform = `translate3d(0, -6px, 24px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      };
+      card.onmouseleave = () => {
+        card.style.transform = "translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)";
+      };
+    });
+  }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
@@ -939,6 +1101,11 @@
     renderCatalog();
   }
 
+  function openManagePanel() {
+    renderManageList();
+    document.getElementById("manageOverlay").classList.add("open");
+  }
+
   function openBusinessPanel() {
     renderBusinesses();
     document.getElementById("bizOverlay").classList.add("open");
@@ -1006,6 +1173,7 @@
         <button type="button" class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:10px;" onclick="removeBusiness('${escapeHtml(b.id)}')">Remove</button>
       </div>
     `).join("");
+    bindCard3DMotion();
   }
 
   function handleCardZoomMove(e, wrap) {
@@ -1081,7 +1249,7 @@
       method: "POST", mode: "no-cors",
       body: JSON.stringify({ action: "addProduct", name: item.name, category: item.category, price: item.price, mrp: item.mrp, image: image, desc: item.desc })
     });
-    showToast("Listing added!");
+    showToast("Product added!");
   }
 
   function removeListing(id) {
@@ -1097,7 +1265,7 @@
       method: "POST", mode: "no-cors",
       body: JSON.stringify({ action: "deleteProduct", name: target.name })
     });
-    showToast("Listing removed!");
+    showToast("Product removed!");
   }
 
   function renderManageList() {
@@ -1275,7 +1443,7 @@
     const media = imgSrc ? `<img class="prod-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'">` : `<span class="prod-emoji">${p.emoji || "🛍️"}</span>`;
     return `
       <article class="card">
-        <button type="button" class="card-remove-btn" title="Remove listing" onclick="removeListing('${escapeHtml(p.id)}')">🗑</button>
+        <button type="button" class="card-remove-btn" title="Remove product" onclick="removeListing('${escapeHtml(p.id)}')">🗑</button>
         <div>
           <div class="img-zoom-wrap" onmousemove="handleCardZoomMove(event, this)" onmouseleave="handleCardZoomLeave(this)" onclick="openLightbox('${escapeHtml(p.id)}')">
             ${media}
@@ -1322,6 +1490,7 @@
 
     document.getElementById("combo-grid").innerHTML = list.filter(p => p.type === "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No combos match. Click Reset Filters.</p>';
     document.getElementById("single-grid").innerHTML = list.filter(p => p.type !== "combo").map(cardHtml).join("") || '<p style="color:var(--ink-muted);">No products match. Click Reset Filters.</p>';
+    bindCard3DMotion();
   }
 
   function showPolicy(type) {
@@ -1341,7 +1510,7 @@
   document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
   document.getElementById("cartOverlay").addEventListener("click", e => { if (e.target === document.getElementById("cartOverlay")) document.getElementById("cartOverlay").classList.remove("open"); });
 
-  document.getElementById("openManageBtn").addEventListener("click", () => { renderManageList(); document.getElementById("manageOverlay").classList.add("open"); });
+  document.getElementById("openManageBtn").addEventListener("click", openManagePanel);
   document.getElementById("closeManageBtn").addEventListener("click", () => document.getElementById("manageOverlay").classList.remove("open"));
   document.getElementById("manageOverlay").addEventListener("click", e => { if (e.target === document.getElementById("manageOverlay")) document.getElementById("manageOverlay").classList.remove("open"); });
 
