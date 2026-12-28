@@ -39,13 +39,14 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap;
     }
     .hero-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .sync-pill, .ist-pill {
+    .sync-pill, .ist-pill, .mode-pill {
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       background: rgba(11, 19, 36, 0.9); border: 1px solid rgba(148, 163, 184, 0.45);
       color: #cbd5e1; white-space: nowrap;
     }
     .sync-pill.live { border-color: var(--emerald); color: var(--emerald); }
     .ist-pill { border-color: rgba(245, 184, 65, 0.55); color: #fff3c4; }
+    .mode-pill { border-color: rgba(0, 245, 255, 0.65); color: var(--cyan-plasma); }
     .hdr-btn {
       background: rgba(11, 19, 36, 0.92); color: #f8fafc;
       border: 1px solid rgba(245, 184, 65, 0.7); border-radius: 10px;
@@ -80,13 +81,13 @@
     }
     .search-bar::placeholder { color: #94a3b8; }
 
-    /* Flipkart-Style Horizontal Category Strip */
+    /* Flipkart-Style Horizontal Category Strip (A-Z) */
     .fk-cats {
       display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px;
       margin-bottom: 14px; scrollbar-width: thin;
     }
     .fk-cat {
-      min-width: 104px; display: flex; flex-direction: column; align-items: center; gap: 7px;
+      min-width: 108px; display: flex; flex-direction: column; align-items: center; gap: 7px;
       background: transparent; border: none; color: #cbd5e1; cursor: pointer; padding: 4px 6px;
     }
     .fk-icon {
@@ -194,6 +195,7 @@
   <div class="solar-overlay-top">
     <span class="brand-title">VIPOONYAM</span>
     <div class="hero-right">
+      <span class="mode-pill" id="modeBadge">MODE: REAL-TIME</span>
       <span class="ist-pill" id="istClock">IST --:--:--</span>
       <span class="sync-pill" id="syncBadge">Syncing Sheet...</span>
       <button type="button" class="hdr-btn" onclick="openManage()">Manage</button>
@@ -215,15 +217,8 @@
 <div class="container">
   <input type="search" id="searchInput" class="search-bar" placeholder="Search products, EV scooty, GST, fruits, food..." oninput="renderItems()">
 
-  <!-- Flipkart-Style Horizontal Categories -->
-  <div class="fk-cats" id="catTabs">
-    <button type="button" class="fk-cat active" data-cat="ecommerce"><span class="fk-icon">🛍️</span><span class="fk-label">3. E-Commerce</span></button>
-    <button type="button" class="fk-cat" data-cat="astrology"><span class="fk-icon">☸</span><span class="fk-label">1. Astrology</span></button>
-    <button type="button" class="fk-cat" data-cat="cyber-cafe"><span class="fk-icon">💻</span><span class="fk-label">2. Cyber Cafe</span></button>
-    <button type="button" class="fk-cat" data-cat="ev-scooty"><span class="fk-icon">⚡</span><span class="fk-label">4. EV Scooty (21)</span></button>
-    <button type="button" class="fk-cat" data-cat="fv"><span class="fk-icon">🥬</span><span class="fk-label">5. Fruits &amp; Veg</span></button>
-    <button type="button" class="fk-cat" data-cat="food"><span class="fk-icon">🍱</span><span class="fk-label">6. Food Order</span></button>
-  </div>
+  <!-- Flipkart-Style Horizontal Categories (A-Z) -->
+  <div class="fk-cats" id="catTabs"></div>
 
   <div class="sec-head">
     <h2 class="sec-title">Product's Catalogs</h2>
@@ -252,15 +247,12 @@
   </div>
 </div>
 
-<!-- Order Modal -->
+<!-- Order Modal (UPI / COD Payment option removed) -->
 <div class="modal" id="orderModal">
   <div class="box">
     <div class="row"><h3 id="orderTitle" style="margin:0">Confirm Order</h3><button type="button" class="ghost" onclick="closeM('orderModal')">X</button></div>
     <form id="orderForm">
-      <div class="row">
-        <select id="oQty" onchange="calcOrder()"><option value="1">Qty: 1</option><option value="2">Qty: 2</option><option value="3">Qty: 3</option></select>
-        <select id="oPay"><option value="COD">COD</option><option value="UPI">UPI</option></select>
-      </div>
+      <select id="oQty" onchange="calcOrder()"><option value="1">Qty: 1</option><option value="2">Qty: 2</option><option value="3">Qty: 3</option></select>
       <input type="text" id="oName" required placeholder="Full Name *">
       <input type="tel" id="oPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-Digit Mobile *">
       <input type="email" id="oEmail" required placeholder="Email *">
@@ -272,7 +264,7 @@
   </div>
 </div>
 
-<!-- Manage Listings Modal -->
+<!-- Manage Listings Modal (A-Z categories) -->
 <div class="modal" id="manageModal">
   <div class="box">
     <div class="row">
@@ -286,12 +278,12 @@
       <input type="text" id="pName" required placeholder="Listing Name *">
       <div class="row">
         <select id="pCat">
-          <option value="Home & Kitchen">E-Commerce (Home &amp; Kitchen)</option>
           <option value="Astrology">Astrology</option>
           <option value="Cyber Cafe">Cyber Cafe</option>
+          <option value="Home & Kitchen">E-Commerce (Home &amp; Kitchen)</option>
           <option value="EV Scooty">EV Scooty</option>
-          <option value="Fruits & Vegetables">Fruits &amp; Vegetables</option>
           <option value="Food Order">Food Order</option>
+          <option value="Fruits & Vegetables">Fruits &amp; Vegetables</option>
         </select>
         <input type="number" id="pPrice" required placeholder="Price (₹) *">
       </div>
@@ -313,6 +305,15 @@
 
   const svgArt = (bg, gold, title, sub) =>
     `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><defs><radialGradient id="r" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="#050914"/></radialGradient></defs><rect width="480" height="300" fill="url(#r)"/><circle cx="240" cy="135" r="78" fill="none" stroke="${gold}" stroke-width="3" opacity="0.65"/><text x="240" y="142" text-anchor="middle" fill="#fff3c4" font-family="system-ui,sans-serif" font-weight="800" font-size="24">${title}</text><text x="240" y="255" text-anchor="middle" fill="${gold}" font-family="system-ui,sans-serif" font-weight="700" font-size="15">${sub}</text></svg>`)}`;
+
+  const CATEGORIES_AZ = [
+    { key: "astrology", icon: "☸", label: "Astrology" },
+    { key: "cyber-cafe", icon: "💻", label: "Cyber Cafe" },
+    { key: "ecommerce", icon: "🛍️", label: "E-Commerce" },
+    { key: "ev-scooty", icon: "⚡", label: "EV Scooty (21)" },
+    { key: "food", icon: "🍱", label: "Food Order" },
+    { key: "fv", icon: "🥬", label: "Fruits & Vegetables" }
+  ].sort((a, b) => a.label.localeCompare(b.label));
 
   const CATALOG_CARDS = [
     { cat: "astrology", icon: "☸", title: "Astrology", img: svgArt("#3d2a0b", "#f5b841", "ASTROLOGY", "Yantra & Kundli") },
@@ -352,12 +353,20 @@
     ]
   };
 
-  let itemsByCat = JSON.parse(localStorage.getItem("vp_items_v5") || "null") || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  let itemsByCat = JSON.parse(localStorage.getItem("vp_items_v6") || "null") || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
   let activeCat = "ecommerce", currentOrder = null;
 
   const openM = id => document.getElementById(id).classList.add("open");
   const closeM = id => document.getElementById(id).classList.remove("open");
-  const saveLocal = () => localStorage.setItem("vp_items_v5", JSON.stringify(itemsByCat));
+  const saveLocal = () => localStorage.setItem("vp_items_v6", JSON.stringify(itemsByCat));
+
+  function renderTabsAZ() {
+    document.getElementById("catTabs").innerHTML = CATEGORIES_AZ.map(c => `
+      <button type="button" class="fk-cat ${c.key === activeCat ? "active" : ""}" data-cat="${esc(c.key)}">
+        <span class="fk-icon">${c.icon}</span><span class="fk-label">${esc(c.label)}</span>
+      </button>
+    `).join("");
+  }
 
   function showMsg(el, ok, text) {
     el.className = "msg " + (ok ? "ok" : "err");
@@ -447,7 +456,7 @@
 
   function setCat(cat) {
     activeCat = cat;
-    document.querySelectorAll(".fk-cat").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+    renderTabsAZ();
     renderCatalogCards();
     renderItems();
   }
@@ -564,7 +573,7 @@
       Product_Name: currentOrder?.name || activeCat,
       Quantity: Number(document.getElementById("oQty").value) || 1,
       Unit_Price: Number(currentOrder?.price || 0),
-      Payment_Mode: document.getElementById("oPay").value,
+      Payment_Mode: "Direct",
       Customer_Name: document.getElementById("oName").value.trim(),
       Mobile_Number: document.getElementById("oPhone").value.trim(),
       Customer_Email: document.getElementById("oEmail").value.trim(),
@@ -653,12 +662,25 @@
 
   /* Real-Time 9-Planet Solar Engine (RT / 3D / 4D / 5D / Missile Boost) */
   let motionMode = "RT", boost = 0;
+  const MODE_LABELS = {
+    RT: "MODE: REAL-TIME",
+    "3D": "MODE: 3D ORBIT",
+    "4D": "MODE: 4D WAVE",
+    "5D": "MODE: 5D HYPERSONIC"
+  };
   function setMode(m, btn) {
     motionMode = m;
+    document.getElementById("modeBadge").textContent = MODE_LABELS[m] || "MODE: REAL-TIME";
     document.querySelectorAll(".m-btn").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
   }
-  function boostPulse() { boost = 1.0; }
+  function boostPulse() {
+    boost = 1.0;
+    document.getElementById("modeBadge").textContent = "MODE: MISSILE BOOST";
+    setTimeout(() => {
+      document.getElementById("modeBadge").textContent = MODE_LABELS[motionMode] || "MODE: REAL-TIME";
+    }, 1200);
+  }
 
   (function initSolar() {
     const oc = document.getElementById("solar-canvas"), ctx = oc.getContext("2d");
@@ -679,46 +701,50 @@
     function resize() { const box = oc.parentElement.getBoundingClientRect(); oc.width = box.width; oc.height = box.height; }
     resize(); addEventListener("resize", resize);
     function frame() {
-      const speedMult = motionMode === "5D" ? 3.4 : motionMode === "4D" ? 2.0 : motionMode === "3D" ? 1.0 : 0.35;
+      const speedMult = motionMode === "5D" ? 3.6 : motionMode === "4D" ? 2.1 : motionMode === "3D" ? 1.15 : 0.35;
       t += 0.015 * (speedMult + boost * 4.5);
       boost = Math.max(0, boost - 0.025);
       const w = oc.width, h = oc.height;
-      if (motionMode === "5D" || boost > 0.1) { ctx.fillStyle = "rgba(4,7,18,0.24)"; ctx.fillRect(0, 0, w, h); }
+      if (motionMode === "5D" || boost > 0.1) { ctx.fillStyle = "rgba(4,7,18,0.22)"; ctx.fillRect(0, 0, w, h); }
       else { ctx.clearRect(0, 0, w, h); }
-      ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.strokeStyle = "rgba(0,245,255,0.45)";
+
+      ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.strokeStyle = "rgba(0,245,255,0.5)";
       for (const s of stars) {
         const sx = s.x * w, sy = s.y * h;
-        if (motionMode === "5D" || boost > 0.15) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 18 - boost * 35, sy); ctx.stroke(); }
+        if (motionMode === "5D" || boost > 0.15) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 20 - boost * 38, sy); ctx.stroke(); }
         else { ctx.fillRect(sx, sy, s.s, s.s); }
-        s.x -= s.spd * (motionMode === "5D" ? 2.5 : 0.35) * (1 + boost * 3);
+        s.x -= s.spd * (motionMode === "5D" ? 2.8 : 0.35) * (1 + boost * 3);
         if (s.x < 0) s.x = 1;
       }
+
       const cx = w / 2, cy = h / 2 + 12, scale = Math.min(w / 760, 1);
-      const tilt = motionMode === "4D" ? -0.14 + Math.sin(t * 0.6) * 0.18 : -0.14;
-      const squash = motionMode === "4D" ? 0.36 + Math.cos(t * 0.8) * 0.1 : 0.36;
+      const tilt = motionMode === "4D" ? -0.14 + Math.sin(t * 0.65) * 0.22 : -0.14;
+      const squash = motionMode === "4D" ? 0.36 + Math.cos(t * 0.85) * 0.12 : 0.36;
       const daysSinceEpoch = (Date.now() - Date.UTC(2000, 0, 1)) / 86400000;
 
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
-      ctx.fillStyle = "rgba(245, 200, 110, 0.42)";
+      ctx.fillStyle = "rgba(245, 200, 110, 0.44)";
       for (const d of dust) {
         const ax = Math.cos(d.a + t * 0.1) * d.d * scale;
         const ay = Math.sin(d.a + t * 0.1) * d.d * squash * scale;
         ctx.fillRect(ax, ay, d.s, d.s);
       }
+
       planets.forEach((p, i) => {
         const rx = p.rx * scale, ry = rx * squash;
-        ctx.strokeStyle = motionMode === "5D" ? "rgba(0,245,255,0.34)" : "rgba(148,163,184,0.28)";
+        ctx.strokeStyle = motionMode === "5D" ? "rgba(0,245,255,0.38)" : motionMode === "4D" ? "rgba(168,85,247,0.36)" : "rgba(148,163,184,0.28)";
         ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
         const ang = motionMode === "RT"
           ? ((daysSinceEpoch / p.period) * Math.PI * 2 + t * 0.15)
           : (t * p.spd + i * 0.85);
         const px = Math.cos(ang) * rx, py = Math.sin(ang) * ry;
         if (p.ring) {
-          ctx.strokeStyle = "rgba(245,184,65,0.82)"; ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "rgba(245,184,65,0.85)"; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.ellipse(px, py, p.r * 1.9 * scale, p.r * 0.55 * scale, -0.3, 0, Math.PI * 2); ctx.stroke();
         }
         ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(px, py, p.r * scale, 0, Math.PI * 2); ctx.fill();
       });
+
       const sunR = (42 + boost * 14) * scale, sunGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, sunR);
       sunGrad.addColorStop(0, "#fffbeb"); sunGrad.addColorStop(0.45, "#f59e0b"); sunGrad.addColorStop(1, "rgba(234,88,12,0)");
       ctx.fillStyle = sunGrad; ctx.beginPath(); ctx.arc(0, 0, sunR, 0, Math.PI * 2); ctx.fill();
@@ -729,7 +755,7 @@
   })();
 
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-  renderCatalogCards(); renderItems(); setTimeout(() => syncFromSheet(false), 400);
+  renderTabsAZ(); renderCatalogCards(); renderItems(); setTimeout(() => syncFromSheet(false), 400);
 </script>
 </body>
 </html>
