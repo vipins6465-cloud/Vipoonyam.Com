@@ -2,451 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIPOONYAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vipoonyam</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png?v=5">
   <style>
-    :root {
-      --bg-card: rgba(9, 13, 28, 0.94);
-      --ink-white: #f8fafc;
-      --ink-silver: #d4def0;
-      --cyan-plasma: #00f5ff;
-      --blue-ion: #38bdf8;
-      --quantum-violet: #a855f7;
-      --emerald-lock: #00ffa3;
-      --whatsapp-green: #25D366;
-    }
-    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 75% 18%, #160c36 0%, #060918 48%, #010205 100%);
-      color: var(--ink-white);
-      overflow-x: hidden;
-    }
-    #star-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(4, 7, 18, 0.96); backdrop-filter: blur(12px);
-      padding: 8px 14px; border-bottom: 1px solid rgba(168, 85, 247, 0.45);
-      display: flex; align-items: center; gap: 12px;
-    }
-    .brand-title {
-      font-weight: 900; font-size: clamp(18px, 4.8vw, 26px); letter-spacing: 2px;
-      background: linear-gradient(90deg, #fff, #00f5ff, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      white-space: nowrap;
-    }
-    .logo-box {
-      margin-left: auto;
-      width: 72px; height: 72px; border-radius: 12px; overflow: hidden;
-      border: 1.5px solid rgba(0, 245, 255, 0.65); background: #000;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .logo-box img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      filter: none; transform: none; border-radius: 0;
-    }
-
-    .container { position: relative; z-index: 2; max-width: 1240px; margin: 12px auto 48px; padding: 0 12px; }
-
-    .universe-first-screen {
-      position: relative; height: 480px; border-radius: 20px;
-      margin-bottom: 16px; overflow: hidden; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 14px 10px; cursor: grab; user-select: none; touch-action: none;
-      background: #040714; border: 1.5px solid rgba(0, 245, 255, 0.42);
-    }
-    @media (min-width: 768px) { .universe-first-screen { height: 580px; padding: 20px; } }
-    #hero-reactor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
-
-    .universe-top-overlay { position: relative; z-index: 3; text-align: center; pointer-events: none; }
-    .universe-welcome-title {
-      font-size: clamp(1.1rem, 4.2vw, 2.5rem); font-weight: 900; margin: 0;
-      background: linear-gradient(90deg, #fff, #00f5ff, #ffd166, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
-    .universe-bottom-overlay { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; }
-    .one-line-row {
-      display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    }
-    .one-line-row::-webkit-scrollbar { display: none; }
-
-    .mode-btn {
-      flex-shrink: 0; white-space: nowrap; padding: 6px 11px; border-radius: 9px; cursor: pointer;
-      border: 1px solid rgba(0, 245, 255, 0.5); background: rgba(4, 10, 24, 0.9); color: var(--ink-silver); font-size: 10.5px; font-weight: 800;
-    }
-    .mode-btn.active { background: linear-gradient(90deg, rgba(0, 245, 255, 0.3), rgba(168, 85, 247, 0.42)); color: #fff; border-color: var(--cyan-plasma); }
-    .btn-igniter {
-      flex-shrink: 0; white-space: nowrap; background: linear-gradient(135deg, var(--cyan-plasma), #a855f7);
-      color: #02040a; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; font-size: 11px; cursor: pointer;
-    }
-    .btn-afterburner {
-      flex-shrink: 0; white-space: nowrap; background: rgba(15, 10, 28, 0.92); color: #ffd166;
-      border: 1.5px solid #ffb703; padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 11px; cursor: pointer;
-    }
-    .hud-tag {
-      flex-shrink: 0; white-space: nowrap; font-size: 10px; font-weight: 700; color: var(--cyan-plasma);
-      background: rgba(3, 8, 18, 0.9); border: 1px solid rgba(0, 245, 255, 0.38); padding: 4px 10px; border-radius: 999px;
-    }
-
-    .search-input {
-      width: 100%; padding: 12px 16px; border-radius: 12px; margin-bottom: 12px;
-      border: 1.5px solid rgba(0, 245, 255, 0.4); background: rgba(9, 13, 28, 0.95); color: #fff; font-size: 14px;
-    }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 6px; }
-    .tab {
-      flex-shrink: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12.5px;
-      background: rgba(11, 18, 32, 0.94); color: var(--ink-silver); border: 1px solid rgba(0, 245, 255, 0.32);
-    }
-    .tab.active { background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; border-color: transparent; font-weight: 800; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--bg-card); border-radius: 16px; padding: 14px;
-      border: 1px solid rgba(168, 85, 247, 0.35); display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .img-zoom-wrap {
-      position: relative; width: 100%; height: 195px; border-radius: 12px; overflow: hidden;
-      background: #0f172a; margin-bottom: 8px; cursor: zoom-in;
-    }
-    .prod-img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .zoom-hint {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(4, 10, 22, 0.88);
-      color: var(--cyan-plasma); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    }
-    .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
-    .thumbs img {
-      width: 48px; height: 48px; object-fit: cover; border-radius: 6px; cursor: pointer;
-      border: 1.5px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; background: #0f172a;
-    }
-    .thumbs img.active { border-color: var(--cyan-plasma); }
-    .sub-pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(0, 245, 255, 0.15); color: var(--cyan-plasma); margin-bottom: 6px; }
-    .card h3 { margin: 4px 0 6px; font-size: 15.5px; }
-    .desc { font-size: 13px; color: var(--ink-silver); margin: 0 0 12px; line-height: 1.45; }
-    .price { font-size: 17px; font-weight: 900; color: var(--emerald-lock); margin-bottom: 10px; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; background: linear-gradient(90deg, var(--cyan-plasma), var(--blue-ion)); color: #030711; }
-    .btn-wa { background: var(--whatsapp-green); color: #03150a; }
-
-    .modal { display: none; position: fixed; inset: 0; background: rgba(2, 4, 12, 0.92); align-items: center; justify-content: center; padding: 14px; z-index: 120; }
-    .modal-box { background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px; padding: 20px; width: 100%; max-width: 440px; }
-    .modal-box input, .modal-box textarea { width: 100%; padding: 10px; margin: 6px 0 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(0,245,255,0.35); color: #fff; }
-
-    .zoom-modal-box {
-      background: #0a1024; border: 1.5px solid var(--cyan-plasma); border-radius: 18px;
-      padding: 18px; width: 100%; max-width: 860px; max-height: 92vh; overflow-y: auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative;
-    }
-    @media (max-width: 760px) { .zoom-modal-box { grid-template-columns: 1fr; } }
-    .zoom-stage {
-      position: relative; width: 100%; height: 290px; border-radius: 12px; overflow: hidden;
-      background: #0f172a; cursor: crosshair; touch-action: pinch-zoom;
-    }
-    .zoom-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.2s ease; }
-    .zoom-stage img.tapped { transform: scale(2.2); cursor: zoom-out; }
-    .zoom-lens {
-      position: absolute; width: 100px; height: 100px; border: 2px solid #00f5ff;
-      background: rgba(0, 245, 255, 0.16); pointer-events: none; display: none;
-    }
-    .zoom-preview {
-      display: none; width: 100%; height: 220px; border-radius: 12px;
-      border: 1.5px solid var(--cyan-plasma); background-color: #0f172a; background-repeat: no-repeat; margin-bottom: 10px;
-    }
-    .zoom-close {
-      position: absolute; top: 10px; right: 10px; z-index: 3;
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid var(--cyan-plasma);
-      border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: 800;
-    }
+    :root{--bg:#060918;--card:#0c1326;--ink:#f8fafc;--muted:#94a3b8;--cyan:#00f5ff;--violet:#a855f7;--gold:#f59e0b;--ok:#22c55e;--err:#ef4444}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    body{margin:0;background:radial-gradient(circle at 75% 15%,#1a0d42 0%,#060918 55%,#020308 100%);color:var(--ink)}
+    header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:rgba(4,7,18,.96);border-bottom:1px solid rgba(168,85,247,.5)}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1.5px solid var(--cyan)}
+    .search{flex:1;min-width:220px;max-width:460px;display:flex;background:#fff;border-radius:10px;overflow:hidden;border:1.5px solid var(--cyan)}
+    .search select,.search input{border:0;padding:9px 10px;background:#fff;color:#0f172a;font-weight:600;outline:0}
+    .search select{background:#e2e8f0}.search input{flex:1}
+    button,.btn{border:0;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--cyan),#38bdf8);color:#04101a;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .ghost{background:rgba(168,85,247,.2);color:var(--ink);border:1px solid rgba(168,85,247,.5)}
+    .danger{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.5)}
+    .wrap{max-width:1180px;margin:0 auto;padding:16px}
+    .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.cats button{white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px;margin-top:12px}
+    .card{background:var(--card);border:1px solid rgba(168,85,247,.38);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .thumb{height:160px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:60px}
+    .thumb img{width:100%;height:100%;object-fit:contain}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .muted{color:var(--muted);font-size:12px}
+    .drawer,.modal{position:fixed;inset:0;display:none;background:rgba(2,6,23,.84);z-index:50}
+    .drawer.open,.modal.open{display:flex}
+    .panel{margin-left:auto;width:min(420px,100%);height:100%;background:#091024;padding:16px;overflow:auto;border-left:1.5px solid var(--cyan)}
+    .box{margin:auto;width:min(440px,95vw);max-height:90vh;overflow:auto;background:#0a1024;padding:18px;border-radius:16px;border:1.5px solid var(--cyan)}
+    .box input,.box select,.box textarea,.panel input,.panel select,.panel textarea{width:100%;padding:8px 10px;margin:4px 0 10px;border-radius:8px;border:1px solid #334155;background:#111a2e;color:var(--ink)}
+    .item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293b}
+    .msg{display:none;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:13px}
+    .ok{background:#052e16;color:#86efac}.err{background:#450a0a;color:#fca5a5}
   </style>
 </head>
 <body>
-<canvas id="star-canvas"></canvas>
-
 <header>
-  <span class="brand-title">VIPOONYAM</span>
-  <div class="logo-box">
-    <img id="siteLogoImg" src="1000041159_2.png" alt="" onerror="this.style.display='none'">
-  </div>
+  <div class="brand"><img src="icon-512.png?v=5" alt="Vipoonyam" onerror="this.style.display='none'"><div><strong>VIPOONYAM</strong><div class="muted">Marketplace</div></div></div>
+  <div class="search"><select id="catSel" onchange="setCat(this.value)"></select><input id="q" placeholder="Search products..." oninput="render()"></div>
+  <div class="row"><button class="ghost" onclick="openManage()">Add / Remove</button><button onclick="openCart()">Cart (<span id="cnt">0</span>)</button></div>
 </header>
-
-<div class="container">
-  <section class="universe-first-screen" id="heroReactorStage">
-    <canvas id="hero-reactor-canvas"></canvas>
-    <div class="universe-top-overlay">
-      <h1 class="universe-welcome-title">Welcome to Vipoonyam Universe Luxurious Market</h1>
-    </div>
-    <div class="universe-bottom-overlay">
-      <div class="one-line-row">
-        <button type="button" class="mode-btn active" onclick="setFlightMode('LIVE-ORBIT', this)">LIVE ORBIT</button>
-        <button type="button" class="mode-btn" onclick="setFlightMode('REAL-TIME', this)">REAL 1X</button>
-        <button type="button" class="mode-btn" onclick="setFlightMode('TOP-VIEW', this)">TOP VIEW</button>
-      </div>
-      <div class="one-line-row">
-        <button type="button" class="btn-igniter" onclick="document.getElementById('store-section').scrollIntoView({behavior:'smooth'})">EXPLORE CATEGORIES ↓</button>
-        <button type="button" class="btn-afterburner" onclick="sonicBoost = 1.0">☀️ FLARE PULSE</button>
-      </div>
-      <div class="one-line-row">
-        <span class="hud-tag">SUN + 9 PLANETS</span>
-        <span class="hud-tag" id="hudVelocity">ORBIT: 1.0X</span>
-      </div>
-    </div>
-  </section>
-
-  <div id="store-section">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search Chopper, Towel, EV Scooty, Cyber Cafe, Fruits & Vegetables, Food Order..." oninput="renderCategory(activeCat)">
-    <div class="tabs" id="catTabs">
-      <button type="button" class="tab" data-cat="astrology">1. Astrology</button>
-      <button type="button" class="tab" data-cat="cyber-cafe">2. Cyber Cafe</button>
-      <button type="button" class="tab active" data-cat="ecommerce">3. E-Commerce</button>
-      <button type="button" class="tab" data-cat="ev-scooty">4. EV Scooty (21)</button>
-      <button type="button" class="tab" data-cat="fv">5. Fruits &amp; Vegetables</button>
-      <button type="button" class="tab" data-cat="food">6. Food Order</button>
-    </div>
-    <div class="grid" id="catalogGrid"></div>
-  </div>
+<div class="wrap">
+  <div class="cats" id="catBar"></div>
+  <h3 id="secTitle">All</h3>
+  <div class="grid" id="grid"></div>
 </div>
 
-<div class="modal" id="zoomModal">
-  <div class="zoom-modal-box">
-    <button type="button" class="zoom-close" onclick="closeZoomModal()">✕ Close</button>
-    <div>
-      <div class="zoom-stage" id="zoomStage">
-        <img id="zoomMainImg" src="" alt="Product Zoom">
-        <div class="zoom-lens" id="zoomLens"></div>
-      </div>
-      <div class="thumbs" id="zoomThumbs" style="margin-top:8px;"></div>
-    </div>
-    <div>
-      <div class="zoom-preview" id="zoomPreview"></div>
-      <h3 id="zoomTitle" style="margin:0 0 6px;"></h3>
-      <p id="zoomDesc" style="font-size:13.5px; color:var(--ink-silver);"></p>
-      <div class="price" id="zoomPrice"></div>
-      <button type="button" class="btn btn-wa" id="zoomOrderBtn">ORDER NOW</button>
-    </div>
-  </div>
-</div>
+<div class="drawer" id="cartD"><div class="panel"><div class="row"><h3>Cart</h3><button class="ghost" onclick="closeD('cartD')">X</button></div><div id="cartItems"></div><div id="cartFoot"></div></div></div>
 
-<div class="modal" id="orderModal">
-  <div class="modal-box">
-    <h3 id="modalTitle" style="margin:0 0 8px;">Confirm Request</h3>
-    <form id="orderForm">
-      <input type="text" id="custName" required placeholder="Your Name">
-      <input type="tel" id="custPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-Digit WhatsApp Number">
-      <textarea id="custNotes" rows="3" required placeholder="Details / Address / Service Requirement"></textarea>
-      <button type="submit" class="btn btn-wa">SEND ON WHATSAPP</button>
-      <button type="button" class="btn" style="margin-top:8px; background:#334155; color:#fff;" onclick="document.getElementById('orderModal').style.display='none'">CLOSE</button>
-    </form>
-  </div>
-</div>
+<div class="drawer" id="mgrD"><div class="panel">
+  <div class="row"><h3>Add / Remove Listing</h3><button class="ghost" onclick="closeD('mgrD')">X</button></div>
+  <form onsubmit="addProd(event)">
+    <input id="pName" placeholder="Product Name *" required>
+    <div class="row"><select id="pCat"></select><input id="pPrice" type="number" placeholder="Price (₹) *" required></div>
+    <div class="row"><input id="pMrp" type="number" placeholder="MRP (₹)"><input id="pEmoji" placeholder="Emoji"></div>
+    <input id="pImg" type="url" placeholder="Image URL (optional)">
+    <textarea id="pDesc" rows="2" placeholder="Description"></textarea>
+    <button type="submit">Add to Sheet &amp; Website</button>
+  </form>
+  <hr style="border:0;border-top:1px solid #1e293b;margin:14px 0">
+  <div class="row"><strong>Listings</strong><button class="ghost" onclick="syncSheet(true)">Sync Sheet</button></div>
+  <div id="mgrList"></div>
+</div></div>
+
+<div class="modal" id="ordM"><div class="box">
+  <h3 id="ordTitle" style="margin-top:0">Order</h3>
+  <form onsubmit="sendOrder(event)">
+    <div class="row"><select id="oQty" onchange="calcOrd()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><select id="oPay"><option>COD</option><option>UPI</option></select></div>
+    <input id="oName" placeholder="Full Name *" required>
+    <input id="oPhone" placeholder="10-Digit Mobile *" pattern="[0-9]{10}" required>
+    <input id="oEmail" type="email" placeholder="Email *" required>
+    <textarea id="oAddr" rows="2" placeholder="Delivery Address *" required></textarea>
+    <div class="row"><span>Total Payable</span><strong id="oTot">₹0</strong></div>
+    <button type="submit" id="oBtn">Confirm Order</button>
+    <button type="button" class="ghost" onclick="closeM('ordM')">Cancel</button>
+    <div id="oMsg" class="msg"></div>
+  </form>
+</div></div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq1ziC8scwUVMW_EVfEoBNyQh1DVl8nqosf92QpweAgZFbUUkGzN1Kwt5SYgyOyZSI/exec";
-  const GURUJI_WHATSAPP = "919999125294";
-  const STORE_WHATSAPP  = "919999125294";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPLhnyi3CupZfQ67zd5O9eXKjJUJBZz6qsg1eb6bFDnoHuQteqtgT2_uedoZJgKf6X/exec";
+const WA = "919999125294", K_P = "vp_p3", K_C = "vp_c2";
+const CATS = ["All","Home & Kitchen","Home & Kitchen Combo","Fruits & Vegetables","New Business Registration","Electronics","Fashion"];
+const SEED = [
+  {id:"1",category:"Home & Kitchen",name:"Microfiber Towels (Pack of 4)",price:199,mrp:599,emoji:"🧺",desc:"Soft lint-free towels."},
+  {id:"2",category:"Home & Kitchen Combo",name:"Chopper + 4x Towels Combo",price:349,mrp:1098,emoji:"🎁",desc:"Free shipping above ₹349."},
+  {id:"3",category:"Fruits & Vegetables",name:"Fresh Apples (1 kg)",price:169,mrp:220,emoji:"🍎",desc:"Farm-fresh apples."},
+  {id:"4",category:"New Business Registration",name:"Website",price:4999,mrp:9999,emoji:"🌐",desc:"If you want to get a website built, contact us."},
+  {id:"5",category:"New Business Registration",name:"App",price:9999,mrp:19999,emoji:"📱",desc:"If you want to get a mobile app built, contact us."},
+  {id:"6",category:"New Business Registration",name:"GST",price:999,mrp:1999,emoji:"🧾",desc:"If you want to get GST registration done, contact us."},
+  {id:"7",category:"New Business Registration",name:"GST Return File",price:499,mrp:999,emoji:"📊",desc:"If you want to get GST return filing done, contact us."},
+  {id:"8",category:"New Business Registration",name:"Udyam Aadhaar",price:499,mrp:999,emoji:"🏢",desc:"If you want to get Udyam Aadhaar registration done, contact us."}
+];
 
-  const svgImg = (bg, accent, label, sub) =>
-    `data:image/svg+xml;utf8,${encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="#050814"/></linearGradient></defs>
-        <rect width="500" height="320" fill="url(#g)"/>
-        <circle cx="250" cy="140" r="78" fill="none" stroke="${accent}" stroke-width="5" opacity="0.8"/>
-        <circle cx="250" cy="140" r="56" fill="${accent}" opacity="0.18"/>
-        <text x="250" y="148" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="800" font-size="24">${label}</text>
-        <text x="250" y="255" text-anchor="middle" fill="${accent}" font-family="system-ui,sans-serif" font-weight="700" font-size="16">${sub}</text>
-      </svg>`
-    )}`;
+let prods = JSON.parse(localStorage.getItem(K_P) || "null") || SEED;
+let cart = JSON.parse(localStorage.getItem(K_C) || "{}");
+let cat = "All", ord = {};
 
-  const FALLBACK_IMG = svgImg("#0b1324", "#00f5ff", "VIPOONYAM", "Product Preview");
-  const CHOPPER_IMGS = [
-    svgImg("#0b3b2e", "#00ffa3", "CHOPPER", "Front View • Stainless Blades"),
-    svgImg("#1e293b", "#38bdf8", "HAND-PULL", "Ergonomic Pull Cord Mechanism"),
-    svgImg("#311042", "#c084fc", "KITCHEN PREP", "Easy Wash & Compact Bowl")
-  ];
-  const TOWEL_IMGS = [
-    svgImg("#102a43", "#38bdf8", "MICROFIBER", "Dual-Sided Ultra Absorbent"),
-    svgImg("#3b1d1e", "#fbbf24", "PLUSH SIDE", "Soft Lint-Free Drying"),
-    svgImg("#162447", "#00f5ff", "SCRUB SIDE", "Car, Home & Kitchen Cleaning")
-  ];
+const openM = id => document.getElementById(id).classList.add("open");
+const closeM = id => document.getElementById(id).classList.remove("open");
+const closeD = closeM;
+const saveP = () => localStorage.setItem(K_P, JSON.stringify(prods));
+const saveC = () => { localStorage.setItem(K_C, JSON.stringify(cart)); cnt.textContent = Object.values(cart).reduce((a,b) => a + b, 0); };
 
-  const CAT_LABELS = {
-    "astrology": "ASTROLOGY", "cyber-cafe": "CYBER CAFE", "ecommerce": "E-COMMERCE",
-    "ev-scooty": "EV SCOOTY", "fv": "FRUITS & VEGETABLES", "food": "FOOD ORDER"
+function setCat(c) { cat = c; renderCats(); render(); }
+function renderCats() {
+  catBar.innerHTML = CATS.map(c => `<button class="${c===cat?'':'ghost'}" onclick="setCat('${c}')">${c}</button>`).join("");
+  catSel.innerHTML = CATS.map(c => `<option ${c===cat?'selected':''}>${c}</option>`).join("");
+  pCat.innerHTML = CATS.filter(c => c !== "All").map(c => `<option>${c}</option>`).join("");
+}
+
+function render() {
+  const s = q.value.trim().toLowerCase(), isBiz = cat === "New Business Registration";
+  secTitle.textContent = cat;
+  const list = prods.filter(p => (cat === "All" ? p.category !== "Fruits & Vegetables" && p.category !== "New Business Registration" : p.category === cat) && (!s || (p.name + p.desc).toLowerCase().includes(s)));
+  grid.innerHTML = list.map(p => {
+    const img = (p.images && p.images[0]) || p.img || "";
+    return `<div class="card"><div class="thumb">${img ? `<img src="${img}">` : (p.emoji || "🛍️")}</div><strong>${p.name}</strong><div class="muted">${p.desc || ""}</div><div class="row"><strong>₹${p.price}</strong><span class="muted"><s>₹${p.mrp || p.price}</s></span></div><div class="row"><button class="ghost" onclick="addC('${p.id}')">+ Cart</button><button onclick="openOrd('${p.id}')">${isBiz ? "Contact" : "Buy Now"}</button></div></div>`;
+  }).join("") || "<p class='muted'>No items.</p>";
+}
+
+function addC(id) { cart[id] = (cart[id] || 0) + 1; saveC(); }
+function openCart() { drawCart(); openM("cartD"); }
+function drawCart() {
+  const entries = Object.entries(cart).filter(([,v]) => v > 0);
+  let sub = 0, lines = [];
+  cartItems.innerHTML = entries.map(([id, qty]) => {
+    const p = prods.find(x => x.id === id); if (!p) return "";
+    sub += p.price * qty; lines.push(`${qty}x ${p.name}`);
+    return `<div class="item"><div><strong>${p.name}</strong><div class="muted">₹${p.price * qty}</div></div><div class="row"><button class="ghost" onclick="chg('${id}',-1)">-</button><span>${qty}</span><button class="ghost" onclick="chg('${id}',1)">+</button></div></div>`;
+  }).join("") || "<p class='muted'>Empty</p>";
+  const ship = sub >= 349 || !sub ? 0 : 49;
+  cartFoot.innerHTML = `<div class="row" style="margin:12px 0"><span>Total</span><strong>₹${sub + ship}</strong></div><button onclick="openCartOrd(${sub}, '${lines.join(", ").replace(/'/g,"")}')">Proceed to Order Form</button><a class="btn" style="background:var(--ok);color:#04101a;margin-top:8px" href="https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}" target="_blank">Order on WhatsApp</a>`;
+}
+function chg(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; saveC(); drawCart(); }
+
+function openOrd(id) { const p = prods.find(x => x.id === id); if (!p) return; ord = { name: p.name, price: p.price, cart: 0 }; oQty.disabled = 0; oQty.value = "1"; ordTitle.textContent = p.name; oMsg.style.display = "none"; calcOrd(); openM("ordM"); }
+function openCartOrd(sub, sum) { closeD("cartD"); ord = { name: sum, price: sub, cart: 1 }; oQty.disabled = 1; ordTitle.textContent = "Cart Order"; oMsg.style.display = "none"; calcOrd(); openM("ordM"); }
+function calcOrd() { const qty = ord.cart ? 1 : +oQty.value, sub = ord.price * qty, ship = sub >= 349 || !sub ? 0 : 49; oTot.textContent = "₹" + (sub + ship); }
+
+async function sendOrder(e) {
+  e.preventDefault(); oBtn.disabled = true;
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST", mode: "no-cors", signal: ctrl.signal,
+      body: JSON.stringify({
+        action: "order", Product_Name: ord.name, Quantity: ord.cart ? 1 : +oQty.value, Unit_Price: ord.price,
+        Payment_Mode: oPay.value, Customer_Name: oName.value.trim(), Mobile_Number: oPhone.value.trim(),
+        Customer_Email: oEmail.value.trim(), Delivery_Address: oAddr.value.trim()
+      })
+    });
+    if (ord.cart) { cart = {}; saveC(); }
+    oMsg.className = "msg ok"; oMsg.textContent = "Order saved in Google Sheet!"; e.target.reset();
+  } catch {
+    oMsg.className = "msg err"; oMsg.textContent = "Network slow. Please order via WhatsApp.";
+  } finally { clearTimeout(t); oBtn.disabled = false; oMsg.style.display = "block"; }
+}
+
+function openManage() { drawMgr(); openM("mgrD"); }
+async function addProd(e) {
+  e.preventDefault();
+  const item = {
+    id: "VP-" + Date.now(), name: pName.value.trim(), category: pCat.value,
+    price: +pPrice.value, mrp: +pMrp.value || +pPrice.value,
+    emoji: pEmoji.value.trim() || "🛍️", images: pImg.value.trim() ? [pImg.value.trim()] : [], desc: pDesc.value.trim()
   };
-
-  function normalizeDriveUrl(url) {
-    if (!url || typeof url !== "string") return FALLBACK_IMG;
-    const trimmed = url.trim();
-    const mFile = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-    const mId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    const id = (mFile && mFile[1]) || (mId && mId[1]);
-    return (id && trimmed.includes("drive.google.com")) ? `https://lh3.googleusercontent.com/d/${id}=w1200` : trimmed;
-  }
-
-  const CATALOG = {
-    "astrology": [
-      { id: "AST-1", title: "Astrology Consultation", desc: "Direct alert to Guruji that a customer arrived from the Vipoonyam website.", price: "₹0", images: [FALLBACK_IMG] }
-    ],
-    "cyber-cafe": [
-      { id: "CYB-WEB", title: "Website Development", desc: "Custom business, portfolio, and landing page website design.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "CYB-APP", title: "Application Development", desc: "Android and web application development and setup.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "CYB-GST", title: "New GST Registration", desc: "Complete GST registration documentation and application support.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "CYB-GSTR", title: "GST Return Filing", desc: "Monthly and quarterly GST return filing assistance.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "CYB-UDYAM", title: "Udyam (MSME) Registration", desc: "Official MSME / Udyam registration certificate assistance.", price: "₹0", images: [FALLBACK_IMG] }
-    ],
-    "ecommerce": [
-      { id: "VP-CHP-01", title: "Manual Push & Hand-Pull Vegetable Chopper", desc: "Fast kitchen prep chopper with stainless steel blades.", price: "₹349", images: CHOPPER_IMGS },
-      { id: "VP-TWL-01", title: "Dual-Sided Microfiber Towel", desc: "High-absorbency lint-free dual-sided microfiber towel.", price: "₹249", images: TOWEL_IMGS }
-    ],
-    "ev-scooty": [
-      "Ola S1 X", "Ola S1 Z", "Ola S1 Pro", "TVS iQube", "TVS iQube S", "TVS iQube ST", "TVS Orbiter",
-      "Ather Rizta", "Ather 450X", "Ather 450S", "Ather 450 Apex", "Bajaj Chetak", "Bajaj Chetak C25",
-      "Hero Vida V2", "Hero Vida VX2", "Honda Activa e", "Honda QC1", "Ampere Magnus EX", "Ampere Nexus",
-      "River Indie", "Kinetic Green E Luna"
-    ].map((name, i) => ({ id: `EV-${i + 1}`, title: name, desc: "2-Wheeler Electric Scooty — Price & booking inquiry.", price: "₹0", images: [FALLBACK_IMG] })),
-    "fv": [
-      { id: "FV-1", title: "Fresh Apple (1 kg)", desc: "Crisp orchard apples.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-2", title: "Banana Robusta (1 dozen)", desc: "Naturally ripened bananas.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-3", title: "Pomegranate (1 kg)", desc: "Juicy farm pomegranate.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-4", title: "Tomato Hybrid (1 kg)", desc: "Daily kitchen fresh tomatoes.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-5", title: "Onion Nashik (1 kg)", desc: "Dry graded onions.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-6", title: "Potato (1 kg)", desc: "Farm fresh potatoes.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FV-7", title: "Mixed Salad & Greens Combo", desc: "Cucumber, carrot, coriander & spinach.", price: "₹0", images: [FALLBACK_IMG] }
-    ],
-    "food": [
-      { id: "FD-1", title: "Breakfast: Poha / Upma + Tea Combo", desc: "Morning hot breakfast.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FD-2", title: "Breakfast: Paneer Paratha (2 pcs) + Curd", desc: "Homestyle stuffed paratha.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FD-3", title: "Lunch: Executive Veg Thali", desc: "Dal, paneer, 2 sabzi, rice, roti & salad.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FD-4", title: "Lunch: Rajma Chawal Bowl", desc: "Comfort midday meal.", price: "₹0", images: [FALLBACK_IMG] },
-      { id: "FD-5", title: "Dinner: Deluxe Dinner Thali", desc: "Homestyle evening meal.", price: "₹0", images: [FALLBACK_IMG] }
-    ]
-  };
-
-  let activeCat = "ecommerce", flightMode = "LIVE-ORBIT", sonicBoost = 0, selectedItem = null, zoomItem = null;
-  const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-
-  function setFlightMode(mode, btn) {
-    flightMode = mode;
-    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    document.getElementById("hudVelocity").textContent = mode === "REAL-TIME" ? "ORBIT: 1.0X" : "ORBIT: 2.4X";
-  }
-
-  function renderCategory(cat) {
-    activeCat = cat;
-    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-    const list = (CATALOG[cat] || []).filter(p => !q || `${p.title} ${p.desc}`.toLowerCase().includes(q));
-    document.getElementById("catalogGrid").innerHTML = list.map(p => `
-      <article class="card">
-        <div>
-          <div class="img-zoom-wrap" onclick="openZoom('${esc(cat)}','${esc(p.id)}')">
-            <img class="prod-img" src="${esc(p.images[0])}" alt="${esc(p.title)}" onerror="this.src='${FALLBACK_IMG}'">
-            <span class="zoom-hint">🔍 Zoom</span>
-          </div>
-          <div class="thumbs">${p.images.map((u, idx) => `<img src="${esc(u)}" class="${idx===0?'active':''}" onclick="swapThumb(this,'${esc(u)}')">`).join("")}</div>
-          <span class="sub-pill">${CAT_LABELS[cat] || cat}</span>
-          <h3>${esc(p.title)}</h3>
-          <p class="desc">${esc(p.desc)}</p>
-        </div>
-        <div>
-          <div class="price">${esc(p.price)}</div>
-          <button type="button" class="btn ${cat==='astrology'?'btn-wa':''}" onclick="openOrder('${esc(cat)}','${esc(p.id)}')">${cat==='astrology'?'ALERT GURUJI':'ORDER / INQUIRE'}</button>
-        </div>
-      </article>
-    `).join("") || "<p>No matching items.</p>";
-  }
-
-  function swapThumb(thumb, url) {
-    const card = thumb.closest(".card");
-    card.querySelector(".prod-img").src = normalizeDriveUrl(url);
-    card.querySelectorAll(".thumbs img").forEach(i => i.classList.remove("active"));
-    thumb.classList.add("active");
-  }
-
-  function openZoom(cat, id) {
-    const p = (CATALOG[cat] || []).find(x => x.id === id);
-    if (!p) return;
-    zoomItem = { cat, ...p };
-    document.getElementById("zoomMainImg").src = p.images[0];
-    document.getElementById("zoomTitle").textContent = p.title;
-    document.getElementById("zoomDesc").textContent = p.desc;
-    document.getElementById("zoomPrice").textContent = p.price;
-    document.getElementById("zoomThumbs").innerHTML = p.images.map((u, idx) => `<img src="${esc(u)}" class="${idx===0?'active':''}" onclick="document.getElementById('zoomMainImg').src='${esc(u)}'">`).join("");
-    document.getElementById("zoomOrderBtn").onclick = () => { closeZoomModal(); openOrder(cat, id); };
-    document.getElementById("zoomModal").style.display = "flex";
-  }
-
-  function closeZoomModal() {
-    document.getElementById("zoomModal").style.display = "none";
-    document.getElementById("zoomLens").style.display = "none";
-    document.getElementById("zoomPreview").style.display = "none";
-  }
-
-  function openOrder(cat, id) {
-    const p = (CATALOG[cat] || []).find(x => x.id === id);
-    if (!p) return;
-    selectedItem = { cat, ...p };
-    document.getElementById("modalTitle").textContent = `${p.title} (${p.price})`;
-    document.getElementById("orderModal").style.display = "flex";
-  }
-
-  document.getElementById("catTabs").addEventListener("click", e => {
-    const btn = e.target.closest(".tab");
-    if (!btn) return;
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    renderCategory(btn.dataset.cat);
-  });
-
-  document.getElementById("zoomMainImg").addEventListener("click", e => e.currentTarget.classList.toggle("tapped"));
-
-  document.getElementById("orderForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const notes = document.getElementById("custNotes").value.trim();
-    const waTarget = selectedItem && selectedItem.cat === "astrology" ? GURUJI_WHATSAPP : STORE_WHATSAPP;
-    const msg = encodeURIComponent(`Vipoonyam Request:\nItem: ${selectedItem ? selectedItem.title : "General"}\nName: ${name}\nPhone: ${phone}\nNotes: ${notes}`);
-    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ item: selectedItem && selectedItem.title, name, phone, notes }) }).catch(() => {});
-    window.open(`https://wa.me/${waTarget}?text=${msg}`, "_blank", "noopener");
-  });
-
-  (function initCanvas() {
-    const sc = document.getElementById("star-canvas"), sctx = sc.getContext("2d");
-    const hc = document.getElementById("hero-reactor-canvas"), hctx = hc.getContext("2d");
-    const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.4 }));
-    let t = 0;
-    function resize() {
-      sc.width = innerWidth; sc.height = innerHeight;
-      const r = hc.parentElement.getBoundingClientRect();
-      hc.width = r.width; hc.height = r.height;
+  prods.unshift(item); saveP(); render(); drawMgr(); e.target.reset();
+  fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "addProduct", ...item, image: item.images[0] || "" }) }).catch(() => {});
+}
+function delP(id) {
+  const target = prods.find(x => x.id === id); if (!target) return;
+  prods = prods.filter(x => x.id !== id); saveP(); render(); drawMgr();
+  fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "deleteProduct", name: target.name }) }).catch(() => {});
+}
+function drawMgr() {
+  mgrList.innerHTML = prods.map(p => `<div class="item"><div><strong>${p.name}</strong><div class="muted">${p.category} • ₹${p.price}</div></div><button class="danger" onclick="delP('${p.id}')">Remove</button></div>`).join("");
+}
+async function syncSheet(notify) {
+  try {
+    const r = await fetch(SCRIPT_URL, { cache: "no-store" });
+    const d = await r.json();
+    if (d && d.status === "success" && Array.isArray(d.products) && d.products.length) {
+      prods = d.products; saveP(); render(); drawMgr();
+      if (notify) alert("Synced " + prods.length + " products from Google Sheet.");
     }
-    resize(); addEventListener("resize", resize);
-    function draw() {
-      t += flightMode === "REAL-TIME" ? 0.008 : 0.022;
-      sctx.clearRect(0, 0, sc.width, sc.height);
-      sctx.fillStyle = "rgba(248,250,252,0.75)";
-      for (const s of stars) { sctx.beginPath(); sctx.arc(s.x * sc.width, s.y * sc.height, s.r, 0, Math.PI * 2); sctx.fill(); }
+  } catch {}
+}
 
-      const cx = hc.width / 2, cy = hc.height / 2, scaleY = flightMode === "TOP-VIEW" ? 1 : 0.48;
-      hctx.clearRect(0, 0, hc.width, hc.height);
-      const sunR = 26 + sonicBoost * 12;
-      hctx.fillStyle = "#ffd166"; hctx.beginPath(); hctx.arc(cx, cy, sunR, 0, Math.PI * 2); hctx.fill();
-      sonicBoost = Math.max(0, sonicBoost - 0.03);
-
-      for (let i = 0; i < 9; i++) {
-        const rx = 55 + i * 28, ry = rx * scaleY;
-        hctx.strokeStyle = "rgba(0,245,255,0.18)"; hctx.beginPath(); hctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); hctx.stroke();
-        const ang = t * (1.8 / (1 + i * 0.22)) + i;
-        const px = cx + Math.cos(ang) * rx, py = cy + Math.sin(ang) * ry;
-        hctx.fillStyle = i % 2 ? "#38bdf8" : "#c084fc"; hctx.beginPath(); hctx.arc(px, py, 5, 0, Math.PI * 2); hctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-  })();
-
-  renderCategory("ecommerce");
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+renderCats(); render(); saveC(); setTimeout(() => syncSheet(false), 1000);
 </script>
 </body>
 </html>
