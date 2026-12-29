@@ -406,7 +406,8 @@
         </div>
         <div class="city-pills" id="cityPills"></div>
         <p class="meta-muted">
-          Support &amp; Orders: <a href="mailto:Vipoonyam@Gmail.Com">Vipoonyam@Gmail.Com</a>
+          Support &amp; Orders: <a href="mailto:Vipoonyam@Gmail.Com">Vipoonyam@Gmail.Com</a> |
+          Phone: <a href="tel:+919999125294">+91 9999125294</a>
         </p>
       </div>
     </div>
@@ -427,7 +428,7 @@
         </div>
         <div class="field">
           <label for="custPhone">Phone Number</label>
-          <input id="custPhone" type="tel" required placeholder="e.g. 9310833172" />
+          <input id="custPhone" type="tel" required placeholder="e.g. 9999125294" />
         </div>
         <div class="field" id="addressField">
           <label for="custAddress">Delivery Address</label>
@@ -460,6 +461,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "";
+    const SUPPORT_PHONE = "9999125294";
 
     // ======= DEFAULT CATEGORIES (PERSISTED IN LOCALSTORAGE) =======
     const DEFAULT_CATEGORIES = [
@@ -482,7 +484,6 @@
 
     let selectedCategory = "All";
 
-    // Category-wise action button & modal mode helper
     function getCategoryAction(categoryName) {
       const cat = (categoryName || "").trim().toLowerCase();
       if (cat === "e-commerce" || cat === "ecommerce") {
@@ -699,7 +700,7 @@
         itemsText = `1x ${selectedProduct.name} (₹${selectedProduct.price} each, Ship: ₹${calc.ship}, Direct)`;
       }
 
-      sendOrderToSheet({ customerName, phone, address, email, items: itemsText, total, actionType: currentActionMode });
+      sendOrderToSheet({ customerName, phone, address, email, items: itemsText, total, actionType: currentActionMode, supportPhone: SUPPORT_PHONE });
 
       const msgEl = document.getElementById("orderSuccessMsg");
       msgEl.textContent = successMsg;
