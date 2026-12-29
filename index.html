@@ -6,32 +6,32 @@
   <title>Vipoonyam Universe — Interactive Solar System & Marketplace</title>
   <style>
     :root {
-      --bg: #040814;
-      --panel: rgba(9, 17, 36, 0.92);
-      --border: rgba(94, 184, 255, 0.22);
-      --cyan: #38bdf8;
-      --gold: #fbbf24;
-      --green: #22c55e;
-      --text: #e6f1ff;
-      --muted: #94a3b8;
+      --bg: #050402;
+      --panel: rgba(16, 12, 6, 0.94);
+      --border: rgba(245, 194, 66, 0.28);
+      --cyan: #f59e0b;
+      --gold: #fde68a;
+      --green: #eab308;
+      --text: #fef9ec;
+      --muted: #b8a87e;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 18% 12%, #0e2044 0%, var(--bg) 55%);
+      background: radial-gradient(circle at 18% 12%, #241905 0%, var(--bg) 58%);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overflow-x: hidden;
     }
     .top-strip {
-      background: #060e1f;
+      background: #0b0803;
       border-bottom: 1px solid var(--border);
       padding: 6px 18px;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      font-size: 12px; color: #cbd5e1;
+      font-size: 12px; color: #ead8a4;
     }
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(5, 11, 26, 0.92); backdrop-filter: blur(10px);
+      background: rgba(9, 7, 3, 0.94); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -39,32 +39,33 @@
     .brand { display: flex; align-items: center; gap: 10px; perspective: 900px; }
     .brand-badge {
       width: 36px; height: 36px; border-radius: 50%;
-      background: conic-gradient(from 120deg, var(--cyan), #6366f1, var(--gold), var(--cyan));
-      display: grid; place-items: center; font-weight: 800; color: #041024;
+      background: conic-gradient(from 120deg, #78350f, #f59e0b, #fef08a, #b45309, #78350f);
+      display: grid; place-items: center; font-weight: 900; color: #120b01;
+      border: 1px solid rgba(253, 230, 138, 0.65);
     }
 
-    /* ======= 3D / 4D / 5D MOTION TEXT EFFECTS (HANG-SAFE) ======= */
+    /* ======= 3D / 4D / 5D MOTION TEXT EFFECTS (BLACK & GOLDEN) ======= */
     .brand-title {
       font-weight: 900; letter-spacing: 0.08em; font-size: 17px;
-      background: linear-gradient(90deg, #7dd3fc, #f8fafc, #fbbf24, #a78bfa, #7dd3fc);
+      background: linear-gradient(90deg, #b45309, #fde68a, #fffbeb, #f59e0b, #b45309);
       background-size: 300% 100%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 0 rgba(56, 189, 248, 0.35);
+      text-shadow: 0 2px 0 rgba(245, 158, 11, 0.35);
       animation: cosmicFlow4D 5s linear infinite, float3D 4s ease-in-out infinite;
     }
     .brand-sub {
       font-size: 10px; letter-spacing: 0.14em;
-      background: linear-gradient(90deg, #38bdf8, #e0f2fe, #fde68a, #38bdf8);
+      background: linear-gradient(90deg, #d97706, #fef3c7, #fbbf24, #d97706);
       background-size: 250% 100%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: cosmicFlow4D 6s linear infinite reverse, pulse5D 3.5s ease-in-out infinite;
     }
     .hero-title {
       font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.15;
-      background: linear-gradient(90deg, #7dd3fc, #f8fafc, #fde68a, #a78bfa, #38bdf8, #7dd3fc);
+      background: linear-gradient(90deg, #92400e, #fbbf24, #fffbeb, #fde047, #d97706, #92400e);
       background-size: 320% 100%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
+      text-shadow: 0 6px 24px rgba(245, 158, 11, 0.32);
       animation: cosmicFlow4D 6s linear infinite, heroFloat5D 5.5s ease-in-out infinite;
     }
     @keyframes cosmicFlow4D { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
@@ -75,13 +76,16 @@
 
     .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-btn {
-      background: rgba(15, 29, 58, 0.8); color: var(--text);
+      background: rgba(28, 19, 6, 0.85); color: var(--text);
       border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px;
       cursor: pointer; font-size: 12px; font-weight: 600;
     }
-    .nav-btn.active, .nav-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(56, 189, 248, 0.16); }
+    .nav-btn.active, .nav-btn:hover {
+      border-color: var(--gold); color: #120b01;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
 
-    /* ======= NEW SPLIT HERO LAYOUT ======= */
+    /* ======= SPLIT HERO LAYOUT ======= */
     .split-hero {
       max-width: 1240px; margin: 22px auto; padding: 0 16px;
       display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; align-items: stretch;
@@ -94,38 +98,38 @@
     .hero-pill {
       display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
       padding: 4px 10px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border); color: var(--cyan);
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(253, 230, 138, 0.45); color: var(--gold);
     }
     .hero-desc { color: var(--muted); font-size: 14px; line-height: 1.6; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .btn-primary {
-      background: linear-gradient(90deg, #0284c7, #38bdf8); color: #041024;
+      background: linear-gradient(90deg, #b45309, #fbbf24, #fef08a); color: #120b01;
       border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .btn-secondary {
-      background: transparent; color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45);
+      background: #140e04; color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.55);
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .universe-box {
       position: relative; border: 1px solid var(--border); border-radius: 16px;
-      background: #030712; box-shadow: 0 0 40px rgba(14, 165, 233, 0.12); overflow: hidden;
+      background: #040301; box-shadow: 0 0 42px rgba(245, 158, 11, 0.14); overflow: hidden;
       display: flex; flex-direction: column;
     }
     #solarCanvas { display: block; width: 100%; height: 340px; cursor: crosshair; }
     .controls-row {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-      padding: 10px; background: rgba(7, 15, 33, 0.96); border-top: 1px solid var(--border);
+      padding: 10px; background: rgba(12, 9, 4, 0.96); border-top: 1px solid var(--border);
     }
     .ctrl-btn {
-      background: #0c1b36; color: #e2e8f0; border: 1px solid rgba(125, 211, 252, 0.3);
+      background: #1b1306; color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .ctrl-btn.gold { background: linear-gradient(90deg, #d97706, #f59e0b); color: #09111e; border-color: #fde68a; }
+    .ctrl-btn.gold { background: linear-gradient(90deg, #b45309, #fbbf24); color: #120b01; border-color: #fef08a; }
     .telemetry-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      padding: 7px 12px; background: #050c1b; border-top: 1px solid rgba(148, 163, 184, 0.15);
-      font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #bae6fd;
+      padding: 7px 12px; background: #080602; border-top: 1px solid rgba(245, 194, 66, 0.18);
+      font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fde68a;
     }
 
     .section { max-width: 1240px; margin: 24px auto; padding: 0 16px; }
@@ -133,41 +137,46 @@
     .status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .status-badge {
       font-size: 12px; padding: 5px 10px; border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a;
     }
     .search-input {
-      background: #061022; color: var(--text); border: 1px solid var(--border);
+      background: #0c0904; color: var(--text); border: 1px solid var(--border);
       padding: 8px 12px; border-radius: 8px; font-size: 13px; min-width: 240px;
     }
-    .section-title { font-size: 19px; font-weight: 700; border-left: 4px solid var(--cyan); padding-left: 10px; margin: 10px 0 16px; }
+    .search-input:focus { outline: none; border-color: var(--gold); }
+    .section-title { font-size: 19px; font-weight: 700; border-left: 4px solid var(--gold); padding-left: 10px; margin: 10px 0 16px; color: #fef3c7; }
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
     .product-card {
-      background: #071226; border: 1px solid var(--border); border-radius: 12px;
+      background: #0d0904; border: 1px solid var(--border); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .product-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
-    .img-wrap { position: relative; width: 100%; height: 200px; background: #0c1933; overflow: hidden; }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .img-wrap { position: relative; width: 100%; height: 200px; background: #1a1206; overflow: hidden; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge-off { position: absolute; top: 8px; left: 8px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-    .badge-cat { position: absolute; top: 8px; right: 8px; background: rgba(4, 16, 36, 0.85); color: var(--cyan); border: 1px solid var(--border); font-size: 10px; padding: 3px 7px; border-radius: 6px; }
+    .badge-off { position: absolute; top: 8px; left: 8px; background: #b45309; color: #fef9ec; border: 1px solid #fde68a; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+    .badge-cat { position: absolute; top: 8px; right: 8px; background: rgba(9, 7, 3, 0.9); color: var(--gold); border: 1px solid var(--border); font-size: 10px; padding: 3px 7px; border-radius: 6px; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .prod-title { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.35; }
+    .prod-title { font-size: 14px; font-weight: 700; color: #fef9ec; line-height: 1.35; }
     .prod-desc { font-size: 12px; color: var(--muted); line-height: 1.45; flex: 1; }
     .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
-    .price-now { font-size: 18px; font-weight: 800; color: #fde68a; }
-    .price-mrp { font-size: 12px; color: #64748b; text-decoration: line-through; }
-    .btn-wa { display: block; text-align: center; background: #16a34a; color: #fff; font-weight: 700; font-size: 13px; padding: 9px; border-radius: 8px; margin-top: 6px; }
-    .btn-wa:hover { background: #15803d; }
+    .price-now { font-size: 18px; font-weight: 800; color: #fde047; }
+    .price-mrp { font-size: 12px; color: #7c6f52; text-decoration: line-through; }
+    .btn-wa {
+      display: block; text-align: center;
+      background: linear-gradient(90deg, #b45309, #f59e0b); color: #120b01;
+      border: 1px solid #fde68a; font-weight: 800; font-size: 13px; padding: 9px; border-radius: 8px; margin-top: 6px;
+    }
+    .btn-wa:hover { background: linear-gradient(90deg, #d97706, #fde047); }
 
     .globe-footer { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; }
-    .globe-card { background: #050d1d; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .globe-card { background: #090703; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
     #earthCanvas { width: 200px; height: 200px; cursor: grab; }
     .city-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
-    .city-pill { background: #0c1b36; border: 1px solid var(--border); color: #e2e8f0; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
-    .city-pill.active { background: var(--cyan); color: #041024; font-weight: 700; }
+    .city-pill { background: #1a1307; border: 1px solid var(--border); color: #fef3c7; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+    .city-pill.active { background: linear-gradient(90deg, #d97706, #fde047); color: #120b01; font-weight: 800; }
     .meta-muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
-    a { color: var(--cyan); text-decoration: none; }
+    a { color: var(--gold); text-decoration: none; }
 
     @media (max-width: 900px) {
       .split-hero { grid-template-columns: 1fr; }
@@ -239,15 +248,15 @@
   <section class="section">
     <div class="section-card globe-footer">
       <div class="globe-card">
-        <div style="font-size:10px;color:#7dd3fc;margin-bottom:6px;font-weight:700;">
+        <div style="font-size:10px;color:#fde68a;margin-bottom:6px;font-weight:700;">
           REAL UNIVERSE TIME ZONE
         </div>
         <canvas id="earthCanvas" width="200" height="200"></canvas>
       </div>
       <div>
-        <h2 style="font-size:20px;margin-bottom:6px;">Vipoonyam - All-In-One Online Marketplace</h2>
-        <div style="background:#071226;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
-          <div style="font-weight:700;color:#fde68a;" id="activeCityLabel">New Delhi, India</div>
+        <h2 style="font-size:20px;margin-bottom:6px;color:#fef3c7;">Vipoonyam - All-In-One Online Marketplace</h2>
+        <div style="background:#140e04;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+          <div style="font-weight:700;color:#fde047;" id="activeCityLabel">New Delhi, India</div>
           <div class="meta-muted" id="activeCityDate">Tuesday, 29 December 2026</div>
           <div class="meta-muted" id="activeCityZone">RealUniverse Time Zone UTC+05:30 • Earth Orbit: 29.78 km/s</div>
         </div>
@@ -290,7 +299,7 @@
         return `
           <div class="product-card">
             <div class="img-wrap">
-              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/0c1b36/38bdf8?text=Vipoonyam';" />
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/1a1206/fbbf24?text=Vipoonyam';" />
               ${p.discount > 0 ? `<span class="badge-off">${p.discount}% OFF</span>` : ""}
               <span class="badge-cat">${p.category}</span>
             </div>
@@ -343,17 +352,17 @@
     document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     loadCatalog();
 
-    // ======= 5D SOLAR SYSTEM CANVAS (COMPACT & HANG-SAFE) =======
+    // ======= 5D SOLAR SYSTEM CANVAS (BLACK & GOLDEN) =======
     const planets = [
-      { name: "Mercury", hi: "बुध", r: 58, size: 4, speed: 0.022, color: "#cbd5e1", angle: 0.5, phase: 0.0 },
+      { name: "Mercury", hi: "बुध", r: 58, size: 4, speed: 0.022, color: "#d6c7a1", angle: 0.5, phase: 0.0 },
       { name: "Venus", hi: "शुक्र", r: 84, size: 6.5, speed: 0.016, color: "#f59e0b", angle: 1.7, phase: 0.7 },
-      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7, speed: 0.012, color: "#38bdf8", angle: 2.8, phase: 1.4 },
-      { name: "Mars", hi: "मंगल", r: 144, size: 5, speed: 0.0095, color: "#ef4444", angle: 4.1, phase: 2.1 },
-      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 12, speed: 0.0055, color: "#fdba74", angle: 5.2, phase: 2.8 },
-      { name: "Saturn", hi: "शनि", r: 234, size: 10, speed: 0.004, color: "#fde047", angle: 0.9, ring: true, phase: 3.5 },
-      { name: "Uranus", hi: "अरुण", r: 274, size: 7.5, speed: 0.0028, color: "#67e8f9", angle: 2.2, phase: 4.2 },
-      { name: "Neptune", hi: "वरुण", r: 308, size: 7.2, speed: 0.002, color: "#60a5fa", angle: 3.6, phase: 4.9 },
-      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.5, speed: 0.0014, color: "#cbd5e1", angle: 4.9, phase: 5.6 }
+      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7, speed: 0.012, color: "#fde047", angle: 2.8, phase: 1.4 },
+      { name: "Mars", hi: "मंगल", r: 144, size: 5, speed: 0.0095, color: "#ea580c", angle: 4.1, phase: 2.1 },
+      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 12, speed: 0.0055, color: "#fbbf24", angle: 5.2, phase: 2.8 },
+      { name: "Saturn", hi: "शनि", r: 234, size: 10, speed: 0.004, color: "#fef08a", angle: 0.9, ring: true, phase: 3.5 },
+      { name: "Uranus", hi: "अरुण", r: 274, size: 7.5, speed: 0.0028, color: "#eab308", angle: 2.2, phase: 4.2 },
+      { name: "Neptune", hi: "वरुण", r: 308, size: 7.2, speed: 0.002, color: "#d97706", angle: 3.6, phase: 4.9 },
+      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.5, speed: 0.0014, color: "#a8966b", angle: 4.9, phase: 5.6 }
     ];
     const canvas = document.getElementById("solarCanvas"), ctx = canvas.getContext("2d");
     let tilt = 0.58, yaw = 0, speedMult = 1, flarePulse = 0, isDragging = false, tick = 0, lastSparkleMs = 0;
@@ -383,7 +392,7 @@
       const sx = ((e.clientX - rect.left) / rect.width) * canvas.width, sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
       if (now - lastSparkleMs > 40) {
         const ang = Math.random() * Math.PI * 2, spd = Math.random() * 1.2 + 0.3;
-        pushSparkle(sx, sy, Math.cos(ang) * spd, Math.sin(ang) * spd, Math.random() * 2 + 1, Math.random() > 0.5 ? "#38bdf8" : "#fde68a");
+        pushSparkle(sx, sy, Math.cos(ang) * spd, Math.sin(ang) * spd, Math.random() * 2 + 1, Math.random() > 0.5 ? "#fbbf24" : "#fef08a");
         lastSparkleMs = now;
       }
       if (!isDragging) return;
@@ -413,31 +422,31 @@
       if (!pageVisible) return;
       tick++;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const st of stars) { ctx.fillStyle = `rgba(226,232,240,${st.a})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
+      for (const st of stars) { ctx.fillStyle = `rgba(253,230,138,${st.a * 0.7})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
       const cx = canvas.width / 2, cy = canvas.height / 2;
       const scale = Math.min(canvas.width / 740, canvas.height / 420, 0.95);
 
       for (const p of planets) {
         const ref = project5D(p.r * scale, 0, p.phase);
         ctx.beginPath(); ctx.ellipse(cx, cy, ref.r5, ref.r5 * ref.tilt5, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(125,211,252,0.18)"; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = "rgba(251,191,36,0.2)"; ctx.lineWidth = 1; ctx.stroke();
       }
       const sunRadius = (24 + flarePulse * 14) * scale;
       const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunRadius * 2.4);
-      glow.addColorStop(0, "#fffbeb"); glow.addColorStop(0.35, "#f59e0b"); glow.addColorStop(1, "rgba(245,158,11,0)");
+      glow.addColorStop(0, "#fffbeb"); glow.addColorStop(0.35, "#f59e0b"); glow.addColorStop(1, "rgba(180,83,9,0)");
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#090d16"; ctx.font = "700 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#120b01"; ctx.font = "700 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
 
       for (const p of planets) {
         p.angle += p.speed * speedMult;
         const pos = project5D(p.r * scale, p.angle, p.phase);
         if (p.ring) {
           ctx.beginPath(); ctx.ellipse(pos.x, pos.y, p.size * 2, p.size * 0.6, -0.25, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(253,224,71,0.75)"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "rgba(254,240,138,0.8)"; ctx.lineWidth = 2; ctx.stroke();
         }
         ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#f8fafc"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 4);
+        ctx.fillStyle = "#fef9ec"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 4);
       }
 
       sparkles = sparkles.filter((s) => s.life > 0.02);
@@ -451,7 +460,7 @@
       trails = trails.filter((t) => t.life > 0.01);
       for (const t of trails) {
         t.pulse = (t.pulse + 0.05) % 1;
-        ctx.globalAlpha = t.life; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
+        ctx.globalAlpha = t.life; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.moveTo(t.from.x, t.from.y); ctx.lineTo(t.to.x, t.to.y); ctx.stroke();
         ctx.fillStyle = "#fffbeb"; ctx.beginPath(); ctx.arc(t.from.x + (t.to.x - t.from.x) * t.pulse, t.from.y + (t.to.y - t.from.y) * t.pulse, 3, 0, Math.PI * 2); ctx.fill();
         t.life -= 0.006;
@@ -504,12 +513,12 @@
       if (!pageVisible) return;
       eCtx.clearRect(0, 0, 200, 200);
       const g = eCtx.createRadialGradient(78, 70, 12, 100, 100, 86);
-      g.addColorStop(0, "#38bdf8"); g.addColorStop(0.7, "#0284c7"); g.addColorStop(1, "#082f49");
+      g.addColorStop(0, "#fde047"); g.addColorStop(0.65, "#b45309"); g.addColorStop(1, "#1c1205");
       eCtx.fillStyle = g; eCtx.beginPath(); eCtx.arc(100, 100, 82, 0, Math.PI * 2); eCtx.fill();
-      eCtx.strokeStyle = "rgba(255,255,255,0.22)";
+      eCtx.strokeStyle = "rgba(254,240,138,0.28)";
       for (let i = -2; i <= 2; i++) { eCtx.beginPath(); eCtx.ellipse(100, 100, 82, Math.abs(i) * 16 + 6, 0, 0, Math.PI * 2); eCtx.stroke(); }
       earthSpin += 0.016;
-      eCtx.fillStyle = "#fde047"; eCtx.beginPath(); eCtx.arc(100 + Math.cos(earthSpin) * 44, 100 - selectedCity.lat * 40, 5, 0, Math.PI * 2); eCtx.fill();
+      eCtx.fillStyle = "#fffbeb"; eCtx.beginPath(); eCtx.arc(100 + Math.cos(earthSpin) * 44, 100 - selectedCity.lat * 40, 5, 0, Math.PI * 2); eCtx.fill();
       earthTimer = window.setTimeout(() => requestAnimationFrame(drawEarth), 33);
     }
     drawEarth();
