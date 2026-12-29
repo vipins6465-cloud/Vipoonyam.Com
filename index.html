@@ -38,11 +38,14 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; perspective: 900px; }
     .brand-badge {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: conic-gradient(from 120deg, #78350f, #f59e0b, #fef08a, #b45309, #78350f);
-      display: grid; place-items: center; font-weight: 900; color: #120b01;
-      border: 1px solid rgba(253, 230, 138, 0.65);
+      width: 46px; height: 46px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2a1d07, #090703);
+      display: grid; place-items: center; font-weight: 900; color: #fde047;
+      border: 1.5px solid rgba(253, 230, 138, 0.72);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+      overflow: hidden; flex-shrink: 0;
     }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* ======= 3D / 4D / 5D MOTION TEXT EFFECTS (BLACK & GOLDEN) ======= */
     .brand-title {
@@ -94,6 +97,11 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
       padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
       perspective: 900px;
+    }
+    .hero-kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-logo {
+      width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(253, 230, 138, 0.6); box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
     }
     .hero-pill {
       display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
@@ -193,7 +201,10 @@
 
   <header>
     <div class="brand">
-      <div class="brand-badge">V</div>
+      <div class="brand-badge" id="headerLogoBox">
+        <img id="headerLogoImg" src="./WhatsApp Image 2026-12-27 at 3.13.32 PM.jpeg" alt="Vipoonyam Logo"
+             onerror="this.remove(); document.getElementById('headerLogoBox').textContent='V';" />
+      </div>
       <div>
         <div class="brand-title">VIPOONYAM</div>
         <div class="brand-sub">ALL-IN-ONE ONLINE MARKETPLACE</div>
@@ -208,7 +219,11 @@
 
   <section class="split-hero">
     <div class="hero-left">
-      <span class="hero-pill">● LIVE 5D UNIVERSE STORE</span>
+      <div class="hero-kicker">
+        <img class="hero-logo" src="./WhatsApp Image 2026-12-27 at 3.13.32 PM.jpeg" alt="Vipoonyam Emblem"
+             onerror="this.style.display='none';" />
+        <span class="hero-pill">● LIVE 5D UNIVERSE STORE</span>
+      </div>
       <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
       <p class="hero-desc">
         Everything you need in one destination. Explore kitchen essentials, microfiber combos, and daily utility products with fast 24–48 hr dispatch and direct WhatsApp ordering.
