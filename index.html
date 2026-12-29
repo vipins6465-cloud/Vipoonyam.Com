@@ -41,7 +41,7 @@
     }
     .brand { display: flex; align-items: center; gap: 14px; }
 
-    /* ======= RIGHT-DIRECTION HYPERSONIC FLIPPING LOGO ======= */
+    /* ======= STRAIGHT NORMAL-SPEED 3D FLIPPING LOGO ======= */
     .logo-flip-wrap {
       perspective: 1100px;
       display: inline-grid;
@@ -53,10 +53,10 @@
       background: radial-gradient(circle at 35% 30%, #102a24, #05070a);
       display: grid; place-items: center;
       border: 2px solid rgba(52, 211, 153, 0.8);
-      box-shadow: 0 0 32px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.42);
       overflow: hidden; padding: 4px;
       transform-style: preserve-3d;
-      animation: hypersonicFlipRight 4.6s linear infinite;
+      animation: smoothFlipRight 8s linear infinite;
     }
     .brand-badge img {
       width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
@@ -66,23 +66,23 @@
       width: 136px; height: 136px; border-radius: 22px;
       background: radial-gradient(circle at 35% 30%, #102a24, #05070a);
       border: 2px solid rgba(52, 211, 153, 0.8);
-      box-shadow: 0 0 48px rgba(16, 185, 129, 0.36);
+      box-shadow: 0 0 42px rgba(16, 185, 129, 0.36);
       overflow: hidden; padding: 6px;
       display: grid; place-items: center;
       transform-style: preserve-3d;
-      animation: hypersonicFlipRight 5.4s linear infinite;
+      animation: smoothFlipRight 9s linear infinite;
     }
     .hero-logo-box img {
       width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 16px;
       -webkit-user-drag: none;
     }
-    @keyframes hypersonicFlipRight {
-      0%   { transform: rotateY(0deg) rotateZ(0deg) scale(1); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
-      50%  { transform: rotateY(-180deg) rotateZ(4deg) scale(1.06); filter: drop-shadow(0 0 24px rgba(110,231,183,0.85)); }
-      100% { transform: rotateY(-360deg) rotateZ(0deg) scale(1); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
+    @keyframes smoothFlipRight {
+      0%   { transform: rotateY(0deg); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
+      50%  { transform: rotateY(-180deg); filter: drop-shadow(0 0 20px rgba(110,231,183,0.75)); }
+      100% { transform: rotateY(-360deg); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .brand-badge, .hero-logo-box { animation: none; }
+      .brand-badge, .hero-logo-box, .hero-title { animation: none; }
     }
 
     .brand-title {
@@ -93,14 +93,45 @@
       animation: auroraFlow 6s linear infinite;
     }
     .brand-sub { font-size: 10px; letter-spacing: 0.16em; color: #94a3b8; }
-    .hero-title {
-      font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.14;
-      background: linear-gradient(90deg, #f8fafc, #6ee7b7, #ffffff, #10b981, #cbd5e1);
-      background-size: 300% 100%;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: auroraFlow 7s linear infinite;
+
+    /* ======= 3D / 4D / 5D MOTION HERO TITLE ======= */
+    .hero-title-stage {
+      perspective: 900px;
+      transform-style: preserve-3d;
+      display: inline-block;
     }
-    @keyframes auroraFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .hero-title {
+      font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.15;
+      background: linear-gradient(90deg, #f8fafc, #6ee7b7, #38bdf8, #ffffff, #10b981, #cbd5e1);
+      background-size: 350% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      display: inline-block;
+      transform-origin: center center;
+      animation: auroraFlow 5s linear infinite, heroHyperMotion 6s ease-in-out infinite;
+    }
+    @keyframes heroHyperMotion {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: drop-shadow(0 0 8px rgba(52,211,153,0.45)) drop-shadow(0 4px 12px rgba(16,185,129,0.28));
+      }
+      25% {
+        transform: translate3d(0, -6px, 24px) rotateX(8deg) rotateY(-6deg) scale(1.03);
+        filter: drop-shadow(0 0 18px rgba(110,231,183,0.85)) drop-shadow(0 10px 22px rgba(56,189,248,0.4));
+      }
+      50% {
+        transform: translate3d(0, 2px, 34px) rotateX(-5deg) rotateY(7deg) scale(1.05);
+        filter: drop-shadow(0 0 24px rgba(52,211,153,0.95)) drop-shadow(0 14px 28px rgba(16,185,129,0.45));
+      }
+      75% {
+        transform: translate3d(0, -4px, 18px) rotateX(6deg) rotateY(4deg) scale(1.02);
+        filter: drop-shadow(0 0 16px rgba(56,189,248,0.75)) drop-shadow(0 8px 18px rgba(52,211,153,0.35));
+      }
+      100% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: drop-shadow(0 0 8px rgba(52,211,153,0.45)) drop-shadow(0 4px 12px rgba(16,185,129,0.28));
+      }
+    }
+    @keyframes auroraFlow { 0% { background-position: 0% 50%; } 100% { background-position: 350% 50%; } }
 
     .split-hero {
       max-width: 1240px; margin: 22px auto; padding: 0 16px;
@@ -108,10 +139,9 @@
     }
     .hero-left {
       background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
-      padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 15px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 18px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 0 32px rgba(16, 185, 129, 0.1);
     }
-    .hero-desc { color: var(--muted); font-size: 14px; line-height: 1.65; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .btn-primary {
       background: linear-gradient(90deg, #059669, #10b981, #6ee7b7); color: #031510;
@@ -256,10 +286,9 @@
           <img src="https://raw.githubusercontent.com/vipins6465-cloud/Vipoonyam.Com/main/Gemini_Generated_Image_a23ee8126f61489a.png" alt="Vipoonyam Emblem" decoding="sync" />
         </div>
       </div>
-      <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
-      <p class="hero-desc">
-        Supersonic cosmic marketplace with exact single-product photos, smooth hover zoom, E-Commerce, Astrology, Fruit &amp; Vegetable, EV Scooty, Food Order, Fire Equipment, and Registered New Business.
-      </p>
+      <div class="hero-title-stage">
+        <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
+      </div>
       <div class="hero-actions">
         <button class="btn-primary" id="btnStoreScroll">Shop Now &amp; Categories</button>
       </div>
@@ -330,8 +359,8 @@
       <div class="order-summary" id="orderSummaryText"></div>
       <div class="order-success" id="orderSuccessMsg">Submitted successfully! We will contact you soon.</div>
       <form id="orderForm" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="field"><label for="custName">Customer Name</label><input id="custName" type="text" required placeholder="e.g. Vipin Yadav" /></div>
-        <div class="field"><label for="custPhone">Phone Number</label><input id="custPhone" type="tel" required placeholder="e.g. 9999125294" /></div>
+        <div class="field"><label for="custName">Customer Name</label><input id="custName" type="text" required placeholder="Enter full name" /></div>
+        <div class="field"><label for="custPhone">Phone Number</label><input id="custPhone" type="tel" required placeholder="10-digit mobile number" /></div>
         <div class="field" id="addressField"><label for="custAddress">Delivery Address</label><input id="custAddress" type="text" required placeholder="House/Street, Area, City, Pincode" /></div>
         <div class="field" id="apptDateField" style="display:none;"><label for="apptDate">Preferred Date</label><input id="apptDate" type="date" /></div>
         <div class="field" id="apptTimeField" style="display:none;">
@@ -526,19 +555,20 @@
       document.getElementById("searchInput").addEventListener("input", renderProducts);
       document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
 
-      // ======= DENSE BLINKING COSMIC STARFIELD + SUPERSONIC STREAKS =======
+      // ======= ULTRA-BRIGHT SPARKLING COSMIC STARFIELD + SUPERSONIC STREAKS =======
       const sfCanvas = document.getElementById("starfieldCanvas"), sfCtx = sfCanvas.getContext("2d");
       let bgStars = [], streaks = [];
       function resizeStarfield() {
         sfCanvas.width = window.innerWidth; sfCanvas.height = window.innerHeight;
-        bgStars = Array.from({ length: 920 }, () => ({
+        bgStars = Array.from({ length: 1050 }, () => ({
           x: Math.random() * sfCanvas.width, y: Math.random() * sfCanvas.height,
-          r: Math.random() * 1.8 + 0.3, tw: Math.random() * Math.PI * 2, sp: Math.random() * 0.06 + 0.02,
-          tint: Math.random() > 0.7 ? "110, 231, 183" : (Math.random() > 0.5 ? "240, 253, 250" : "186, 230, 253")
+          r: Math.random() * 2.1 + 0.45, tw: Math.random() * Math.PI * 2, sp: Math.random() * 0.085 + 0.03,
+          bright: Math.random() > 0.82,
+          tint: Math.random() > 0.65 ? "167, 243, 208" : (Math.random() > 0.4 ? "255, 255, 255" : "186, 230, 253")
         }));
         streaks = Array.from({ length: 12 }, () => ({
           x: Math.random() * sfCanvas.width, y: Math.random() * sfCanvas.height,
-          len: Math.random() * 120 + 50, spd: Math.random() * 7 + 4, a: Math.random() * 0.45 + 0.12
+          len: Math.random() * 130 + 55, spd: Math.random() * 7 + 4, a: Math.random() * 0.5 + 0.16
         }));
       }
       resizeStarfield(); window.addEventListener("resize", resizeStarfield);
@@ -547,16 +577,26 @@
         sfCtx.clearRect(0, 0, sfCanvas.width, sfCanvas.height);
         for (const s of bgStars) {
           s.tw += s.sp;
-          const blink = Math.pow(0.5 + 0.5 * Math.sin(s.tw), 1.6);
-          sfCtx.fillStyle = `rgba(${s.tint}, ${0.15 + 0.85 * blink})`;
-          sfCtx.beginPath(); sfCtx.arc(s.x, s.y, s.r * (0.75 + 0.4 * blink), 0, Math.PI * 2); sfCtx.fill();
+          const blink = Math.pow(0.5 + 0.5 * Math.sin(s.tw), 1.4);
+          const alpha = 0.25 + 0.75 * blink;
+          const rad = s.r * (0.8 + 0.45 * blink);
+          if (s.bright && blink > 0.65) {
+            const g = sfCtx.createRadialGradient(s.x, s.y, 0.2, s.x, s.y, rad * 4.2);
+            g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+            g.addColorStop(0.4, `rgba(${s.tint}, ${alpha * 0.55})`);
+            g.addColorStop(1, `rgba(${s.tint}, 0)`);
+            sfCtx.fillStyle = g;
+            sfCtx.beginPath(); sfCtx.arc(s.x, s.y, rad * 4.2, 0, Math.PI * 2); sfCtx.fill();
+          }
+          sfCtx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+          sfCtx.beginPath(); sfCtx.arc(s.x, s.y, rad, 0, Math.PI * 2); sfCtx.fill();
         }
         for (const st of streaks) {
           st.x += st.spd; st.y += st.spd * 0.32;
           if (st.x > sfCanvas.width + 140 || st.y > sfCanvas.height + 140) { st.x = -120; st.y = Math.random() * sfCanvas.height * 0.75; }
           const grad = sfCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.32);
-          grad.addColorStop(0, `rgba(110, 231, 183, ${st.a})`); grad.addColorStop(1, "rgba(16, 185, 129, 0)");
-          sfCtx.strokeStyle = grad; sfCtx.lineWidth = 1.6;
+          grad.addColorStop(0, `rgba(167, 243, 208, ${st.a})`); grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+          sfCtx.strokeStyle = grad; sfCtx.lineWidth = 1.7;
           sfCtx.beginPath(); sfCtx.moveTo(st.x, st.y); sfCtx.lineTo(st.x - st.len, st.y - st.len * 0.32); sfCtx.stroke();
         }
         requestAnimationFrame(drawStarfield);
