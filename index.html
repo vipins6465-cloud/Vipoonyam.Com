@@ -36,20 +36,23 @@
       padding: 10px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; perspective: 900px; }
+    .brand { display: flex; align-items: center; gap: 12px; perspective: 900px; }
     .brand-badge {
-      width: 46px; height: 46px; border-radius: 50%;
+      width: 64px; height: 64px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #2a1d07, #090703);
       display: grid; place-items: center; font-weight: 900; color: #fde047;
-      border: 1.5px solid rgba(253, 230, 138, 0.72);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
-      overflow: hidden; flex-shrink: 0;
+      border: 2px solid rgba(253, 230, 138, 0.85);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.36);
+      overflow: hidden; flex-shrink: 0; padding: 3px;
     }
-    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-badge img {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
+      image-rendering: -webkit-optimize-contrast;
+    }
 
     /* ======= 3D / 4D / 5D MOTION TEXT EFFECTS (BLACK & GOLDEN) ======= */
     .brand-title {
-      font-weight: 900; letter-spacing: 0.08em; font-size: 17px;
+      font-weight: 900; letter-spacing: 0.08em; font-size: 19px;
       background: linear-gradient(90deg, #b45309, #fde68a, #fffbeb, #f59e0b, #b45309);
       background-size: 300% 100%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -95,18 +98,21 @@
     }
     .hero-left {
       background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
       perspective: 900px;
     }
-    .hero-kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .hero-logo {
-      width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
-      border: 1px solid rgba(253, 230, 138, 0.6); box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+      width: 112px; height: 112px; border-radius: 18px; object-fit: contain; padding: 4px;
+      background: radial-gradient(circle at 35% 30%, #241806, #070502);
+      border: 2px solid rgba(253, 230, 138, 0.82);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+      image-rendering: -webkit-optimize-contrast;
     }
     .hero-pill {
       display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
       padding: 4px 10px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(253, 230, 138, 0.45); color: var(--gold);
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.5); color: #bae6fd;
     }
     .hero-desc { color: var(--muted); font-size: 14px; line-height: 1.6; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
@@ -119,25 +125,27 @@
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
+    /* ======= SKYBLUE SORMANDAL BOX ======= */
     .universe-box {
-      position: relative; border: 1px solid var(--border); border-radius: 16px;
-      background: #040301; box-shadow: 0 0 42px rgba(245, 158, 11, 0.14); overflow: hidden;
+      position: relative; border: 1px solid rgba(125, 211, 252, 0.42); border-radius: 16px;
+      background: radial-gradient(circle at 50% 45%, #0c2b52 0%, #051428 65%, #020914 100%);
+      box-shadow: 0 0 46px rgba(56, 189, 248, 0.22); overflow: hidden;
       display: flex; flex-direction: column;
     }
-    #solarCanvas { display: block; width: 100%; height: 340px; cursor: crosshair; }
+    #solarCanvas { display: block; width: 100%; height: 350px; cursor: crosshair; }
     .controls-row {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-      padding: 10px; background: rgba(12, 9, 4, 0.96); border-top: 1px solid var(--border);
+      padding: 10px; background: rgba(5, 17, 36, 0.96); border-top: 1px solid rgba(125, 211, 252, 0.26);
     }
     .ctrl-btn {
-      background: #1b1306; color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.35);
+      background: #0a2240; color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.4);
       padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .ctrl-btn.gold { background: linear-gradient(90deg, #b45309, #fbbf24); color: #120b01; border-color: #fef08a; }
+    .ctrl-btn.gold { background: linear-gradient(90deg, #0284c7, #38bdf8, #bae6fd); color: #041226; border-color: #e0f2fe; }
     .telemetry-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      padding: 7px 12px; background: #080602; border-top: 1px solid rgba(245, 194, 66, 0.18);
-      font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fde68a;
+      padding: 7px 12px; background: #030d1c; border-top: 1px solid rgba(125, 211, 252, 0.2);
+      font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc;
     }
 
     .section { max-width: 1240px; margin: 24px auto; padding: 0 16px; }
@@ -209,7 +217,7 @@
     }
 
     .globe-footer { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; }
-    .globe-card { background: #090703; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .globe-card { background: #041226; border: 1px solid rgba(125, 211, 252, 0.35); border-radius: 12px; padding: 10px; text-align: center; }
     #earthCanvas { width: 200px; height: 200px; cursor: grab; }
     .city-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
     .city-pill { background: #1a1307; border: 1px solid var(--border); color: #fef3c7; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
@@ -234,7 +242,7 @@
     <div class="brand">
       <div class="brand-badge" id="headerLogoBox">
         <img id="headerLogoImg" src="./WhatsApp Image 2026-12-27 at 3.13.32 PM.jpeg" alt="Vipoonyam Logo"
-             onerror="this.remove(); document.getElementById('headerLogoBox').textContent='V';" />
+             decoding="sync" onerror="this.remove(); document.getElementById('headerLogoBox').textContent='V';" />
       </div>
       <div>
         <div class="brand-title">VIPOONYAM</div>
@@ -252,8 +260,8 @@
     <div class="hero-left">
       <div class="hero-kicker">
         <img class="hero-logo" src="./WhatsApp Image 2026-12-27 at 3.13.32 PM.jpeg" alt="Vipoonyam Emblem"
-             onerror="this.style.display='none';" />
-        <span class="hero-pill">● LIVE 5D UNIVERSE STORE</span>
+             decoding="sync" onerror="this.style.display='none';" />
+        <span class="hero-pill">● SKYBLUE 5D SORMANDAL</span>
       </div>
       <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
       <p class="hero-desc">
@@ -266,16 +274,16 @@
     </div>
 
     <div class="universe-box">
-      <canvas id="solarCanvas" width="700" height="340"></canvas>
+      <canvas id="solarCanvas" width="700" height="350"></canvas>
       <div class="controls-row">
         <button class="ctrl-btn" id="btnLiveOrbit">LIVE ORBIT</button>
         <button class="ctrl-btn" id="btnReal1x">1X SPEED</button>
         <button class="ctrl-btn" id="btnGalaxyTop">TOP VIEW</button>
-        <button class="ctrl-btn gold" id="btnFlare">SOLAR FLARE</button>
+        <button class="ctrl-btn gold" id="btnFlare">SKYBLUE FLARE</button>
       </div>
       <div class="telemetry-bar">
         <span id="tzStatus">UTC • NEW DELHI IST</span>
-        <span id="orbitStatus">5D ORBIT: 1.0X • 29.78 KM/S</span>
+        <span id="orbitStatus">5D SORMANDAL: 1.0X • 29.78 KM/S</span>
       </div>
     </div>
   </section>
@@ -294,7 +302,7 @@
   <section class="section">
     <div class="section-card globe-footer">
       <div class="globe-card">
-        <div style="font-size:10px;color:#fde68a;margin-bottom:6px;font-weight:700;">
+        <div style="font-size:10px;color:#7dd3fc;margin-bottom:6px;font-weight:700;">
           REAL UNIVERSE TIME ZONE
         </div>
         <canvas id="earthCanvas" width="200" height="200"></canvas>
@@ -315,7 +323,6 @@
     </div>
   </section>
 
-  <!-- Order Modal for Google Sheet + WhatsApp -->
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -346,7 +353,6 @@
   </div>
 
   <script>
-    // Replace with your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
     const APPS_SCRIPT_URL = "";
     const WHATSAPP_NUMBER = "919999125294";
 
@@ -484,24 +490,24 @@
     document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     loadCatalog();
 
-    // ======= 5D SOLAR SYSTEM CANVAS (BLACK & GOLDEN) =======
+    // ======= 5D SORMANDAL CANVAS (SKYBLUE) =======
     const planets = [
-      { name: "Mercury", hi: "बुध", r: 58, size: 4, speed: 0.022, color: "#d6c7a1", angle: 0.5, phase: 0.0 },
-      { name: "Venus", hi: "शुक्र", r: 84, size: 6.5, speed: 0.016, color: "#f59e0b", angle: 1.7, phase: 0.7 },
-      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7, speed: 0.012, color: "#fde047", angle: 2.8, phase: 1.4 },
-      { name: "Mars", hi: "मंगल", r: 144, size: 5, speed: 0.0095, color: "#ea580c", angle: 4.1, phase: 2.1 },
-      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 12, speed: 0.0055, color: "#fbbf24", angle: 5.2, phase: 2.8 },
-      { name: "Saturn", hi: "शनि", r: 234, size: 10, speed: 0.004, color: "#fef08a", angle: 0.9, ring: true, phase: 3.5 },
-      { name: "Uranus", hi: "अरुण", r: 274, size: 7.5, speed: 0.0028, color: "#eab308", angle: 2.2, phase: 4.2 },
-      { name: "Neptune", hi: "वरुण", r: 308, size: 7.2, speed: 0.002, color: "#d97706", angle: 3.6, phase: 4.9 },
-      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.5, speed: 0.0014, color: "#a8966b", angle: 4.9, phase: 5.6 }
+      { name: "Mercury", hi: "बुध", r: 58, size: 4, speed: 0.022, color: "#bae6fd", angle: 0.5, phase: 0.0 },
+      { name: "Venus", hi: "शुक्र", r: 84, size: 6.5, speed: 0.016, color: "#7dd3fc", angle: 1.7, phase: 0.7 },
+      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7, speed: 0.012, color: "#38bdf8", angle: 2.8, phase: 1.4 },
+      { name: "Mars", hi: "मंगल", r: 144, size: 5, speed: 0.0095, color: "#0ea5e9", angle: 4.1, phase: 2.1 },
+      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 12, speed: 0.0055, color: "#e0f2fe", angle: 5.2, phase: 2.8 },
+      { name: "Saturn", hi: "शनि", r: 234, size: 10, speed: 0.004, color: "#7dd3fc", angle: 0.9, ring: true, phase: 3.5 },
+      { name: "Uranus", hi: "अरुण", r: 274, size: 7.5, speed: 0.0028, color: "#38bdf8", angle: 2.2, phase: 4.2 },
+      { name: "Neptune", hi: "वरुण", r: 308, size: 7.2, speed: 0.002, color: "#0284c7", angle: 3.6, phase: 4.9 },
+      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.5, speed: 0.0014, color: "#93c5fd", angle: 4.9, phase: 5.6 }
     ];
     const canvas = document.getElementById("solarCanvas"), ctx = canvas.getContext("2d");
     let tilt = 0.58, yaw = 0, speedMult = 1, flarePulse = 0, isDragging = false, tick = 0, lastSparkleMs = 0;
     let dragStart = { x: 0, y: 0, moved: false }, trails = [], sparkles = [], lastClickPt = null, stars = [];
 
     function resizeSolar() {
-      const w = canvas.clientWidth || 700, h = canvas.clientHeight || 340;
+      const w = canvas.clientWidth || 700, h = canvas.clientHeight || 350;
       canvas.width = w; canvas.height = h;
       stars = Array.from({ length: 140 }, () => ({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 1.4 + 0.4, a: Math.random() * 0.75 + 0.25 }));
     }
@@ -524,7 +530,7 @@
       const sx = ((e.clientX - rect.left) / rect.width) * canvas.width, sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
       if (now - lastSparkleMs > 40) {
         const ang = Math.random() * Math.PI * 2, spd = Math.random() * 1.2 + 0.3;
-        pushSparkle(sx, sy, Math.cos(ang) * spd, Math.sin(ang) * spd, Math.random() * 2 + 1, Math.random() > 0.5 ? "#fbbf24" : "#fef08a");
+        pushSparkle(sx, sy, Math.cos(ang) * spd, Math.sin(ang) * spd, Math.random() * 2 + 1, Math.random() > 0.5 ? "#38bdf8" : "#e0f2fe");
         lastSparkleMs = now;
       }
       if (!isDragging) return;
@@ -553,32 +559,38 @@
     function drawSolar() {
       if (!pageVisible) return;
       tick++;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const st of stars) { ctx.fillStyle = `rgba(253,230,138,${st.a * 0.7})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
+      const bg = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 10, canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.65);
+      bg.addColorStop(0, "#0e3866");
+      bg.addColorStop(0.6, "#061830");
+      bg.addColorStop(1, "#030b17");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const st of stars) { ctx.fillStyle = `rgba(186,230,253,${st.a * 0.85})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
       const cx = canvas.width / 2, cy = canvas.height / 2;
       const scale = Math.min(canvas.width / 740, canvas.height / 420, 0.95);
 
       for (const p of planets) {
         const ref = project5D(p.r * scale, 0, p.phase);
         ctx.beginPath(); ctx.ellipse(cx, cy, ref.r5, ref.r5 * ref.tilt5, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(251,191,36,0.2)"; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = "rgba(125,211,252,0.34)"; ctx.lineWidth = 1.1; ctx.stroke();
       }
       const sunRadius = (24 + flarePulse * 14) * scale;
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunRadius * 2.4);
-      glow.addColorStop(0, "#fffbeb"); glow.addColorStop(0.35, "#f59e0b"); glow.addColorStop(1, "rgba(180,83,9,0)");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#120b01"; ctx.font = "700 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
+      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunRadius * 2.7);
+      glow.addColorStop(0, "#f0f9ff"); glow.addColorStop(0.32, "#38bdf8"); glow.addColorStop(0.65, "rgba(14,165,233,0.28)"); glow.addColorStop(1, "rgba(2,132,199,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#7dd3fc"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#041226"; ctx.font = "800 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
 
       for (const p of planets) {
         p.angle += p.speed * speedMult;
         const pos = project5D(p.r * scale, p.angle, p.phase);
         if (p.ring) {
           ctx.beginPath(); ctx.ellipse(pos.x, pos.y, p.size * 2, p.size * 0.6, -0.25, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(254,240,138,0.8)"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "rgba(186,230,253,0.85)"; ctx.lineWidth = 2; ctx.stroke();
         }
         ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#fef9ec"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 4);
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 4);
       }
 
       sparkles = sparkles.filter((s) => s.life > 0.02);
@@ -592,15 +604,15 @@
       trails = trails.filter((t) => t.life > 0.01);
       for (const t of trails) {
         t.pulse = (t.pulse + 0.05) % 1;
-        ctx.globalAlpha = t.life; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.4;
+        ctx.globalAlpha = t.life; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.moveTo(t.from.x, t.from.y); ctx.lineTo(t.to.x, t.to.y); ctx.stroke();
-        ctx.fillStyle = "#fffbeb"; ctx.beginPath(); ctx.arc(t.from.x + (t.to.x - t.from.x) * t.pulse, t.from.y + (t.to.y - t.from.y) * t.pulse, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f0f9ff"; ctx.beginPath(); ctx.arc(t.from.x + (t.to.x - t.from.x) * t.pulse, t.from.y + (t.to.y - t.from.y) * t.pulse, 3, 0, Math.PI * 2); ctx.fill();
         t.life -= 0.006;
       }
       ctx.globalAlpha = 1;
 
       flarePulse = Math.max(0, flarePulse - 0.015);
-      document.getElementById("orbitStatus").textContent = `5D ORBIT: ${speedMult.toFixed(1)}X • 29.78 KM/S`;
+      document.getElementById("orbitStatus").textContent = `5D SORMANDAL: ${speedMult.toFixed(1)}X • 29.78 KM/S`;
       solarRafId = requestAnimationFrame(drawSolar);
     }
     solarRafId = requestAnimationFrame(drawSolar);
@@ -645,12 +657,12 @@
       if (!pageVisible) return;
       eCtx.clearRect(0, 0, 200, 200);
       const g = eCtx.createRadialGradient(78, 70, 12, 100, 100, 86);
-      g.addColorStop(0, "#fde047"); g.addColorStop(0.65, "#b45309"); g.addColorStop(1, "#1c1205");
+      g.addColorStop(0, "#bae6fd"); g.addColorStop(0.55, "#0284c7"); g.addColorStop(1, "#061830");
       eCtx.fillStyle = g; eCtx.beginPath(); eCtx.arc(100, 100, 82, 0, Math.PI * 2); eCtx.fill();
-      eCtx.strokeStyle = "rgba(254,240,138,0.28)";
+      eCtx.strokeStyle = "rgba(186,230,253,0.34)";
       for (let i = -2; i <= 2; i++) { eCtx.beginPath(); eCtx.ellipse(100, 100, 82, Math.abs(i) * 16 + 6, 0, 0, Math.PI * 2); eCtx.stroke(); }
       earthSpin += 0.016;
-      eCtx.fillStyle = "#fffbeb"; eCtx.beginPath(); eCtx.arc(100 + Math.cos(earthSpin) * 44, 100 - selectedCity.lat * 40, 5, 0, Math.PI * 2); eCtx.fill();
+      eCtx.fillStyle = "#f0f9ff"; eCtx.beginPath(); eCtx.arc(100 + Math.cos(earthSpin) * 44, 100 - selectedCity.lat * 40, 5, 0, Math.PI * 2); eCtx.fill();
       earthTimer = window.setTimeout(() => requestAnimationFrame(drawEarth), 33);
     }
     drawEarth();
