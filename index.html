@@ -42,8 +42,79 @@
       background: conic-gradient(from 120deg, var(--cyan), #6366f1, var(--gold), var(--cyan));
       display: grid; place-items: center; font-weight: 800; color: #041024;
     }
-    .brand-title { font-weight: 800; letter-spacing: 0.06em; font-size: 16px; }
-    .brand-sub { font-size: 10px; color: var(--cyan); letter-spacing: 0.12em; }
+
+    /* ======= 3D / 4D / 5D MOTION TEXT EFFECTS ======= */
+    .brand > div:last-child,
+    .hero {
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+    .brand-title {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 17px;
+      background: linear-gradient(90deg, #7dd3fc, #f8fafc, #fbbf24, #a78bfa, #7dd3fc);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 0 rgba(56, 189, 248, 0.35), 0 0 16px rgba(56, 189, 248, 0.45);
+      animation: cosmicFlow4D 5s linear infinite, float3D 4s ease-in-out infinite;
+      will-change: transform, background-position;
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #38bdf8, #e0f2fe, #fde68a, #38bdf8);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cosmicFlow4D 6s linear infinite reverse, pulse5D 3.5s ease-in-out infinite;
+      will-change: transform, background-position;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4.5vw, 48px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #7dd3fc, #f8fafc, #fde68a, #a78bfa, #38bdf8, #7dd3fc);
+      background-size: 320% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.38))
+              drop-shadow(0 0 28px rgba(251, 191, 36, 0.25));
+      animation: cosmicFlow4D 6s linear infinite, heroFloat5D 5.5s ease-in-out infinite;
+      transition: transform 0.3s ease;
+      will-change: transform, background-position, filter;
+    }
+    .hero h1:hover,
+    .brand-title:hover {
+      transform: translateZ(26px) scale(1.04) rotateX(6deg);
+    }
+    @keyframes cosmicFlow4D {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    @keyframes float3D {
+      0%, 100% { transform: translateZ(0) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translateZ(14px) rotateX(5deg) rotateY(-5deg); }
+    }
+    @keyframes pulse5D {
+      0%, 100% { opacity: 0.85; transform: translateZ(0) scale(1); }
+      50% { opacity: 1; transform: translateZ(8px) scale(1.02); }
+    }
+    @keyframes heroFloat5D {
+      0%, 100% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.35)) drop-shadow(0 0 24px rgba(251, 191, 36, 0.2));
+      }
+      50% {
+        transform: translateY(-6px) rotateX(8deg) rotateY(-4deg) scale(1.03);
+        filter: drop-shadow(0 12px 26px rgba(167, 139, 250, 0.55)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.45));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-title, .brand-sub, .hero h1 { animation: none; }
+    }
+
     .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-btn {
       background: rgba(15, 29, 58, 0.8); color: var(--text);
@@ -53,12 +124,6 @@
     .nav-btn.active, .nav-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(56, 189, 248, 0.16); }
 
     .hero { max-width: 1220px; margin: 18px auto 0; padding: 0 16px; text-align: center; }
-    .hero h1 {
-      font-size: clamp(26px, 4.5vw, 48px); font-weight: 800;
-      background: linear-gradient(90deg, #7dd3fc, #f8fafc, #fde68a);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-    }
     .universe-box {
       position: relative; border: 1px solid var(--border); border-radius: 16px;
       background: #030712; box-shadow: 0 0 50px rgba(14, 165, 233, 0.14); overflow: hidden;
@@ -156,7 +221,7 @@
       </div>
       <div class="telemetry-bar">
         <span id="tzStatus">REAL UNIVERSE TIME ZONE: -- UTC • NEW DELHI IST</span>
-        <span id="orbitStatus">LIVE ORBIT: 1.0X • EARTH 29.78 KM/S</span>
+        <span id="orbitStatus">5D ORBIT: 1.0X • EARTH 29.78 KM/S</span>
         <span>DRAG SOLAR SYSTEM TO ROTATE 360° • CLICK TO DRAW LASER</span>
       </div>
     </div>
@@ -295,38 +360,56 @@
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     loadCatalog();
 
-    // ======= SOLAR SYSTEM CANVAS (ORIGINAL VIDEO MATCH) =======
+    // ======= 5D SOLAR SYSTEM CANVAS =======
     const planets = [
-      { name: "Mercury", hi: "बुध", r: 58, size: 4.5, speed: 0.022, color: "#cbd5e1", angle: 0.5 },
-      { name: "Venus", hi: "शुक्र", r: 84, size: 7, speed: 0.016, color: "#f59e0b", angle: 1.7 },
-      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7.5, speed: 0.012, color: "#38bdf8", angle: 2.8 },
-      { name: "Mars", hi: "मंगल", r: 144, size: 5.5, speed: 0.0095, color: "#ef4444", angle: 4.1 },
-      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 14, speed: 0.0055, color: "#fdba74", angle: 5.2 },
-      { name: "Saturn", hi: "शनि", r: 234, size: 11.5, speed: 0.004, color: "#fde047", angle: 0.9, ring: true },
-      { name: "Uranus", hi: "अरुण", r: 274, size: 8.5, speed: 0.0028, color: "#67e8f9", angle: 2.2 },
-      { name: "Neptune", hi: "वरुण", r: 308, size: 8.2, speed: 0.002, color: "#60a5fa", angle: 3.6 },
-      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.8, speed: 0.0014, color: "#cbd5e1", angle: 4.9 }
+      { name: "Mercury", hi: "बुध", r: 58, size: 4.5, speed: 0.022, color: "#cbd5e1", angle: 0.5, phase: 0.0 },
+      { name: "Venus", hi: "शुक्र", r: 84, size: 7, speed: 0.016, color: "#f59e0b", angle: 1.7, phase: 0.7 },
+      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7.5, speed: 0.012, color: "#38bdf8", angle: 2.8, phase: 1.4 },
+      { name: "Mars", hi: "मंगल", r: 144, size: 5.5, speed: 0.0095, color: "#ef4444", angle: 4.1, phase: 2.1 },
+      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 14, speed: 0.0055, color: "#fdba74", angle: 5.2, phase: 2.8 },
+      { name: "Saturn", hi: "शनि", r: 234, size: 11.5, speed: 0.004, color: "#fde047", angle: 0.9, ring: true, phase: 3.5 },
+      { name: "Uranus", hi: "अरुण", r: 274, size: 8.5, speed: 0.0028, color: "#67e8f9", angle: 2.2, phase: 4.2 },
+      { name: "Neptune", hi: "वरुण", r: 308, size: 8.2, speed: 0.002, color: "#60a5fa", angle: 3.6, phase: 4.9 },
+      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.8, speed: 0.0014, color: "#cbd5e1", angle: 4.9, phase: 5.6 }
     ];
     const canvas = document.getElementById("solarCanvas"), ctx = canvas.getContext("2d");
-    let tilt = 0.58, yaw = 0, speedMult = 1, flarePulse = 0, isDragging = false;
+    let tilt = 0.58, yaw = 0, speedMult = 1, flarePulse = 0, isDragging = false, tick = 0;
     let dragStart = { x: 0, y: 0, moved: false }, trails = [], sparkles = [], lastClickPt = null, stars = [];
 
     function resizeSolar() {
       const w = canvas.clientWidth || 1180, h = canvas.clientHeight || 480;
       canvas.width = w; canvas.height = h;
-      stars = Array.from({ length: 240 }, () => ({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 1.6 + 0.4, a: Math.random() * 0.8 + 0.2 }));
+      stars = Array.from({ length: 240 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, s: Math.random() * 1.6 + 0.4, a: Math.random() * 0.8 + 0.2
+      }));
     }
     resizeSolar();
     window.addEventListener("resize", resizeSolar);
 
-    function project(radius, angle) {
-      const a = angle + yaw;
-      return { x: canvas.width / 2 + Math.cos(a) * radius, y: canvas.height / 2 + Math.sin(a) * radius * tilt };
+    function project5D(radius, angle, phase = 0) {
+      const wAxis = tick * 0.008 + phase;
+      const vAxis = Math.sin(tick * 0.014 + phase) * 0.08;
+      const r5 = radius * (1 + Math.cos(wAxis) * 0.035);
+      const a = angle + yaw + Math.sin(wAxis) * 0.04;
+      const tilt5 = Math.max(0.16, Math.min(1.05, tilt + vAxis));
+      return {
+        x: canvas.width / 2 + Math.cos(a) * r5,
+        y: canvas.height / 2 + Math.sin(a) * r5 * tilt5,
+        r5,
+        tilt5
+      };
     }
+
     canvas.addEventListener("mousedown", (e) => { isDragging = true; dragStart = { x: e.clientX, y: e.clientY, moved: false }; });
     canvas.addEventListener("mousemove", (e) => {
       const rect = canvas.getBoundingClientRect();
-      sparkles.push({ x: ((e.clientX - rect.left) / rect.width) * canvas.width, y: ((e.clientY - rect.top) / rect.height) * canvas.height, r: Math.random() * 2.5 + 1, life: 0.7, color: Math.random() > 0.5 ? "#38bdf8" : "#fde68a" });
+      const sx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      const ang = Math.random() * Math.PI * 2, spd = Math.random() * 1.4 + 0.3;
+      sparkles.push({
+        x: sx, y: sy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        r: Math.random() * 2.6 + 1, life: 0.85, color: Math.random() > 0.5 ? "#38bdf8" : "#fde68a"
+      });
       if (!isDragging) return;
       const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
       if (Math.hypot(dx, dy) > 4) dragStart.moved = true;
@@ -337,7 +420,16 @@
       if (isDragging && !dragStart.moved) {
         const rect = canvas.getBoundingClientRect();
         const pt = { x: ((e.clientX - rect.left) / rect.width) * canvas.width, y: ((e.clientY - rect.top) / rect.height) * canvas.height };
-        trails.push({ from: lastClickPt || { x: canvas.width / 2, y: canvas.height / 2 }, to: pt, life: 1.0 });
+        const from = lastClickPt || { x: canvas.width / 2, y: canvas.height / 2 };
+        trails.push({ from, to: pt, life: 1.0, pulse: 0 });
+        for (let i = 0; i < 10; i++) {
+          const t = i / 9;
+          sparkles.push({
+            x: from.x + (pt.x - from.x) * t, y: from.y + (pt.y - from.y) * t,
+            vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2,
+            r: 2.2, life: 0.9, color: i % 2 === 0 ? "#38bdf8" : "#fde68a"
+          });
+        }
         lastClickPt = pt;
       }
       isDragging = false;
@@ -350,23 +442,29 @@
     document.getElementById("btnFlare").onclick = () => { flarePulse = 1.0; };
 
     function drawSolar() {
+      tick++;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const st of stars) { ctx.fillStyle = `rgba(226,232,240,${st.a})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
       const cx = canvas.width / 2, cy = canvas.height / 2;
       const scale = Math.min(canvas.width / 760, canvas.height / 540, 1.05);
+
       for (const p of planets) {
-        ctx.beginPath(); ctx.ellipse(cx, cy, p.r * scale, p.r * scale * tilt, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(125,211,252,0.16)"; ctx.lineWidth = 1; ctx.stroke();
+        const ref = project5D(p.r * scale, 0, p.phase);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, ref.r5, ref.r5 * ref.tilt5, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(125,211,252,0.18)"; ctx.lineWidth = 1; ctx.stroke();
       }
+
       const sunRadius = (26 + flarePulse * 18) * scale;
       const glow = ctx.createRadialGradient(cx, cy, 6, cx, cy, sunRadius * 2.5);
       glow.addColorStop(0, "#fffbeb"); glow.addColorStop(0.35, "#f59e0b"); glow.addColorStop(1, "rgba(245,158,11,0)");
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 2.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#090d16"; ctx.font = "700 11px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 4);
+
       for (const p of planets) {
         p.angle += p.speed * speedMult;
-        const pos = project(p.r * scale, p.angle);
+        const pos = project5D(p.r * scale, p.angle, p.phase);
         if (p.ring) {
           ctx.beginPath(); ctx.ellipse(pos.x, pos.y, p.size * 2.1, p.size * 0.65, -0.25, 0, Math.PI * 2);
           ctx.strokeStyle = "rgba(253,224,71,0.75)"; ctx.lineWidth = 2.4; ctx.stroke();
@@ -374,17 +472,30 @@
         ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#f8fafc"; ctx.font = "600 11px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 5);
       }
+
       sparkles = sparkles.filter((s) => s.life > 0.02);
-      for (const s of sparkles) { ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); s.life -= 0.035; }
+      for (const s of sparkles) {
+        ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        s.x += s.vx; s.y += s.vy; s.life -= 0.03;
+      }
+
       trails = trails.filter((t) => t.life > 0.01);
       for (const t of trails) {
-        ctx.save(); ctx.globalAlpha = t.life; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 14;
+        t.pulse = (t.pulse + 0.05) % 1;
+        const px = t.from.x + (t.to.x - t.from.x) * t.pulse;
+        const py = t.from.y + (t.to.y - t.from.y) * t.pulse;
+        ctx.save(); ctx.globalAlpha = t.life; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 16;
         ctx.beginPath(); ctx.moveTo(t.from.x, t.from.y); ctx.lineTo(t.to.x, t.to.y); ctx.stroke();
-        ctx.beginPath(); ctx.arc(t.to.x, t.to.y, (1 - t.life) * 26 + 4, 0, Math.PI * 2); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = "#fffbeb"; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(t.to.x, t.to.y, (1 - t.life) * 26 + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6; ctx.stroke();
         ctx.restore(); t.life -= 0.0045;
       }
+
       flarePulse = Math.max(0, flarePulse - 0.015);
-      document.getElementById("orbitStatus").textContent = `LIVE ORBIT: ${speedMult.toFixed(1)}X • EARTH 29.78 KM/S`;
+      document.getElementById("orbitStatus").textContent = `5D ORBIT: ${speedMult.toFixed(1)}X • EARTH 29.78 KM/S`;
       requestAnimationFrame(drawSolar);
     }
     drawSolar();
