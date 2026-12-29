@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vipoonyam Universe — Ultra-Premium Cosmic Marketplace</title>
+  <title>Vipoonyam Universe — Supersonic Cosmic Marketplace</title>
   <style>
     :root {
       --bg: #05070a;
       --panel: rgba(12, 16, 22, 0.92);
-      --border: rgba(52, 211, 153, 0.24);
+      --border: rgba(52, 211, 153, 0.28);
       --border-soft: rgba(226, 232, 240, 0.14);
       --accent: #10b981;
       --accent-glow: #34d399;
@@ -23,14 +23,15 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
+      -webkit-user-select: none;
+      user-select: none;
     }
-    .top-strip {
-      background: #040608;
-      border-bottom: 1px solid var(--border-soft);
-      padding: 7px 18px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      font-size: 12px; color: #cbd5e1;
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
+    #starfieldCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 0;
     }
+    header, section, footer, .modal-backdrop { position: relative; z-index: 1; }
     header {
       position: sticky; top: 0; z-index: 30;
       background: rgba(6, 9, 13, 0.92); backdrop-filter: blur(14px);
@@ -38,11 +39,11 @@
       padding: 10px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 14px; perspective: 900px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
-    /* ======= CONTINUOUS 3D FLIPPING LOGO ======= */
+    /* ======= RIGHT-DIRECTION HYPERSONIC FLIPPING LOGO ======= */
     .logo-flip-wrap {
-      perspective: 1000px;
+      perspective: 1100px;
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
@@ -51,32 +52,34 @@
       width: 68px; height: 68px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #102a24, #05070a);
       display: grid; place-items: center;
-      border: 2px solid rgba(52, 211, 153, 0.72);
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.28);
+      border: 2px solid rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.4);
       overflow: hidden; padding: 4px;
       transform-style: preserve-3d;
-      animation: logoFlip3D 5.5s linear infinite;
+      animation: hypersonicFlipRight 4.6s linear infinite;
     }
     .brand-badge img {
       width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
+      -webkit-user-drag: none;
     }
     .hero-logo-box {
-      width: 132px; height: 132px; border-radius: 22px;
+      width: 136px; height: 136px; border-radius: 22px;
       background: radial-gradient(circle at 35% 30%, #102a24, #05070a);
-      border: 2px solid rgba(52, 211, 153, 0.72);
-      box-shadow: 0 0 40px rgba(16, 185, 129, 0.25);
+      border: 2px solid rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 48px rgba(16, 185, 129, 0.36);
       overflow: hidden; padding: 6px;
       display: grid; place-items: center;
       transform-style: preserve-3d;
-      animation: logoFlip3D 6.5s linear infinite;
+      animation: hypersonicFlipRight 5.4s linear infinite;
     }
     .hero-logo-box img {
       width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 16px;
+      -webkit-user-drag: none;
     }
-    @keyframes logoFlip3D {
-      0%   { transform: rotateY(0deg); }
-      50%  { transform: rotateY(180deg); }
-      100% { transform: rotateY(360deg); }
+    @keyframes hypersonicFlipRight {
+      0%   { transform: rotateY(0deg) rotateZ(0deg) scale(1); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
+      50%  { transform: rotateY(-180deg) rotateZ(4deg) scale(1.06); filter: drop-shadow(0 0 24px rgba(110,231,183,0.85)); }
+      100% { transform: rotateY(-360deg) rotateZ(0deg) scale(1); filter: drop-shadow(0 0 10px rgba(52,211,153,0.45)); }
     }
     @media (prefers-reduced-motion: reduce) {
       .brand-badge, .hero-logo-box { animation: none; }
@@ -89,9 +92,7 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: auroraFlow 6s linear infinite;
     }
-    .brand-sub {
-      font-size: 10px; letter-spacing: 0.16em; color: #94a3b8;
-    }
+    .brand-sub { font-size: 10px; letter-spacing: 0.16em; color: #94a3b8; }
     .hero-title {
       font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.14;
       background: linear-gradient(90deg, #f8fafc, #6ee7b7, #ffffff, #10b981, #cbd5e1);
@@ -99,23 +100,8 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: auroraFlow 7s linear infinite;
     }
-    @keyframes auroraFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
-    }
+    @keyframes auroraFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
 
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-btn {
-      background: rgba(15, 23, 30, 0.85); color: var(--text);
-      border: 1px solid var(--border-soft); padding: 7px 14px; border-radius: 8px;
-      cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;
-    }
-    .nav-btn.active, .nav-btn:hover {
-      border-color: var(--accent-glow); color: #04120e;
-      background: linear-gradient(90deg, #10b981, #6ee7b7);
-    }
-
-    /* ======= SPLIT HERO LAYOUT ======= */
     .split-hero {
       max-width: 1240px; margin: 22px auto; padding: 0 16px;
       display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; align-items: stretch;
@@ -123,13 +109,7 @@
     .hero-left {
       background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
       padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 15px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-    }
-    .hero-kicker { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .hero-pill {
-      display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
-      padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 0 32px rgba(16, 185, 129, 0.1);
     }
     .hero-desc { color: var(--muted); font-size: 14px; line-height: 1.65; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
@@ -137,19 +117,15 @@
       background: linear-gradient(90deg, #059669, #10b981, #6ee7b7); color: #031510;
       border: none; padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .btn-secondary {
-      background: #0d141b; color: var(--platinum); border: 1px solid var(--border-soft);
-      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
 
-    /* ======= EMERALD COSMIC 5D SORMANDAL BOX ======= */
     .universe-box {
-      position: relative; border: 1px solid var(--border); border-radius: 18px;
-      background: radial-gradient(circle at 50% 45%, #0c2420 0%, #060e12 65%, #030608 100%);
-      box-shadow: 0 0 44px rgba(16, 185, 129, 0.14); overflow: hidden;
+      position: relative; border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 18px;
+      background: radial-gradient(circle at 50% 45%, #0e2e28 0%, #060e12 65%, #030608 100%);
+      box-shadow: 0 0 60px rgba(16, 185, 129, 0.25); overflow: hidden;
       display: flex; flex-direction: column;
     }
-    #solarCanvas { display: block; width: 100%; height: 350px; cursor: crosshair; }
+    #solarCanvas { display: block; width: 100%; height: 365px; cursor: grab; }
+    #solarCanvas:active { cursor: grabbing; }
     .controls-row {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
       padding: 10px; background: rgba(6, 12, 16, 0.96); border-top: 1px solid var(--border-soft);
@@ -158,78 +134,44 @@
       background: #0d1a1f; color: #e2e8f0; border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .ctrl-btn.accent {
-      background: linear-gradient(90deg, #059669, #34d399); color: #031510; border-color: #a7f3d0;
-    }
-    .telemetry-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      padding: 7px 14px; background: #04080b; border-top: 1px solid var(--border-soft);
-      font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #6ee7b7;
-    }
+    .ctrl-btn.active { background: linear-gradient(90deg, #059669, #34d399); color: #031510; border-color: #a7f3d0; }
 
-    /* ======= CATEGORY MANAGER (ADD / REMOVE) ======= */
     .section { max-width: 1240px; margin: 24px auto; padding: 0 16px; }
     .section-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-    .cat-manager {
-      background: rgba(6, 12, 16, 0.85);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-    .cat-manager-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 12px;
-    }
-    .cat-add-form { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-input {
-      background: #05080c; color: var(--text); border: 1px solid var(--border-soft);
-      padding: 7px 12px; border-radius: 8px; font-size: 13px; min-width: 200px;
-    }
-    .cat-input:focus { outline: none; border-color: var(--accent-glow); }
-    .btn-add-cat {
-      background: linear-gradient(90deg, #059669, #34d399); color: #031510;
-      border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
+    .cat-bar { background: rgba(6, 12, 16, 0.85); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+    .cat-bar-title { font-size: 13px; color: #cbd5e1; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.04em; }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .cat-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: #0e161d; color: #e2e8f0; border: 1px solid var(--border-soft);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; background: #0e161d; color: #e2e8f0;
+      border: 1px solid var(--border-soft); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .cat-pill.active {
-      background: linear-gradient(90deg, #059669, #34d399); color: #031510; border-color: #a7f3d0; font-weight: 800;
-    }
-    .cat-del {
-      display: inline-grid; place-items: center;
-      width: 17px; height: 17px; border-radius: 50%;
-      background: rgba(248, 113, 113, 0.18); color: #fca5a5;
-      border: none; font-size: 12px; line-height: 1; cursor: pointer;
-    }
-    .cat-pill.active .cat-del { background: rgba(3, 21, 16, 0.22); color: #031510; }
-    .cat-del:hover { background: #ef4444; color: #fff; }
+    .cat-pill:hover { border-color: var(--accent-glow); }
+    .cat-pill.active { background: linear-gradient(90deg, #059669, #34d399); color: #031510; border-color: #a7f3d0; font-weight: 800; }
 
-    .status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .status-badge {
-      font-size: 12px; padding: 5px 12px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7;
-    }
+    .search-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
     .search-input {
       background: #05080c; color: var(--text); border: 1px solid var(--border-soft);
       padding: 8px 12px; border-radius: 8px; font-size: 13px; min-width: 240px;
     }
     .search-input:focus { outline: none; border-color: var(--accent-glow); }
     .section-title { font-size: 19px; font-weight: 700; border-left: 4px solid var(--accent); padding-left: 10px; margin: 10px 0 16px; color: #f8fafc; }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
     .product-card {
       background: #080d12; border: 1px solid var(--border-soft); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .product-card:hover { transform: translateY(-4px); border-color: var(--accent-glow); }
-    .img-wrap { position: relative; width: 100%; height: 200px; background: #0f1720; overflow: hidden; }
-    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .img-wrap { position: relative; width: 100%; height: 215px; background: #0f1720; overflow: hidden; cursor: zoom-in; }
+    .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform-origin: var(--zx, 50%) var(--zy, 50%); transition: transform 0.16s ease-out; -webkit-user-drag: none;
+    }
+    .img-wrap:hover img { transform: scale(2.15); }
+    .zoom-hint {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(5, 8, 12, 0.78); color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.35); font-size: 10px; padding: 2px 6px; border-radius: 5px; pointer-events: none;
+    }
     .badge-off { position: absolute; top: 8px; left: 8px; background: #059669; color: #f0fdf4; border: 1px solid #6ee7b7; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
     .badge-cat { position: absolute; top: 8px; right: 8px; background: rgba(5, 8, 12, 0.9); color: #6ee7b7; border: 1px solid var(--border); font-size: 10px; padding: 3px 7px; border-radius: 6px; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -239,149 +181,107 @@
     .price-now { font-size: 18px; font-weight: 800; color: #34d399; }
     .price-mrp { font-size: 12px; color: #64748b; text-decoration: line-through; }
     .btn-order {
-      display: block; text-align: center;
-      background: linear-gradient(90deg, #059669, #10b981); color: #031510;
-      border: 1px solid #6ee7b7; font-weight: 800; font-size: 13px; padding: 9px; border-radius: 8px; margin-top: 6px;
-      cursor: pointer;
+      display: block; text-align: center; background: linear-gradient(90deg, #059669, #10b981); color: #031510;
+      border: 1px solid #6ee7b7; font-weight: 800; font-size: 13px; padding: 9px; border-radius: 8px; margin-top: 6px; cursor: pointer;
     }
     .btn-order:hover { background: linear-gradient(90deg, #10b981, #6ee7b7); }
 
-    /* ======= ACTION MODAL (ORDER / BOOK APPOINTMENT / INQUIRY) ======= */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 8, 0.82); backdrop-filter: blur(5px);
+      position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 8, 0.82); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 440px; background: #0c1218;
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      width: 100%; max-width: 440px; background: #0c1218; border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .modal-close {
-      background: #131c24; color: #6ee7b7; border: 1px solid var(--border-soft);
-      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 800;
-    }
+    .modal-close { background: #131c24; color: #6ee7b7; border: 1px solid var(--border-soft); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 800; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 12px; color: #cbd5e1; }
     .field input, .field textarea, .field select {
       background: #05080c; color: var(--text); border: 1px solid var(--border-soft);
       padding: 9px 11px; border-radius: 8px; font-size: 13px; font-family: inherit;
     }
-    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent-glow); }
-    .order-summary {
-      background: #05080c; border: 1px solid var(--border-soft); border-radius: 10px;
-      padding: 10px 12px; font-size: 12px; color: #6ee7b7; line-height: 1.5;
-    }
-    .order-success {
-      font-size: 13px; color: #6ee7b7; background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 8px; padding: 10px 12px; display: none;
-    }
-    .empty-cat-card {
-      grid-column: 1 / -1;
-      background: #080d12;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 28px 20px;
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-    }
+    .order-summary { background: #05080c; border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #6ee7b7; line-height: 1.5; }
+    .order-success { font-size: 13px; color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 8px; padding: 10px 12px; display: none; }
+    .empty-cat-card { grid-column: 1 / -1; background: #080d12; border: 1px dashed var(--border); border-radius: 14px; padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
-    .globe-footer { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; }
-    .globe-card { background: #060e12; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    #earthCanvas { width: 200px; height: 200px; cursor: grab; }
+    .globe-footer { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; }
+    .globe-card { background: #04090c; border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    #earthCanvas { width: 270px; height: 270px; cursor: grab; display: block; margin: 0 auto; }
+    #earthCanvas:active { cursor: grabbing; }
     .city-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
     .city-pill { background: #0e161d; border: 1px solid var(--border-soft); color: #e2e8f0; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
     .city-pill.active { background: linear-gradient(90deg, #059669, #34d399); color: #031510; font-weight: 800; }
     .meta-muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .support-footer { max-width: 1240px; margin: 20px auto 34px; padding: 0 16px; }
+    .support-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .support-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.2s; }
+    .support-email { background: #0d141b; color: #f1f5f9; border: 1px solid var(--border-soft); }
+    .support-wa { background: linear-gradient(90deg, #15803d, #22c55e); color: #052e16; border: 1px solid #86efac; }
+    .support-phone { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid var(--border); }
+    .support-btn:hover { transform: translateY(-2px); }
     a { color: #6ee7b7; text-decoration: none; }
 
     @media (max-width: 900px) {
       .split-hero, .globe-footer { grid-template-columns: 1fr; }
-      #solarCanvas { height: 300px; }
+      #solarCanvas { height: 310px; }
     }
   </style>
 </head>
 <body>
-  <div class="top-strip">
-    <span>Free Shipping Above ₹549 • GST Compliant • 7-Day Return</span>
-    <span id="topClock">REAL UNIVERSE TIME: Loading...</span>
-  </div>
+  <canvas id="starfieldCanvas"></canvas>
 
   <header>
     <div class="brand">
       <div class="logo-flip-wrap">
         <div class="brand-badge">
-          <img src="https://raw.githubusercontent.com/vipins6465-cloud/Vipoonyam.Com/main/Gemini_Generated_Image_a23ee8126f61489a.png"
-               alt="Vipoonyam Logo" decoding="sync" />
+          <img src="https://raw.githubusercontent.com/vipins6465-cloud/Vipoonyam.Com/main/Gemini_Generated_Image_a23ee8126f61489a.png" alt="Vipoonyam Logo" decoding="sync" />
         </div>
       </div>
       <div>
         <div class="brand-title">VIPOONYAM</div>
-        <div class="brand-sub">ALL-IN-ONE ONLINE MARKETPLACE</div>
+        <div class="brand-sub">HYPERSONIC COSMIC MARKETPLACE</div>
       </div>
-    </div>
-    <div class="nav-tabs" id="catalogTabs">
-      <button class="nav-btn active" data-tab="all">All Products</button>
-      <button class="nav-btn" data-tab="combos">Value Combos</button>
-      <button class="nav-btn" data-tab="single">Single Listings</button>
     </div>
   </header>
 
   <section class="split-hero">
     <div class="hero-left">
-      <div class="hero-kicker">
-        <div class="logo-flip-wrap">
-          <div class="hero-logo-box">
-            <img src="https://raw.githubusercontent.com/vipins6465-cloud/Vipoonyam.Com/main/Gemini_Generated_Image_a23ee8126f61489a.png"
-                 alt="Vipoonyam Emblem" decoding="sync" />
-          </div>
+      <div class="logo-flip-wrap" style="width:fit-content;">
+        <div class="hero-logo-box">
+          <img src="https://raw.githubusercontent.com/vipins6465-cloud/Vipoonyam.Com/main/Gemini_Generated_Image_a23ee8126f61489a.png" alt="Vipoonyam Emblem" decoding="sync" />
         </div>
-        <span class="hero-pill">● EMERALD 5D SORMANDAL</span>
       </div>
       <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
       <p class="hero-desc">
-        Everything you need in one destination. Explore E-Commerce, Astrology, Fruit &amp; Vegetable, EV Scooty, Food Order, and Fire Equipment with fast dispatch and simple direct ordering.
+        Supersonic cosmic marketplace with exact single-product photos, E-Commerce, Astrology, Fruit &amp; Vegetable, EV Scooty, Food Order, Fire Equipment, and Registered New Business.
       </p>
       <div class="hero-actions">
         <button class="btn-primary" id="btnStoreScroll">Shop Now &amp; Categories</button>
-        <a class="btn-secondary" href="mailto:Vipoonyam@Gmail.Com">Email Support</a>
       </div>
     </div>
 
     <div class="universe-box">
-      <canvas id="solarCanvas" width="700" height="350"></canvas>
+      <canvas id="solarCanvas" width="700" height="365"></canvas>
       <div class="controls-row">
-        <button class="ctrl-btn" id="btnLiveOrbit">LIVE ORBIT</button>
-        <button class="ctrl-btn" id="btnReal1x">1X SPEED</button>
+        <button class="ctrl-btn active" id="btnLiveOrbit">REAL-TIME ORBIT</button>
+        <button class="ctrl-btn" id="btnSlow">0.5X SPEED</button>
         <button class="ctrl-btn" id="btnGalaxyTop">TOP VIEW</button>
-        <button class="ctrl-btn accent" id="btnFlare">AURORA FLARE</button>
-      </div>
-      <div class="telemetry-bar">
-        <span id="tzStatus">UTC • NEW DELHI IST</span>
-        <span id="orbitStatus">5D SORMANDAL: 1.0X • 29.78 KM/S</span>
       </div>
     </div>
   </section>
 
   <section class="section" id="catalogSection">
     <div class="section-card">
-      <!-- CATEGORY MANAGER: ADD / REMOVE -->
-      <div class="cat-manager">
-        <div class="cat-manager-head">
-          <strong style="font-size:14px;color:#e2e8f0;">Manage Categories (Add / Remove)</strong>
-          <form class="cat-add-form" id="addCatForm">
-            <input type="text" id="newCatInput" class="cat-input" placeholder="New category name..." required />
-            <button type="submit" class="btn-add-cat">+ Add Category</button>
-          </form>
-        </div>
+      <div class="cat-bar">
+        <div class="cat-bar-title">Explore Categories</div>
         <div class="cat-pills" id="categoryPills"></div>
       </div>
-
-      <div class="status-bar">
-        <span class="status-badge" id="catalogStatus">Loading live catalog...</span>
+      <div class="search-row">
         <input type="text" id="searchInput" class="search-input" placeholder="Search products..." />
       </div>
       <div class="section-title" id="sectionHeading">All Products</div>
@@ -392,26 +292,34 @@
   <section class="section">
     <div class="section-card globe-footer">
       <div class="globe-card">
-        <div style="font-size:10px;color:#6ee7b7;margin-bottom:6px;font-weight:700;">
-          REAL UNIVERSE TIME ZONE
-        </div>
-        <canvas id="earthCanvas" width="200" height="200"></canvas>
+        <div style="font-size:11px;color:#6ee7b7;margin-bottom:8px;font-weight:700;">WORLD MAP GLOBE (DRAG TO ROTATE)</div>
+        <canvas id="earthCanvas" width="270" height="270"></canvas>
       </div>
       <div>
-        <h2 style="font-size:20px;margin-bottom:6px;color:#f8fafc;">Vipoonyam - All-In-One Online Marketplace</h2>
-        <div style="background:#060e12;border:1px solid var(--border-soft);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
-          <div style="font-weight:700;color:#34d399;" id="activeCityLabel">New Delhi, India</div>
+        <h2 style="font-size:20px;margin-bottom:6px;color:#f8fafc;">Vipoonyam - Real Universe Time Zone</h2>
+        <div style="background:#060e12;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;margin-bottom:10px;">
+          <div style="font-weight:700;color:#34d399;font-size:16px;" id="activeCityLabel">New Delhi, India</div>
           <div class="meta-muted" id="activeCityDate">Tuesday, 29 December 2026</div>
-          <div class="meta-muted" id="activeCityZone">RealUniverse Time Zone UTC+05:30 • Earth Orbit: 29.78 km/s</div>
+          <div class="meta-muted" id="activeCityZone">UTC+05:30 • Earth Orbit: 29.78 km/s</div>
         </div>
         <div class="city-pills" id="cityPills"></div>
-        <p class="meta-muted">
-          Support &amp; Orders: <a href="mailto:Vipoonyam@Gmail.Com">Vipoonyam@Gmail.Com</a> |
-          Phone: <a href="tel:+919999125294">+91 9999125294</a>
-        </p>
       </div>
     </div>
   </section>
+
+  <footer class="support-footer">
+    <div class="support-card">
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#f8fafc;">Vipoonyam Support</div>
+        <div class="meta-muted">Direct help for orders, appointments &amp; inquiries</div>
+      </div>
+      <div class="support-actions">
+        <a class="support-btn support-email" href="mailto:Vipoonyam@Gmail.Com">Email: Vipoonyam@Gmail.Com</a>
+        <a class="support-btn support-wa" href="https://api.whatsapp.com/send?phone=919999125294&text=Hello%20Vipoonyam" target="_blank" rel="noopener">WhatsApp Support</a>
+        <a class="support-btn support-phone" href="tel:+919999125294">+91 9999125294</a>
+      </div>
+    </div>
+  </footer>
 
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
     <div class="modal-card">
@@ -422,22 +330,10 @@
       <div class="order-summary" id="orderSummaryText"></div>
       <div class="order-success" id="orderSuccessMsg">Submitted successfully! We will contact you soon.</div>
       <form id="orderForm" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="field">
-          <label for="custName">Customer Name</label>
-          <input id="custName" type="text" required placeholder="e.g. Vipin Yadav" />
-        </div>
-        <div class="field">
-          <label for="custPhone">Phone Number</label>
-          <input id="custPhone" type="tel" required placeholder="e.g. 9999125294" />
-        </div>
-        <div class="field" id="addressField">
-          <label for="custAddress">Delivery Address</label>
-          <input id="custAddress" type="text" required placeholder="House/Street, Area, City, Pincode" />
-        </div>
-        <div class="field" id="apptDateField" style="display:none;">
-          <label for="apptDate">Preferred Date</label>
-          <input id="apptDate" type="date" />
-        </div>
+        <div class="field"><label for="custName">Customer Name</label><input id="custName" type="text" required placeholder="e.g. Vipin Yadav" /></div>
+        <div class="field"><label for="custPhone">Phone Number</label><input id="custPhone" type="tel" required placeholder="e.g. 9999125294" /></div>
+        <div class="field" id="addressField"><label for="custAddress">Delivery Address</label><input id="custAddress" type="text" required placeholder="House/Street, Area, City, Pincode" /></div>
+        <div class="field" id="apptDateField" style="display:none;"><label for="apptDate">Preferred Date</label><input id="apptDate" type="date" /></div>
         <div class="field" id="apptTimeField" style="display:none;">
           <label for="apptTime">Preferred Time Slot</label>
           <select id="apptTime">
@@ -446,540 +342,17 @@
             <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
           </select>
         </div>
-        <div class="field" id="inquiryField" style="display:none;">
-          <label for="inquiryNote">Your Inquiry / Requirements</label>
-          <textarea id="inquiryNote" rows="3" placeholder="Model, range, city, or any question..."></textarea>
-        </div>
-        <div class="field">
-          <label for="custEmail">Email Id (Optional)</label>
-          <input id="custEmail" type="email" placeholder="name@example.com" />
-        </div>
+        <div class="field" id="inquiryField" style="display:none;"><label for="inquiryNote">Your Inquiry / Requirements</label><textarea id="inquiryNote" rows="3" placeholder="Model, range, city, or any question..."></textarea></div>
+        <div class="field"><label for="custEmail">Email Id (Optional)</label><input id="custEmail" type="email" placeholder="name@example.com" /></div>
         <button class="btn-primary" type="submit" id="modalSubmitBtn">Confirm Order</button>
       </form>
     </div>
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = "";
-    const SUPPORT_PHONE = "9999125294";
+    (() => {
+      "use strict";
+      document.addEventListener("contextmenu", (e) => { if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") e.preventDefault(); });
 
-    // ======= DEFAULT CATEGORIES (PERSISTED IN LOCALSTORAGE) =======
-    const DEFAULT_CATEGORIES = [
-      "E-Commerce",
-      "Astrology",
-      "Fruit & Vegetable",
-      "EV Scooty",
-      "Food Order",
-      "Fire Equipment"
-    ];
-
-    let categories = (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem("vipoonyam_categories"));
-        return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_CATEGORIES];
-      } catch {
-        return [...DEFAULT_CATEGORIES];
-      }
-    })();
-
-    let selectedCategory = "All";
-
-    function getCategoryAction(categoryName) {
-      const cat = (categoryName || "").trim().toLowerCase();
-      if (cat === "e-commerce" || cat === "ecommerce") {
-        return { label: "Order", mode: "order" };
-      }
-      if (cat.includes("astrology")) {
-        return { label: "Book Appointment", mode: "appointment" };
-      }
-      if (cat.includes("ev")) {
-        return { label: "Inquiry", mode: "inquiry" };
-      }
-      return { label: "Order Now", mode: "order" };
-    }
-
-    function saveCategories() {
-      try { localStorage.setItem("vipoonyam_categories", JSON.stringify(categories)); } catch {}
-    }
-
-    function renderCategories() {
-      const wrap = document.getElementById("categoryPills");
-      wrap.innerHTML = "";
-
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = "cat-pill" + (selectedCategory === "All" ? " active" : "");
-      allBtn.textContent = "All Categories";
-      allBtn.onclick = () => {
-        selectedCategory = "All";
-        renderCategories();
-        renderProducts();
-      };
-      wrap.appendChild(allBtn);
-
-      categories.forEach((cat, idx) => {
-        const pill = document.createElement("div");
-        pill.className = "cat-pill" + (selectedCategory === cat ? " active" : "");
-        pill.onclick = () => {
-          selectedCategory = cat;
-          renderCategories();
-          renderProducts();
-        };
-
-        const label = document.createElement("span");
-        label.textContent = cat;
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "cat-del";
-        delBtn.title = `Remove ${cat}`;
-        delBtn.textContent = "×";
-        delBtn.onclick = (e) => {
-          e.stopPropagation();
-          categories.splice(idx, 1);
-          if (selectedCategory === cat) selectedCategory = "All";
-          saveCategories();
-          renderCategories();
-          renderProducts();
-        };
-
-        pill.appendChild(label);
-        pill.appendChild(delBtn);
-        wrap.appendChild(pill);
-      });
-    }
-
-    document.getElementById("addCatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("newCatInput");
-      const name = input.value.trim();
-      if (!name) return;
-      if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
-        categories.push(name);
-        saveCategories();
-      }
-      selectedCategory = name;
-      input.value = "";
-      renderCategories();
-      renderProducts();
-    });
-
-    const FALLBACK_PRODUCTS = [
-      { name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm, Dual-Sided)", category: "E-Commerce", price: 199, mrp: 599, type: "combos", image: "https://lh3.googleusercontent.com/d/1JFBVFvqje2IXpbshVpjwfnBm9BsoRer-", description: "Dual-sided ultra-soft microfiber cleaning towels (Pack of 4, 40 x 40 cm). Lint-free, highly absorbent, reusable & durable." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Blue)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/11jU3h3PnlPj9MMUM01RNDKVQCL4JZRxH", description: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Blue). BPA-free body & stainless steel blades." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1lMsSLL_i98rJ8_HhkT2kSbinFjKj18kE", description: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Green). Secure side locking clips & anti-slip base." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Sea Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1xa1fn4kd4cSMIC-CBI1n_9jBvWPhLt7v", description: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Sea Green)." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Cream & Olive Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1pRQ_FVTNUD3yb1NK4VoTWYqskf4IKH8i", description: "Manual push-handle vegetable & fruit chopper (600 ml, Cream & Olive Green)." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Pink)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1FG5H2bRknABtAxOzzRUAvWCIjmQ-iWNo", description: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Pink)." },
-      { name: "Manual Push Vegetable Chopper (600 ml, Red)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/13iyWtSD_To0l0T8hHnV_csH41Oqj1u1r", description: "Manual push-handle vegetable & fruit chopper (600 ml large transparent bowl, Red)." },
-      { name: "Manual Hand-Pull Vegetable Chopper (Blue)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/14RhsOQ68QT1e0637aYh5nDKe-KtuHBn7", description: "Manual hand-pull string vegetable & fruit chopper (Blue). Sharp stainless steel blades & ergonomic pull cord." },
-      { name: "Manual Hand-Pull Vegetable Chopper (Red)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1tbqGm487HPj41ZFUMMmtVEL8oA0qoiFT", description: "Manual hand-pull string vegetable & fruit chopper (Red). Fast, effortless chopping." },
-      { name: "Manual Hand-Pull Vegetable Chopper (Compact, Blue)", category: "E-Commerce", price: 299, mrp: 899, type: "single", image: "https://lh3.googleusercontent.com/d/1CAZlIwHCVtRWMPUp3siKAuayOrkmCUd6", description: "Compact manual hand-pull string vegetable & fruit chopper (Blue)." },
-      { name: "Manual Hand-Pull Vegetable Chopper (Black)", category: "E-Commerce", price: 299, mrp: 899, type: "single", image: "https://lh3.googleusercontent.com/d/14GOfwDrAutWAD_y6Ky5W1fz1pmhvHuEJ", description: "Manual hand-pull string vegetable & fruit chopper (Black). Razor-sharp stainless steel blades." }
-    ].map(p => ({ ...p, discount: Math.round(((p.mrp - p.price) / p.mrp) * 100) }));
-
-    let allProducts = [], currentTab = "all", pageVisible = !document.hidden, solarRafId = 0, selectedProduct = null, currentActionMode = "order";
-
-    function computeShippingAndTotal(price) {
-      const ship = Number(price) >= 549 ? 0 : 49;
-      return { ship, total: Number(price) + ship };
-    }
-
-    function sendOrderToSheet(order) {
-      if (!APPS_SCRIPT_URL) return;
-      fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(order)
-      }).catch(() => {});
-    }
-
-    function configureModalForMode(action, titleText, summaryHtml) {
-      currentActionMode = action.mode;
-      const modalTitle = document.getElementById("modalTitle");
-      const submitBtn = document.getElementById("modalSubmitBtn");
-      const addressField = document.getElementById("addressField");
-      const custAddress = document.getElementById("custAddress");
-      const apptDateField = document.getElementById("apptDateField");
-      const apptDate = document.getElementById("apptDate");
-      const apptTimeField = document.getElementById("apptTimeField");
-      const inquiryField = document.getElementById("inquiryField");
-
-      if (action.mode === "appointment") {
-        modalTitle.textContent = "Book Appointment — Vipoonyam";
-        submitBtn.textContent = "Confirm Appointment";
-        addressField.style.display = "none";
-        custAddress.required = false;
-        apptDateField.style.display = "flex";
-        apptDate.required = true;
-        apptTimeField.style.display = "flex";
-        inquiryField.style.display = "none";
-      } else if (action.mode === "inquiry") {
-        modalTitle.textContent = "Product Inquiry — Vipoonyam";
-        submitBtn.textContent = "Submit Inquiry";
-        addressField.style.display = "none";
-        custAddress.required = false;
-        apptDateField.style.display = "none";
-        apptDate.required = false;
-        apptTimeField.style.display = "none";
-        inquiryField.style.display = "flex";
-      } else {
-        modalTitle.textContent = "Confirm Order — Vipoonyam";
-        submitBtn.textContent = "Confirm Order";
-        addressField.style.display = "flex";
-        custAddress.required = true;
-        apptDateField.style.display = "none";
-        apptDate.required = false;
-        apptTimeField.style.display = "none";
-        inquiryField.style.display = "none";
-      }
-
-      document.getElementById("orderSummaryText").innerHTML = summaryHtml;
-      document.getElementById("orderSuccessMsg").style.display = "none";
-      document.getElementById("orderForm").style.display = "flex";
-      document.getElementById("orderModal").classList.add("open");
-      document.getElementById("orderModal").setAttribute("aria-hidden", "false");
-    }
-
-    function openOrderModal(index) {
-      const p = allProducts[index];
-      if (!p) return;
-      selectedProduct = p;
-      const action = getCategoryAction(p.category);
-      let summaryHtml = `<strong>${p.name}</strong><br/>Category: ${p.category}`;
-      if (action.mode === "order") {
-        const { ship, total } = computeShippingAndTotal(p.price);
-        summaryHtml += `<br/>Price: ₹${p.price} • Shipping: ₹${ship} • <strong>Total: ₹${total}</strong>`;
-      }
-      configureModalForMode(action, p.name, summaryHtml);
-    }
-
-    function openCategoryActionModal(categoryName) {
-      const action = getCategoryAction(categoryName);
-      selectedProduct = { name: `${categoryName} Request`, category: categoryName, price: 0 };
-      const summaryHtml = `<strong>${categoryName}</strong><br/>Action: ${action.label}`;
-      configureModalForMode(action, categoryName, summaryHtml);
-    }
-
-    function closeOrderModal() {
-      document.getElementById("orderModal").classList.remove("open");
-      document.getElementById("orderModal").setAttribute("aria-hidden", "true");
-    }
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeOrderModal);
-    document.getElementById("orderModal").addEventListener("click", (e) => {
-      if (e.target.id === "orderModal") closeOrderModal();
-    });
-
-    document.getElementById("orderForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!selectedProduct) return;
-      const customerName = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const email = document.getElementById("custEmail").value.trim();
-      const apptDate = document.getElementById("apptDate").value;
-      const apptTime = document.getElementById("apptTime").value;
-      const inquiryNote = document.getElementById("inquiryNote").value.trim();
-
-      let itemsText = "";
-      let total = 0;
-      let successMsg = "Order submitted successfully! We will contact you soon.";
-
-      if (currentActionMode === "appointment") {
-        itemsText = `Appointment: ${selectedProduct.name} (${selectedProduct.category}, Date: ${apptDate}, Time: ${apptTime})`;
-        successMsg = "Appointment booked successfully! We will contact you soon.";
-      } else if (currentActionMode === "inquiry") {
-        itemsText = `Inquiry: ${selectedProduct.name} (${selectedProduct.category}, Note: ${inquiryNote || "N/A"})`;
-        successMsg = "Inquiry submitted successfully! Our team will contact you soon.";
-      } else {
-        const calc = computeShippingAndTotal(selectedProduct.price);
-        total = calc.total;
-        itemsText = `1x ${selectedProduct.name} (₹${selectedProduct.price} each, Ship: ₹${calc.ship}, Direct)`;
-      }
-
-      sendOrderToSheet({ customerName, phone, address, email, items: itemsText, total, actionType: currentActionMode, supportPhone: SUPPORT_PHONE });
-
-      const msgEl = document.getElementById("orderSuccessMsg");
-      msgEl.textContent = successMsg;
-      msgEl.style.display = "block";
-      document.getElementById("orderForm").style.display = "none";
-      document.getElementById("orderForm").reset();
-      setTimeout(closeOrderModal, 2200);
-    });
-
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const heading = document.getElementById("sectionHeading");
-      heading.textContent = selectedCategory === "All" ? "All Products" : selectedCategory;
-
-      const filtered = allProducts
-        .map((p, idx) => ({ p, idx }))
-        .filter(({ p }) => {
-          const matchTab = currentTab === "all" || p.type === currentTab;
-          const matchCat = selectedCategory === "All" || (p.category || "").toLowerCase() === selectedCategory.toLowerCase();
-          const matchQ = !q || p.name.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q);
-          return matchTab && matchCat && matchQ;
-        });
-
-      if (!filtered.length) {
-        if (selectedCategory !== "All") {
-          const action = getCategoryAction(selectedCategory);
-          grid.innerHTML = `
-            <div class="empty-cat-card">
-              <p class="meta-muted">No products listed in <strong>${selectedCategory}</strong> yet.</p>
-              <button class="btn-order" type="button" onclick="openCategoryActionModal('${selectedCategory.replace(/'/g, "\\'")}')">${action.label}</button>
-            </div>`;
-        } else {
-          grid.innerHTML = `<p class="meta-muted">No products found.</p>`;
-        }
-        return;
-      }
-
-      grid.innerHTML = filtered.map(({ p, idx }) => {
-        const action = getCategoryAction(p.category);
-        return `
-        <div class="product-card">
-          <div class="img-wrap">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/0f1720/6ee7b7?text=Vipoonyam';" />
-            ${p.discount > 0 ? `<span class="badge-off">${p.discount}% OFF</span>` : ""}
-            <span class="badge-cat">${p.category}</span>
-          </div>
-          <div class="card-body">
-            <div class="prod-title">${p.name}</div>
-            <div class="prod-desc">${p.description}</div>
-            <div class="price-row">
-              <span class="price-now">₹${p.price}</span>
-              ${p.mrp > p.price ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}
-            </div>
-            <button class="btn-order" type="button" onclick="openOrderModal(${idx})">${action.label}</button>
-          </div>
-        </div>`;
-      }).join("");
-    }
-
-    async function loadCatalog() {
-      const status = document.getElementById("catalogStatus");
-      if (!APPS_SCRIPT_URL) {
-        allProducts = FALLBACK_PRODUCTS;
-        status.textContent = `Showing ${allProducts.length} products • ${categories.length} Categories Active`;
-        renderProducts();
-        return;
-      }
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP");
-        const data = await res.json();
-        if (data.ok && Array.isArray(data.products) && data.products.length) {
-          allProducts = data.products;
-          status.textContent = `● Live Synced: ${allProducts.length} Products`;
-        } else throw new Error("Empty");
-      } catch {
-        allProducts = FALLBACK_PRODUCTS;
-        status.textContent = `Showing ${allProducts.length} products (Offline backup)`;
-      }
-      renderProducts();
-    }
-
-    document.querySelectorAll("#catalogTabs .nav-btn").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("#catalogTabs .nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTab = btn.dataset.tab;
-        renderProducts();
-      };
-    });
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
-
-    renderCategories();
-    loadCatalog();
-
-    // ======= 5D SORMANDAL CANVAS (EMERALD AURORA) =======
-    const planets = [
-      { name: "Mercury", hi: "बुध", r: 58, size: 4, speed: 0.022, color: "#cbd5e1", angle: 0.5, phase: 0.0 },
-      { name: "Venus", hi: "शुक्र", r: 84, size: 6.5, speed: 0.016, color: "#a7f3d0", angle: 1.7, phase: 0.7 },
-      { name: "Earth", hi: "पृथ्वी", r: 114, size: 7, speed: 0.012, color: "#34d399", angle: 2.8, phase: 1.4 },
-      { name: "Mars", hi: "मंगल", r: 144, size: 5, speed: 0.0095, color: "#10b981", angle: 4.1, phase: 2.1 },
-      { name: "Jupiter", hi: "बृहस्पति", r: 188, size: 12, speed: 0.0055, color: "#e2e8f0", angle: 5.2, phase: 2.8 },
-      { name: "Saturn", hi: "शनि", r: 234, size: 10, speed: 0.004, color: "#6ee7b7", angle: 0.9, ring: true, phase: 3.5 },
-      { name: "Uranus", hi: "अरुण", r: 274, size: 7.5, speed: 0.0028, color: "#2dd4bf", angle: 2.2, phase: 4.2 },
-      { name: "Neptune", hi: "वरुण", r: 308, size: 7.2, speed: 0.002, color: "#059669", angle: 3.6, phase: 4.9 },
-      { name: "Pluto", hi: "प्लूटो", r: 338, size: 3.5, speed: 0.0014, color: "#94a3b8", angle: 4.9, phase: 5.6 }
-    ];
-    const canvas = document.getElementById("solarCanvas"), ctx = canvas.getContext("2d");
-    let tilt = 0.58, yaw = 0, speedMult = 1, flarePulse = 0, isDragging = false, tick = 0, lastSparkleMs = 0;
-    let dragStart = { x: 0, y: 0, moved: false }, trails = [], sparkles = [], lastClickPt = null, stars = [];
-
-    function resizeSolar() {
-      const w = canvas.clientWidth || 700, h = canvas.clientHeight || 350;
-      canvas.width = w; canvas.height = h;
-      stars = Array.from({ length: 150 }, () => ({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 1.4 + 0.4, a: Math.random() * 0.75 + 0.25 }));
-    }
-    resizeSolar(); window.addEventListener("resize", resizeSolar);
-
-    function project5D(radius, angle, phase = 0) {
-      const wAxis = tick * 0.008 + phase, vAxis = Math.sin(tick * 0.014 + phase) * 0.08;
-      const r5 = radius * (1 + Math.cos(wAxis) * 0.035), a = angle + yaw + Math.sin(wAxis) * 0.04;
-      const tilt5 = Math.max(0.18, Math.min(1.0, tilt + vAxis));
-      return { x: canvas.width / 2 + Math.cos(a) * r5, y: canvas.height / 2 + Math.sin(a) * r5 * tilt5, r5, tilt5 };
-    }
-    function pushSparkle(x, y, vx, vy, r, color) {
-      if (sparkles.length >= 90) sparkles.shift();
-      sparkles.push({ x, y, vx, vy, r, life: 0.85, color });
-    }
-
-    canvas.addEventListener("mousedown", (e) => { isDragging = true; dragStart = { x: e.clientX, y: e.clientY, moved: false }; });
-    canvas.addEventListener("mousemove", (e) => {
-      const now = performance.now(), rect = canvas.getBoundingClientRect();
-      const sx = ((e.clientX - rect.left) / rect.width) * canvas.width, sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      if (now - lastSparkleMs > 40) {
-        const ang = Math.random() * Math.PI * 2, spd = Math.random() * 1.2 + 0.3;
-        pushSparkle(sx, sy, Math.cos(ang) * spd, Math.sin(ang) * spd, Math.random() * 2 + 1, Math.random() > 0.5 ? "#34d399" : "#f1f5f9");
-        lastSparkleMs = now;
-      }
-      if (!isDragging) return;
-      const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
-      if (Math.hypot(dx, dy) > 4) dragStart.moved = true;
-      yaw += dx * 0.007; tilt = Math.max(0.18, Math.min(1.0, tilt + dy * 0.003));
-      dragStart.x = e.clientX; dragStart.y = e.clientY;
-    });
-    window.addEventListener("mouseup", (e) => {
-      if (isDragging && !dragStart.moved) {
-        const rect = canvas.getBoundingClientRect();
-        const pt = { x: ((e.clientX - rect.left) / rect.width) * canvas.width, y: ((e.clientY - rect.top) / rect.height) * canvas.height };
-        const from = lastClickPt || { x: canvas.width / 2, y: canvas.height / 2 };
-        if (trails.length >= 10) trails.shift();
-        trails.push({ from, to: pt, life: 1.0, pulse: 0 });
-        lastClickPt = pt;
-      }
-      isDragging = false;
-    });
-
-    document.getElementById("btnLiveOrbit").onclick = () => { tilt = 0.58; speedMult = 1; };
-    document.getElementById("btnReal1x").onclick = () => { speedMult = 0.25; };
-    document.getElementById("btnGalaxyTop").onclick = () => { tilt = 0.96; };
-    document.getElementById("btnFlare").onclick = () => { flarePulse = 1.0; };
-
-    function drawSolar() {
-      if (!pageVisible) return;
-      tick++;
-      const bg = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 10, canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.65);
-      bg.addColorStop(0, "#10322b");
-      bg.addColorStop(0.6, "#061414");
-      bg.addColorStop(1, "#030709");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      for (const st of stars) { ctx.fillStyle = `rgba(226,232,240,${st.a * 0.85})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
-      const cx = canvas.width / 2, cy = canvas.height / 2;
-      const scale = Math.min(canvas.width / 740, canvas.height / 420, 0.95);
-
-      for (const p of planets) {
-        const ref = project5D(p.r * scale, 0, p.phase);
-        ctx.beginPath(); ctx.ellipse(cx, cy, ref.r5, ref.r5 * ref.tilt5, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(52,211,153,0.28)"; ctx.lineWidth = 1.1; ctx.stroke();
-      }
-      const sunRadius = (24 + flarePulse * 14) * scale;
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunRadius * 2.7);
-      glow.addColorStop(0, "#ffffff"); glow.addColorStop(0.32, "#34d399"); glow.addColorStop(0.65, "rgba(16,185,129,0.26)"); glow.addColorStop(1, "rgba(5,150,105,0)");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 2.7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#a7f3d0"; ctx.beginPath(); ctx.arc(cx, cy, sunRadius * 0.72, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#031510"; ctx.font = "800 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
-
-      for (const p of planets) {
-        p.angle += p.speed * speedMult;
-        const pos = project5D(p.r * scale, p.angle, p.phase);
-        if (p.ring) {
-          ctx.beginPath(); ctx.ellipse(pos.x, pos.y, p.size * 2, p.size * 0.6, -0.25, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(167,243,208,0.85)"; ctx.lineWidth = 2; ctx.stroke();
-        }
-        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#e2e8f0"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, pos.x, pos.y - p.size - 4);
-      }
-
-      sparkles = sparkles.filter((s) => s.life > 0.02);
-      for (const s of sparkles) {
-        ctx.globalAlpha = s.life; ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        s.x += s.vx; s.y += s.vy; s.life -= 0.032;
-      }
-      ctx.globalAlpha = 1;
-
-      trails = trails.filter((t) => t.life > 0.01);
-      for (const t of trails) {
-        t.pulse = (t.pulse + 0.05) % 1;
-        ctx.globalAlpha = t.life; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.moveTo(t.from.x, t.from.y); ctx.lineTo(t.to.x, t.to.y); ctx.stroke();
-        ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(t.from.x + (t.to.x - t.from.x) * t.pulse, t.from.y + (t.to.y - t.from.y) * t.pulse, 3, 0, Math.PI * 2); ctx.fill();
-        t.life -= 0.006;
-      }
-      ctx.globalAlpha = 1;
-
-      flarePulse = Math.max(0, flarePulse - 0.015);
-      document.getElementById("orbitStatus").textContent = `5D SORMANDAL: ${speedMult.toFixed(1)}X • 29.78 KM/S`;
-      solarRafId = requestAnimationFrame(drawSolar);
-    }
-    solarRafId = requestAnimationFrame(drawSolar);
-
-    // ======= CLOCK & EARTH GLOBE =======
-    const cities = [
-      { name: "New Delhi, India", offset: 5.5, lat: 0.35 },
-      { name: "Dubai, UAE", offset: 4, lat: 0.25 },
-      { name: "London, UK", offset: 0, lat: 0.7 },
-      { name: "New York, USA", offset: -5, lat: 0.55 },
-      { name: "Tokyo, Japan", offset: 9, lat: 0.5 },
-      { name: "Sydney, Australia", offset: 10, lat: -0.55 }
-    ];
-    let selectedCity = cities[0], earthSpin = 0, earthTimer = 0;
-    const pillsWrap = document.getElementById("cityPills");
-    cities.forEach((c, i) => {
-      const btn = document.createElement("button");
-      btn.className = "city-pill" + (i === 0 ? " active" : "");
-      btn.textContent = c.name.split(",")[0];
-      btn.onclick = () => {
-        selectedCity = c;
-        document.querySelectorAll(".city-pill").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        updateClocks();
-      };
-      pillsWrap.appendChild(btn);
-    });
-    function updateClocks() {
-      const now = new Date(), utcStr = now.toUTCString().replace("GMT", "UTC");
-      document.getElementById("topClock").textContent = `REAL UNIVERSE TIME: ${utcStr}`;
-      document.getElementById("tzStatus").textContent = `${utcStr} • IST`;
-      document.getElementById("activeCityLabel").textContent = selectedCity.name;
-      const localDate = new Date(now.getTime() + selectedCity.offset * 3600000);
-      document.getElementById("activeCityDate").textContent = localDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-      const sign = selectedCity.offset >= 0 ? "+" : "", hrs = String(Math.trunc(Math.abs(selectedCity.offset))).padStart(2, "0"), mins = String(Math.round((Math.abs(selectedCity.offset) % 1) * 60)).padStart(2, "0");
-      document.getElementById("activeCityZone").textContent = `RealUniverse Time Zone UTC${sign}${hrs}:${mins} • Earth Orbit: 29.78 km/s`;
-    }
-    updateClocks(); setInterval(() => { if (pageVisible) updateClocks(); }, 1000);
-
-    const eCanvas = document.getElementById("earthCanvas"), eCtx = eCanvas.getContext("2d");
-    function drawEarth() {
-      if (!pageVisible) return;
-      eCtx.clearRect(0, 0, 200, 200);
-      const g = eCtx.createRadialGradient(78, 70, 12, 100, 100, 86);
-      g.addColorStop(0, "#a7f3d0"); g.addColorStop(0.55, "#059669"); g.addColorStop(1, "#061816");
-      eCtx.fillStyle = g; eCtx.beginPath(); eCtx.arc(100, 100, 82, 0, Math.PI * 2); eCtx.fill();
-      eCtx.strokeStyle = "rgba(167,243,208,0.34)";
-      for (let i = -2; i <= 2; i++) { eCtx.beginPath(); eCtx.ellipse(100, 100, 82, Math.abs(i) * 16 + 6, 0, 0, Math.PI * 2); eCtx.stroke(); }
-      earthSpin += 0.016;
-      eCtx.fillStyle = "#f0fdf4"; eCtx.beginPath(); eCtx.arc(100 + Math.cos(earthSpin) * 44, 100 - selectedCity.lat * 40, 5, 0, Math.PI * 2); eCtx.fill();
-      earthTimer = window.setTimeout(() => requestAnimationFrame(drawEarth), 33);
-    }
-    drawEarth();
-
-    document.addEventListener("visibilitychange", () => {
-      pageVisible = !document.hidden;
-      cancelAnimationFrame(solarRafId); clearTimeout(earthTimer);
-      if (pageVisible) { updateClocks(); solarRafId = requestAnimationFrame(drawSolar); drawEarth(); }
-    });
-  </script>
-</body>
-</html>
+      const APPS_SCRIPT_URL = "";
+      const SU
