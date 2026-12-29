@@ -258,7 +258,7 @@
       </div>
       <h1 class="hero-title">Welcome to Vipoonyam Universe</h1>
       <p class="hero-desc">
-        Supersonic cosmic marketplace with exact single-product photos, E-Commerce, Astrology, Fruit &amp; Vegetable, EV Scooty, Food Order, Fire Equipment, and Registered New Business.
+        Supersonic cosmic marketplace with exact single-product photos, smooth hover zoom, E-Commerce, Astrology, Fruit &amp; Vegetable, EV Scooty, Food Order, Fire Equipment, and Registered New Business.
       </p>
       <div class="hero-actions">
         <button class="btn-primary" id="btnStoreScroll">Shop Now &amp; Categories</button>
@@ -355,4 +355,364 @@
       document.addEventListener("contextmenu", (e) => { if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") e.preventDefault(); });
 
       const APPS_SCRIPT_URL = "";
-      const SU
+      const SUPPORT_PHONE = "9999125294";
+      const CATEGORIES = Object.freeze([
+        "E-Commerce", "Astrology", "Fruit & Vegetable", "EV Scooty", "Food Order", "Fire Equipment", "Registered New Business"
+      ]);
+      let selectedCategory = "All";
+
+      function getCategoryAction(categoryName) {
+        const cat = (categoryName || "").trim().toLowerCase();
+        if (cat === "e-commerce" || cat === "ecommerce") return { label: "Order", mode: "order" };
+        if (cat.includes("astrology")) return { label: "Book Appointment", mode: "appointment" };
+        if (cat.includes("ev")) return { label: "Inquiry", mode: "inquiry" };
+        return { label: "Order Now", mode: "order" };
+      }
+
+      function renderCategories() {
+        const wrap = document.getElementById("categoryPills");
+        wrap.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "cat-pill" + (selectedCategory === "All" ? " active" : "");
+        allBtn.textContent = "All Categories";
+        allBtn.onclick = () => { selectedCategory = "All"; renderCategories(); renderProducts(); };
+        wrap.appendChild(allBtn);
+
+        CATEGORIES.forEach((cat) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "cat-pill" + (selectedCategory === cat ? " active" : "");
+          pill.textContent = cat;
+          pill.onclick = () => { selectedCategory = cat; renderCategories(); renderProducts(); };
+          wrap.appendChild(pill);
+        });
+      }
+
+      // Strictly 1 product = 1 exact photo (no mixing)
+      const FALLBACK_PRODUCTS = [
+        { name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm, Dual-Sided)", category: "E-Commerce", price: 199, mrp: 599, type: "combos", image: "https://lh3.googleusercontent.com/d/1JFBVFvqje2IXpbshVpjwfnBm9BsoRer-", description: "Dual-sided ultra-soft microfiber cleaning towels (Pack of 4, 40 x 40 cm)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Blue)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/11jU3h3PnlPj9MMUM01RNDKVQCL4JZRxH", description: "Manual push-handle vegetable & fruit chopper (600 ml, Blue)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1lMsSLL_i98rJ8_HhkT2kSbinFjKj18kE", description: "Manual push-handle vegetable & fruit chopper (600 ml, Green)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Sea Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1xa1fn4kd4cSMIC-CBI1n_9jBvWPhLt7v", description: "Manual push-handle vegetable & fruit chopper (600 ml, Sea Green)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Cream & Olive Green)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1pRQ_FVTNUD3yb1NK4VoTWYqskf4IKH8i", description: "Manual push-handle vegetable & fruit chopper (600 ml, Cream & Olive Green)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Pink)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1FG5H2bRknABtAxOzzRUAvWCIjmQ-iWNo", description: "Manual push-handle vegetable & fruit chopper (600 ml, Pink)." },
+        { name: "Manual Push Vegetable Chopper (600 ml, Red)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/13iyWtSD_To0l0T8hHnV_csH41Oqj1u1r", description: "Manual push-handle vegetable & fruit chopper (600 ml, Red)." },
+        { name: "Manual Hand-Pull Vegetable Chopper (Blue)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/14RhsOQ68QT1e0637aYh5nDKe-KtuHBn7", description: "Manual hand-pull string vegetable & fruit chopper (Blue)." },
+        { name: "Manual Hand-Pull Vegetable Chopper (Red)", category: "E-Commerce", price: 199, mrp: 499, type: "single", image: "https://lh3.googleusercontent.com/d/1tbqGm487HPj41ZFUMMmtVEL8oA0qoiFT", description: "Manual hand-pull string vegetable & fruit chopper (Red)." },
+        { name: "Manual Hand-Pull Vegetable Chopper (Compact, Blue)", category: "E-Commerce", price: 299, mrp: 899, type: "single", image: "https://lh3.googleusercontent.com/d/1CAZlIwHCVtRWMPUp3siKAuayOrkmCUd6", description: "Compact manual hand-pull string vegetable & fruit chopper (Blue)." },
+        { name: "Manual Hand-Pull Vegetable Chopper (Black)", category: "E-Commerce", price: 299, mrp: 899, type: "single", image: "https://lh3.googleusercontent.com/d/14GOfwDrAutWAD_y6Ky5W1fz1pmhvHuEJ", description: "Manual hand-pull string vegetable & fruit chopper (Black)." }
+      ].map(p => ({ ...p, discount: Math.round(((p.mrp - p.price) / p.mrp) * 100) }));
+
+      let allProducts = FALLBACK_PRODUCTS, pageVisible = !document.hidden, solarRafId = 0, selectedProduct = null, currentActionMode = "order";
+
+      function computeShippingAndTotal(price) { const ship = Number(price) >= 549 ? 0 : 49; return { ship, total: Number(price) + ship }; }
+      function sendOrderToSheet(order) {
+        if (!APPS_SCRIPT_URL) return;
+        fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) }).catch(() => {});
+      }
+
+      function configureModalForMode(action, summaryHtml) {
+        currentActionMode = action.mode;
+        const modalTitle = document.getElementById("modalTitle"), submitBtn = document.getElementById("modalSubmitBtn");
+        const addressField = document.getElementById("addressField"), custAddress = document.getElementById("custAddress");
+        const apptDateField = document.getElementById("apptDateField"), apptDate = document.getElementById("apptDate");
+        const apptTimeField = document.getElementById("apptTimeField"), inquiryField = document.getElementById("inquiryField");
+
+        if (action.mode === "appointment") {
+          modalTitle.textContent = "Book Appointment — Vipoonyam"; submitBtn.textContent = "Confirm Appointment";
+          addressField.style.display = "none"; custAddress.required = false;
+          apptDateField.style.display = "flex"; apptDate.required = true;
+          apptTimeField.style.display = "flex"; inquiryField.style.display = "none";
+        } else if (action.mode === "inquiry") {
+          modalTitle.textContent = "Product Inquiry — Vipoonyam"; submitBtn.textContent = "Submit Inquiry";
+          addressField.style.display = "none"; custAddress.required = false;
+          apptDateField.style.display = "none"; apptDate.required = false;
+          apptTimeField.style.display = "none"; inquiryField.style.display = "flex";
+        } else {
+          modalTitle.textContent = "Confirm Order — Vipoonyam"; submitBtn.textContent = "Confirm Order";
+          addressField.style.display = "flex"; custAddress.required = true;
+          apptDateField.style.display = "none"; apptDate.required = false;
+          apptTimeField.style.display = "none"; inquiryField.style.display = "none";
+        }
+        document.getElementById("orderSummaryText").innerHTML = summaryHtml;
+        document.getElementById("orderSuccessMsg").style.display = "none";
+        document.getElementById("orderForm").style.display = "flex";
+        document.getElementById("orderModal").classList.add("open");
+      }
+
+      window.openOrderModal = function(index) {
+        const p = allProducts[index]; if (!p) return;
+        selectedProduct = p; const action = getCategoryAction(p.category);
+        let summaryHtml = `<strong>${p.name}</strong><br/>Category: ${p.category}`;
+        if (action.mode === "order") {
+          const { ship, total } = computeShippingAndTotal(p.price);
+          summaryHtml += `<br/>Price: ₹${p.price} • Shipping: ₹${ship} • <strong>Total: ₹${total}</strong>`;
+        }
+        configureModalForMode(action, summaryHtml);
+      };
+      window.openCategoryActionModal = function(categoryName) {
+        const action = getCategoryAction(categoryName);
+        selectedProduct = { name: `${categoryName} Request`, category: categoryName, price: 0 };
+        configureModalForMode(action, `<strong>${categoryName}</strong><br/>Action: ${action.label}`);
+      };
+      function closeOrderModal() { document.getElementById("orderModal").classList.remove("open"); }
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeOrderModal);
+      document.getElementById("orderModal").addEventListener("click", (e) => { if (e.target.id === "orderModal") closeOrderModal(); });
+      document.getElementById("orderForm").addEventListener("submit", (e) => {
+        e.preventDefault(); if (!selectedProduct) return;
+        const customerName = document.getElementById("custName").value.trim(), phone = document.getElementById("custPhone").value.trim();
+        const address = document.getElementById("custAddress").value.trim(), email = document.getElementById("custEmail").value.trim();
+        const apptDate = document.getElementById("apptDate").value, apptTime = document.getElementById("apptTime").value;
+        const inquiryNote = document.getElementById("inquiryNote").value.trim();
+        let itemsText = "", total = 0, successMsg = "Order submitted successfully! We will contact you soon.";
+        if (currentActionMode === "appointment") { itemsText = `Appointment: ${selectedProduct.name} (${apptDate}, ${apptTime})`; successMsg = "Appointment booked successfully!"; }
+        else if (currentActionMode === "inquiry") { itemsText = `Inquiry: ${selectedProduct.name} (${inquiryNote || "N/A"})`; successMsg = "Inquiry submitted successfully!"; }
+        else { const calc = computeShippingAndTotal(selectedProduct.price); total = calc.total; itemsText = `1x ${selectedProduct.name} (₹${selectedProduct.price}, Ship: ₹${calc.ship})`; }
+        sendOrderToSheet({ customerName, phone, address, email, items: itemsText, total, actionType: currentActionMode, supportPhone: SUPPORT_PHONE });
+        const msgEl = document.getElementById("orderSuccessMsg"); msgEl.textContent = successMsg; msgEl.style.display = "block";
+        document.getElementById("orderForm").style.display = "none"; document.getElementById("orderForm").reset();
+        setTimeout(closeOrderModal, 2200);
+      });
+
+      function renderProducts() {
+        const grid = document.getElementById("productGrid");
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        document.getElementById("sectionHeading").textContent = selectedCategory === "All" ? "All Products" : selectedCategory;
+        const filtered = allProducts.map((p, idx) => ({ p, idx })).filter(({ p }) =>
+          (selectedCategory === "All" || (p.category || "").toLowerCase() === selectedCategory.toLowerCase()) &&
+          (!q || p.name.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q))
+        );
+        if (!filtered.length) {
+          if (selectedCategory !== "All") {
+            const action = getCategoryAction(selectedCategory);
+            grid.innerHTML = `<div class="empty-cat-card"><p class="meta-muted">No products listed in <strong>${selectedCategory}</strong> yet.</p><button class="btn-order" type="button" onclick="openCategoryActionModal('${selectedCategory.replace(/'/g, "\\'")}')">${action.label}</button></div>`;
+          } else grid.innerHTML = `<p class="meta-muted">No products found.</p>`;
+          return;
+        }
+        grid.innerHTML = filtered.map(({ p, idx }) => {
+          const action = getCategoryAction(p.category);
+          return `
+          <div class="product-card">
+            <div class="img-wrap" id="zoomWrap-${idx}" onmousemove="handleProductZoom(event, ${idx})" onmouseleave="resetProductZoom(${idx})">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/0f1720/6ee7b7?text=Vipoonyam';" />
+              ${p.discount > 0 ? `<span class="badge-off">${p.discount}% OFF</span>` : ""}
+              <span class="badge-cat">${p.category}</span>
+              <span class="zoom-hint">Zoom</span>
+            </div>
+            <div class="card-body">
+              <div class="prod-title">${p.name}</div>
+              <div class="prod-desc">${p.description}</div>
+              <div class="price-row"><span class="price-now">₹${p.price}</span>${p.mrp > p.price ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}</div>
+              <button class="btn-order" type="button" onclick="openOrderModal(${idx})">${action.label}</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      window.handleProductZoom = (e, idx) => {
+        const wrap = document.getElementById(`zoomWrap-${idx}`); if (!wrap) return;
+        const r = wrap.getBoundingClientRect();
+        wrap.style.setProperty("--zx", `${Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100))}%`);
+        wrap.style.setProperty("--zy", `${Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100))}%`);
+      };
+      window.resetProductZoom = (idx) => {
+        const wrap = document.getElementById(`zoomWrap-${idx}`); if (!wrap) return;
+        wrap.style.setProperty("--zx", "50%"); wrap.style.setProperty("--zy", "50%");
+      };
+
+      renderCategories(); renderProducts();
+      document.getElementById("searchInput").addEventListener("input", renderProducts);
+      document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+
+      // ======= DENSE BLINKING COSMIC STARFIELD + SUPERSONIC STREAKS =======
+      const sfCanvas = document.getElementById("starfieldCanvas"), sfCtx = sfCanvas.getContext("2d");
+      let bgStars = [], streaks = [];
+      function resizeStarfield() {
+        sfCanvas.width = window.innerWidth; sfCanvas.height = window.innerHeight;
+        bgStars = Array.from({ length: 920 }, () => ({
+          x: Math.random() * sfCanvas.width, y: Math.random() * sfCanvas.height,
+          r: Math.random() * 1.8 + 0.3, tw: Math.random() * Math.PI * 2, sp: Math.random() * 0.06 + 0.02,
+          tint: Math.random() > 0.7 ? "110, 231, 183" : (Math.random() > 0.5 ? "240, 253, 250" : "186, 230, 253")
+        }));
+        streaks = Array.from({ length: 12 }, () => ({
+          x: Math.random() * sfCanvas.width, y: Math.random() * sfCanvas.height,
+          len: Math.random() * 120 + 50, spd: Math.random() * 7 + 4, a: Math.random() * 0.45 + 0.12
+        }));
+      }
+      resizeStarfield(); window.addEventListener("resize", resizeStarfield);
+      function drawStarfield() {
+        if (!pageVisible) return;
+        sfCtx.clearRect(0, 0, sfCanvas.width, sfCanvas.height);
+        for (const s of bgStars) {
+          s.tw += s.sp;
+          const blink = Math.pow(0.5 + 0.5 * Math.sin(s.tw), 1.6);
+          sfCtx.fillStyle = `rgba(${s.tint}, ${0.15 + 0.85 * blink})`;
+          sfCtx.beginPath(); sfCtx.arc(s.x, s.y, s.r * (0.75 + 0.4 * blink), 0, Math.PI * 2); sfCtx.fill();
+        }
+        for (const st of streaks) {
+          st.x += st.spd; st.y += st.spd * 0.32;
+          if (st.x > sfCanvas.width + 140 || st.y > sfCanvas.height + 140) { st.x = -120; st.y = Math.random() * sfCanvas.height * 0.75; }
+          const grad = sfCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.32);
+          grad.addColorStop(0, `rgba(110, 231, 183, ${st.a})`); grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+          sfCtx.strokeStyle = grad; sfCtx.lineWidth = 1.6;
+          sfCtx.beginPath(); sfCtx.moveTo(st.x, st.y); sfCtx.lineTo(st.x - st.len, st.y - st.len * 0.32); sfCtx.stroke();
+        }
+        requestAnimationFrame(drawStarfield);
+      }
+      requestAnimationFrame(drawStarfield);
+
+      // ======= ALL 9 PLANETS WITH REAL-TIME ROTATION =======
+      const planets = [
+        { name: "Mercury", hi: "बुध", r: 54, size: 4.5, speed: 0.022, color: "#cbd5e1", angle: 0.5 },
+        { name: "Venus", hi: "शुक्र", r: 78, size: 6.5, speed: 0.016, color: "#fde68a", angle: 1.7 },
+        { name: "Earth", hi: "पृथ्वी", r: 106, size: 7.2, speed: 0.012, color: "#34d399", angle: 2.8, isEarth: true },
+        { name: "Mars", hi: "मंगल", r: 134, size: 5.5, speed: 0.0095, color: "#f97316", angle: 4.1 },
+        { name: "Jupiter", hi: "बृहस्पति", r: 174, size: 12, speed: 0.0055, color: "#e2e8f0", angle: 5.2 },
+        { name: "Saturn", hi: "शनि", r: 218, size: 10, speed: 0.004, color: "#6ee7b7", angle: 0.9, ring: true },
+        { name: "Uranus", hi: "अरुण", r: 256, size: 7.5, speed: 0.0028, color: "#2dd4bf", angle: 2.2 },
+        { name: "Neptune", hi: "वरुण", r: 290, size: 7.2, speed: 0.002, color: "#38bdf8", angle: 3.6 },
+        { name: "Pluto", hi: "प्लूटो", r: 322, size: 4, speed: 0.0014, color: "#94a3b8", angle: 4.9 }
+      ];
+      const canvas = document.getElementById("solarCanvas"), ctx = canvas.getContext("2d");
+      let tilt = 0.56, yaw = 0, speedMult = 1, isDragging = false, dragStart = { x: 0, y: 0 }, stars = [], spinTick = 0;
+      function resizeSolar() {
+        const w = canvas.clientWidth || 700, h = canvas.clientHeight || 365;
+        canvas.width = w; canvas.height = h;
+        stars = Array.from({ length: 340 }, () => ({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 1.6 + 0.35, tw: Math.random() * Math.PI * 2 }));
+      }
+      resizeSolar(); window.addEventListener("resize", resizeSolar);
+      canvas.addEventListener("mousedown", (e) => { isDragging = true; dragStart = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener("mousemove", (e) => { if (!isDragging) return; yaw += (e.clientX - dragStart.x) * 0.007; tilt = Math.max(0.22, Math.min(0.98, tilt + (e.clientY - dragStart.y) * 0.003)); dragStart = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener("mouseup", () => { isDragging = false; });
+      const setCtrlActive = (id) => { document.querySelectorAll(".ctrl-btn").forEach(b => b.classList.remove("active")); document.getElementById(id).classList.add("active"); };
+      document.getElementById("btnLiveOrbit").onclick = () => { tilt = 0.56; speedMult = 1; setCtrlActive("btnLiveOrbit"); };
+      document.getElementById("btnSlow").onclick = () => { speedMult = 0.5; setCtrlActive("btnSlow"); };
+      document.getElementById("btnGalaxyTop").onclick = () => { tilt = 0.96; setCtrlActive("btnGalaxyTop"); };
+
+      function drawSolar() {
+        if (!pageVisible) return;
+        spinTick += 0.06;
+        const bg = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 10, canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.65);
+        bg.addColorStop(0, "#123a32"); bg.addColorStop(0.6, "#061414"); bg.addColorStop(1, "#030709");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (const st of stars) {
+          st.tw += 0.07;
+          const a = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(st.tw));
+          ctx.fillStyle = `rgba(226,252,240,${a})`; ctx.fillRect(st.x, st.y, st.s, st.s);
+        }
+        const cx = canvas.width / 2, cy = canvas.height / 2, scale = Math.min(canvas.width / 710, canvas.height / 420, 0.96);
+        for (const p of planets) { ctx.beginPath(); ctx.ellipse(cx, cy, p.r * scale, p.r * scale * tilt, 0, 0, Math.PI * 2); ctx.strokeStyle = "rgba(52,211,153,0.34)"; ctx.lineWidth = 1.1; ctx.stroke(); }
+        const sunR = 23 * scale, glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunR * 3);
+        glow.addColorStop(0, "#ffffff"); glow.addColorStop(0.32, "#34d399"); glow.addColorStop(0.65, "rgba(16,185,129,0.3)"); glow.addColorStop(1, "rgba(5,150,105,0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, sunR * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#a7f3d0"; ctx.beginPath(); ctx.arc(cx, cy, sunR * 0.72, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#031510"; ctx.font = "800 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("SUN सूर्य", cx, cy + 3);
+        for (const p of planets) {
+          p.angle += p.speed * speedMult; const a = p.angle + yaw;
+          const x = cx + Math.cos(a) * p.r * scale, y = cy + Math.sin(a) * p.r * scale * tilt;
+          if (p.ring) { ctx.beginPath(); ctx.ellipse(x, y, p.size * 2, p.size * 0.6, -0.25, 0, Math.PI * 2); ctx.strokeStyle = "rgba(167,243,208,0.85)"; ctx.lineWidth = 2; ctx.stroke(); }
+          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+          if (p.isEarth) { const mx = x + Math.cos(spinTick * 1.8) * (p.size + 6), my = y + Math.sin(spinTick * 1.8) * (p.size + 4) * tilt; ctx.fillStyle = "#f1f5f9"; ctx.beginPath(); ctx.arc(mx, my, 2, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "600 10px system-ui"; ctx.fillText(`${p.name} ${p.hi}`, x, y - p.size - 5);
+        }
+        solarRafId = requestAnimationFrame(drawSolar);
+      }
+      solarRafId = requestAnimationFrame(drawSolar);
+
+      // ======= ROTATING 3D WORLD GLOBE WITH CONTINENTS & COUNTRY NAMES =======
+      const eCanvas = document.getElementById("earthCanvas"), eCtx = eCanvas.getContext("2d");
+      const GLOBE_R = 114, CX = 135, CY = 135;
+      let globeLon = -77 * (Math.PI / 180), globeDragging = false, globeLastX = 0, earthTimer = 0;
+      const continents = [
+        [[70,-165],[70,-100],[60,-65],[45,-65],[30,-80],[25,-98],[15,-85],[20,-105],[35,-120],[55,-135],[62,-160]],
+        [[10,-78],[10,-52],[-5,-35],[-25,-42],[-54,-68],[-40,-73],[-15,-78],[0,-80]],
+        [[36,-9],[43,-9],[48,-4],[55,8],[62,5],[70,28],[60,32],[50,30],[42,20],[38,14],[40,0]],
+        [[35,-6],[37,10],[32,32],[12,44],[0,42],[-18,35],[-34,20],[-18,12],[5,2],[14,-17],[28,-13]],
+        [[42,28],[55,35],[70,60],[72,140],[62,160],[50,140],[35,138],[22,114],[10,104],[18,95],[8,77],[22,68],[25,55],[30,36],[40,32]],
+        [[-12,130],[-14,142],[-26,153],[-38,145],[-34,116],[-20,118]]
+      ];
+      const countries = [
+        { name: "India", lat: 21, lon: 79 }, { name: "China", lat: 35, lon: 104 }, { name: "Russia", lat: 60, lon: 95 },
+        { name: "Japan", lat: 36, lon: 138 }, { name: "UAE", lat: 24, lon: 54 }, { name: "UK", lat: 54, lon: -2 },
+        { name: "Germany", lat: 51, lon: 10 }, { name: "France", lat: 46, lon: 2 }, { name: "Egypt", lat: 27, lon: 30 },
+        { name: "South Africa", lat: -29, lon: 24 }, { name: "Nigeria", lat: 9, lon: 8 }, { name: "Australia", lat: -25, lon: 134 },
+        { name: "USA", lat: 39, lon: -98 }, { name: "Canada", lat: 56, lon: -106 }, { name: "Brazil", lat: -14, lon: -52 }, { name: "Argentina", lat: -35, lon: -65 }
+      ];
+      function projectGeo(latDeg, lonDeg) {
+        const lat = latDeg * Math.PI / 180, lon = lonDeg * Math.PI / 180 + globeLon;
+        return { x: CX + Math.cos(lat) * Math.sin(lon) * GLOBE_R, y: CY - Math.sin(lat) * GLOBE_R, z: Math.cos(lat) * Math.cos(lon) };
+      }
+      eCanvas.addEventListener("mousedown", (e) => { globeDragging = true; globeLastX = e.clientX; });
+      window.addEventListener("mousemove", (e) => { if (!globeDragging) return; globeLon += (e.clientX - globeLastX) * 0.01; globeLastX = e.clientX; });
+      window.addEventListener("mouseup", () => { globeDragging = false; });
+
+      function drawEarth() {
+        if (!pageVisible) return;
+        if (!globeDragging) globeLon -= 0.008;
+        eCtx.clearRect(0, 0, 270, 270);
+        eCtx.save(); eCtx.beginPath(); eCtx.arc(CX, CY, GLOBE_R, 0, Math.PI * 2); eCtx.clip();
+        const g = eCtx.createRadialGradient(CX - 34, CY - 38, 12, CX, CY, GLOBE_R + 10);
+        g.addColorStop(0, "#0ea5e9"); g.addColorStop(0.55, "#0369a1"); g.addColorStop(1, "#041628");
+        eCtx.fillStyle = g; eCtx.fillRect(0, 0, 270, 270);
+        eCtx.strokeStyle = "rgba(186,230,253,0.18)"; eCtx.lineWidth = 0.8;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          eCtx.beginPath(); let first = true;
+          for (let lon = -180; lon <= 180; lon += 10) {
+            const p = projectGeo(lat, lon);
+            if (p.z > 0) { first ? eCtx.moveTo(p.x, p.y) : eCtx.lineTo(p.x, p.y); first = false; } else first = true;
+          }
+          eCtx.stroke();
+        }
+        eCtx.fillStyle = "rgba(16, 185, 129, 0.78)"; eCtx.strokeStyle = "rgba(167, 243, 208, 0.65)"; eCtx.lineWidth = 0.9;
+        for (const poly of continents) {
+          eCtx.beginPath(); let anyVisible = false;
+          poly.forEach(([lat, lon], idx) => { const p = projectGeo(lat, lon); if (p.z > -0.1) anyVisible = true; idx === 0 ? eCtx.moveTo(p.x, p.y) : eCtx.lineTo(p.x, p.y); });
+          eCtx.closePath(); if (anyVisible) { eCtx.fill(); eCtx.stroke(); }
+        }
+        eCtx.font = "700 9.5px system-ui"; eCtx.textAlign = "center";
+        for (const c of countries) {
+          const p = projectGeo(c.lat, c.lon);
+          if (p.z > 0.12) {
+            eCtx.fillStyle = c.name === "India" ? "#fde047" : "#ffffff";
+            eCtx.beginPath(); eCtx.arc(p.x, p.y, c.name === "India" ? 3 : 2, 0, Math.PI * 2); eCtx.fill();
+            eCtx.fillStyle = "rgba(2, 6, 14, 0.72)"; eCtx.fillText(c.name, p.x + 1, p.y - 5);
+            eCtx.fillStyle = c.name === "India" ? "#fde047" : "#f8fafc"; eCtx.fillText(c.name, p.x, p.y - 6);
+          }
+        }
+        eCtx.restore();
+        eCtx.beginPath(); eCtx.arc(CX, CY, GLOBE_R, 0, Math.PI * 2); eCtx.strokeStyle = "rgba(110, 231, 183, 0.55)"; eCtx.lineWidth = 2; eCtx.stroke();
+        earthTimer = window.setTimeout(() => requestAnimationFrame(drawEarth), 33);
+      }
+      drawEarth();
+
+      const cities = [
+        { name: "New Delhi, India", offset: 5.5, lon: 77 }, { name: "Dubai, UAE", offset: 4, lon: 55 },
+        { name: "London, UK", offset: 0, lon: 0 }, { name: "New York, USA", offset: -5, lon: -74 },
+        { name: "Tokyo, Japan", offset: 9, lon: 139 }, { name: "Sydney, Australia", offset: 10, lon: 151 }
+      ];
+      let selectedCity = cities[0];
+      const pillsWrap = document.getElementById("cityPills");
+      cities.forEach((c, i) => {
+        const btn = document.createElement("button"); btn.className = "city-pill" + (i === 0 ? " active" : ""); btn.textContent = c.name.split(",")[0];
+        btn.onclick = () => { selectedCity = c; globeLon = -c.lon * (Math.PI / 180); document.querySelectorAll(".city-pill").forEach(el => el.classList.remove("active")); btn.classList.add("active"); updateClocks(); };
+        pillsWrap.appendChild(btn);
+      });
+      function updateClocks() {
+        const now = new Date(); document.getElementById("activeCityLabel").textContent = selectedCity.name;
+        const localDate = new Date(now.getTime() + selectedCity.offset * 3600000);
+        document.getElementById("activeCityDate").textContent = localDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+        const sign = selectedCity.offset >= 0 ? "+" : "", hrs = String(Math.trunc(Math.abs(selectedCity.offset))).padStart(2, "0"), mins = String(Math.round((Math.abs(selectedCity.offset) % 1) * 60)).padStart(2, "0");
+        document.getElementById("activeCityZone").textContent = `RealUniverse Time Zone UTC${sign}${hrs}:${mins} • Earth Orbit: 29.78 km/s`;
+      }
+      updateClocks(); setInterval(() => { if (pageVisible) updateClocks(); }, 1000);
+
+      document.addEventListener("visibilitychange", () => {
+        pageVisible = !document.hidden; cancelAnimationFrame(solarRafId); clearTimeout(earthTimer);
+        if (pageVisible) { updateClocks(); solarRafId = requestAnimationFrame(drawSolar); drawStarfield(); drawEarth(); }
+      });
+    })();
+  </script>
+</body>
+</html>
