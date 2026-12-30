@@ -218,7 +218,8 @@
     .cat-pill:hover { border-color: var(--accent-glow); }
     .cat-pill.active { background: linear-gradient(90deg, #059669, #34d399); color: #031510; border-color: #a7f3d0; font-weight: 800; }
 
-    .search-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .search-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .sync-pill { font-size: 12px; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; }
     .search-input {
       background: #05080c; color: var(--text); border: 1px solid var(--border-soft);
       padding: 8px 12px; border-radius: 8px; font-size: 13px; min-width: 240px;
@@ -355,6 +356,7 @@
         <div class="cat-pills" id="categoryPills"></div>
       </div>
       <div class="search-row">
+        <span class="sync-pill" id="syncStatus">Syncing with Google Sheet...</span>
         <input type="text" id="searchInput" class="search-input" placeholder="Search products..." />
       </div>
       <div class="section-title" id="sectionHeading">All Products</div>
@@ -430,7 +432,7 @@
       "use strict";
       document.addEventListener("contextmenu", (e) => { if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") e.preventDefault(); });
 
-      const APPS_SCRIPT_URL = "";
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzd6jZYSBi3uuZGQ2aWeXjHTuUKRGvzeezs3TaptRncA8BH3jkMo0Gfeq95LWd6Mw5m/exec";
       const SUPPORT_PHONE = "9999125294";
       const CATEGORIES = Object.freeze([
         "E-Commerce", "Astrology", "Fruit & Vegetable", "EV Scooty", "Food Order", "Fire Equipment", "Registered New Business"
@@ -439,8 +441,6 @@
 
       const driveImg = (fileId) => `https://lh3.googleusercontent.com/d/${String(fileId || "").trim()}`;
 
-      // Add Google Drive products per category here:
-      // { name, price, mrp, driveFileId, description, type }
       const DRIVE_CATEGORY_PRODUCTS = {
         "E-Commerce": [
           { name: "Premium Microfiber Cleaning Towel (Pack of 4, 40x40 cm, Dual-Sided)", price: 199, mrp: 599, type: "combos", driveFileId: "1JFBVFvqje2IXpbshVpjwfnBm9BsoRer-", description: "Dual-sided ultra-soft microfiber cleaning towels (Pack of 4, 40 x 40 cm)." },
@@ -568,13 +568,6 @@
         }
         configureModalForMode(action, summaryHtml);
       };
-      window.openCategoryActionModal = function(categoryName) {
-        if (!hasProductsInCategory(categoryName)) return;
-        const firstProd = getCategoryProducts(categoryName)[0];
-        const action = getCategoryAction(categoryName);
-        selectedProduct = firstProd;
-        configureModalForMode(action, `<strong>${firstProd.name}</strong><br/>Category: ${categoryName}`);
-      };
       function closeOrderModal() { document.getElementById("orderModal").classList.remove("open"); }
 
       document.getElementById("closeModalBtn").addEventListener("click", closeOrderModal);
@@ -586,9 +579,9 @@
         const address = document.getElementById("custAddress").value.trim(), email = document.getElementById("custEmail").value.trim();
         const apptDate = document.getElementById("apptDate").value, apptTime = document.getElementById("apptTime").value;
         const inquiryNote = document.getElementById("inquiryNote").value.trim();
-        let itemsText = "", total = 0, successMsg = "Order submitted successfully! We will contact you soon.";
-        if (currentActionMode === "appointment") { itemsText = `Appointment: ${selectedProduct.name} (${apptDate}, ${apptTime})`; successMsg = "Appointment booked successfully!"; }
-        else if (currentActionMode === "inquiry") { itemsText = `Inquiry: ${selectedProduct.name} (${inquiryNote || "N/A"})`; successMsg = "Inquiry submitted successfully!"; }
+        let itemsText = "", total = 0, successMsg = "Order submitted successfully! Saved to Google Sheet.";
+        if (currentActionMode === "appointment") { itemsText = `Appointment: ${selectedProduct.name} (${apptDate}, ${apptTime})`; successMsg = "Appointment booked & saved to Google Sheet!"; }
+        else if (currentActionMode === "inquiry") { itemsText = `Inquiry: ${selectedProduct.name} (${inquiryNote || "N/A"})`; successMsg = "Inquiry submitted & saved to Google Sheet!"; }
         else { const calc = computeShippingAndTotal(selectedProduct.price); total = calc.total; itemsText = `1x ${selectedProduct.name} (₹${selectedProduct.price}, Ship: ₹${calc.ship})`; }
         sendOrderToSheet({ customerName, phone, address, email, items: itemsText, total, actionType: currentActionMode, supportPhone: SUPPORT_PHONE });
         const msgEl = document.getElementById("orderSuccessMsg"); msgEl.textContent = successMsg; msgEl.style.display = "block";
@@ -640,7 +633,30 @@
         wrap.style.setProperty("--zx", "50%"); wrap.style.setProperty("--zy", "50%");
       };
 
-      renderCategories(); renderProducts();
+      async function loadLiveCatalog() {
+        const statusEl = document.getElementById("syncStatus");
+        if (!APPS_SCRIPT_URL) {
+          statusEl.textContent = "Backup Catalog Active";
+          return;
+        }
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP");
+          const data = await res.json();
+          if (data.ok && Array.isArray(data.products) && data.products.length) {
+            allProducts = data.products;
+            statusEl.textContent = `● Live Sheet Synced (${allProducts.length})`;
+            renderCategories();
+            renderProducts();
+            return;
+          }
+          statusEl.textContent = "Backup Catalog Active";
+        } catch {
+          statusEl.textContent = "Offline Backup Active";
+        }
+      }
+
+      renderCategories(); renderProducts(); loadLiveCatalog();
       document.getElementById("searchInput").addEventListener("input", renderProducts);
       document.getElementById("btnStoreScroll").onclick = () => document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
 
